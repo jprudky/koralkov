@@ -1,5 +1,6 @@
 // Tóny pro korálky a české předčítání (hlas dodává iPad).
 import { state } from './store.js';
+import { readable } from './czech.js';
 let ac;
 const scale = [0, 2, 4, 7, 9];
 export function tone(step = 0, len = .16) {
@@ -19,15 +20,29 @@ export function tone(step = 0, len = .16) {
 }
 export const fanfare = () => [0, 2, 4, 5].forEach((s, i) => setTimeout(() => tone(s + 3, .22), i * 110));
 
-export function speak(text) {
+const GAP = 900;       // pauza mezi příkladem a pokynem
+let turn = 0, timer;
+
+/** Přečte text, nebo postupně několik textů s pauzou mezi nimi. Nové čtení přeruší předchozí. */
+export function speak(...texts) {
+  hush();
   if (!state.settings.sound || !('speechSynthesis' in window)) return;
-  try {
-    const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').toLowerCase().startsWith('cs'));
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'cs-CZ'; u.rate = .92;
-    if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  } catch { /* bez hlasu se dá hrát dál */ }
+  const mine = turn;
+  const next = i => {
+    if (mine !== turn || i >= texts.length) return;
+    try {
+      const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').toLowerCase().startsWith('cs'));
+      const u = new SpeechSynthesisUtterance(readable(texts[i]));
+      u.lang = 'cs-CZ'; u.rate = .92;
+      if (voice) u.voice = voice;
+      u.onend = () => { if (mine === turn) timer = setTimeout(next, GAP, i + 1); };
+      speak.now = u;   // Safari by jinak mohlo událost onend zahodit
+      speechSynthesis.speak(u);
+    } catch { /* bez hlasu se dá hrát dál */ }
+  };
+  next(0);
 }
-export const hush = () => { try { speechSynthesis.cancel(); } catch { /* nic */ } };
+export function hush() {
+  turn++; clearTimeout(timer);
+  try { speechSynthesis.cancel(); } catch { /* nic */ }
+}

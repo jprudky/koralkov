@@ -53,7 +53,9 @@ function play(game, level) {
   v.dataset.g = game.id;
   const mat = $('.mat', v), pad = $('.pad', v), eq = $('.eq', v), msg = $('.say', v);
 
-  const say = (t, aloud = true) => { msg.textContent = t; if (aloud) speak(t); };
+  let quiet = false;                                         // při zadání čte příklad i pokyn až next()
+  // aloud: false = jen napsat, text = číst jiné znění než napsané
+  const say = (t, aloud = true) => { msg.textContent = t; if (aloud && !quiet) speak(aloud === true ? t : aloud); };
   const shown = () => turned ? [b, a] : [a, b];             // příklad tak, jak právě leží na podložce
   const drawEq = () => { const [x, y] = shown(); eq.innerHTML = `${digitsHTML(x)} ${game.sign} ${digitsHTML(y)} = <span class="ans">${typed ? digitsHTML(typed) : '?'}</span>`; };
   const drawSteps = () => {
@@ -78,7 +80,7 @@ function play(game, level) {
     typed = ''; first = true; solved = turned = false; busy = false;
     pad.classList.remove('done');
     drawEq(); drawSteps();
-    if (level < 3) { beads(); speak(`${game.spoken(a, b)}. ${msg.textContent}`); return; }
+    if (level < 3) { quiet = true; beads(); quiet = false; speak(game.spoken(a, b), rig.intro || msg.textContent); return; }
     clearMat(); setOpen(true);
     say('Kolik to je? Kdykoli si můžeš vzít korálky.', false);
     speak(game.spoken(a, b));

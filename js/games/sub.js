@@ -24,12 +24,14 @@ export default {
     const make = n => Array.from({ length: n }, () => 'k' + id++);
     const T = make(Math.floor(a / 10)), U = make(a % 10);
     const root = el('div', 'work eat'), heap = el('div', 'pile2'), eater = el('div', 'eater');
-    eater.innerHTML = `<p class="bubble"></p>${headSVG()}`;
+    eater.innerHTML = `<p class="bubble">Mám chuť na ${b}</p>${headSVG()}`;
     root.append(heap, eater);
     mat.append(root);
     const bubble = eater.firstChild, head = eater.lastChild;
-    const tall = box => box.clientWidth < 620;
-    const off = fit(mat, box => (tall(box) ? 8 : 12.5) + Math.max(T.length, 1) * 1.15, box => tall(box) && innerWidth <= 640 ? 17 : 11);
+    // Na telefonu je drak nad korálky, takže jim ubírá výšku.
+    const above = () => getComputedStyle(root).flexDirection !== 'row';
+    const share = box => (box.clientWidth - 24) / (box.clientWidth - 64 - eater.offsetWidth);   // vedle draka zbývá méně šířky
+    const off = fit(mat, box => (above() ? 8 : 8.5 * share(box)) + Math.max(T.length, 1) * 1.15 * (above() ? 1 : share(box)), 10.6, () => above() ? eater.offsetHeight + 16 : 8);
 
     const draw = () => {
       const short = need > 0 && need < 10 && U.length === 0;

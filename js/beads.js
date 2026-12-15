@@ -22,13 +22,13 @@ export const digitsHTML = n => {
   return [...s].map((d, i) => `<span class="${'uth'[s.length - 1 - i]}">${d}</span>`).join('');
 };
 
-/** Drží velikost korálku tak, aby se na podložku vešlo cols × rows korálků. */
-export function fit(box, cols, rows) {
+/** Drží velikost korálku tak, aby se na podložku vešlo cols × rows korálků. taken = výška (px), kterou zabírá něco jiného. */
+export function fit(box, cols, rows, taken = () => 0) {
   const apply = () => {
     const c = typeof cols === 'function' ? cols(box) : cols;
     const r = typeof rows === 'function' ? rows(box) : rows;
-    const b = Math.min((box.clientWidth - 24) / c, (box.clientHeight - 24) / r, 48);
-    box.style.setProperty('--b', Math.max(9, b).toFixed(1) + 'px');
+    const b = Math.min((box.clientWidth - 24) / c, (box.clientHeight - 24 - taken()) / r, 48);
+    box.style.setProperty('--b', Math.max(7, b).toFixed(1) + 'px');
   };
   apply();
   const ro = new ResizeObserver(apply);
