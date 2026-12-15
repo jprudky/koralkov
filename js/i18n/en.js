@@ -51,4 +51,5 @@ export default {
     stories: 'Dragon books', jokes: 'Dragon jokes', fill: 'Write the missing word into the story.', book: 'Your book is finished!', read: 'Read', rewrite: 'Write again', listen: 'Read it to me', end: 'The end',
     why: 'Tell me!', more: 'One more', prize: 'A joke as a treat', dragonSays: 'The dragon says',
   },
+  a: { title: 'Sound and reading aloud', tones: 'Test the sounds', reading: 'Test the reading', off: 'Sound is off in the game. Turn on', tonesOk: 'Sounds are playing. If you hear nothing, turn the volume up.', tonesBad: 'The sounds did not start. Close the game fully and open it again.', readOk: 'Reading works.', readBad: 'The device did not start reading.', voice: 'Voice', noVoice: 'Safari offers no voice for this language, but the game will still try.', help: 'You can download a voice in the device Settings: Accessibility, the section on spoken content, Voices. Then close the game and open it again.', sample: 'Hello, I am the little dragon. Three plus two is five.' },
 };

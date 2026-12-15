@@ -4,7 +4,7 @@ import { state, save, reset } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
 import { dragonSVG, headSVG } from './dragon.js';
 import { t, langs, setLang, detect } from './i18n/index.js';
-import { tone, fanfare, speak, hush } from './audio.js';
+import { tone, fanfare, speak, hush, findVoice, trySound, trySpeech } from './audio.js';
 import { react, peek } from './antics.js';
 import { paper } from './ink.js';
 import { setup, wardrobe, metres, claim } from './write.js';
@@ -213,7 +213,7 @@ function play(game, level) {
   };
   eq.onclick = () => speak(problem());
   $('[data-home]', v).onclick = () => leave(home);
-  $('[data-sound]', v).onclick = () => { state.settings.sound = !state.settings.sound; save(); hush(); drawSound(); };
+  $('[data-sound]', v).onclick = () => { state.settings.sound = !state.settings.sound; save(); hush(); drawSound(); if (state.settings.sound) tone(5); };
   $('[data-write]', v).onclick = () => { state.settings.write = !state.settings.write; save(); if (!solved) typed = ''; drawWrite(); drawEq(); };
   drawSound();
   show(v);
@@ -258,12 +258,18 @@ function parents() {
     }).join('')}</tbody></table></section>
     <section><h3>${t.pWrong}</h3><div class="hard">${hard || `<span>${t.pNoWrong}</span>`}</div></section>
     <section><h3>${t.pTables}</h3><div class="pick">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-t="${n}" aria-pressed="${s.tables.includes(n)}">${n}</button>`).join('')}</div></section>
+    <section><h3>${t.a.title}</h3>${s.sound ? `<div class="btns left"><button class="round" data-x="tones">${t.a.tones}</button><button class="round" data-x="reading">${t.a.reading}</button></div>
+      <p data-out role="status">${findVoice() ? `${t.a.voice}: ${findVoice().name} (${findVoice().lang})` : t.a.noVoice}</p>` : `<button class="round" data-x="unmute">${t.a.off}</button>`}</section>
     <section><h3>${t.pProgress}</h3><p>${t.pLocal}</p><p style="margin-top:10px"><button class="round" data-x="reset">${t.pErase}</button></p></section>`);
   let sure = false;
   v.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.x === 'home') return home();
+    if (b.dataset.x === 'unmute') { s.sound = true; save(); return parents(); }
+    const out = text => { const p = v.querySelector('[data-out]'); if (p) p.textContent = text; };
+    if (b.dataset.x === 'tones') { out('…'); trySound().then(ok => out(ok ? t.a.tonesOk : t.a.tonesBad)); return; }
+    if (b.dataset.x === 'reading') { out('…'); trySpeech(t.a.sample).then(ok => out(ok ? t.a.readOk : `${t.a.readBad} ${t.a.help}`)); return; }
     if (b.dataset.x === 'reset') {
       if (!sure) { sure = true; b.textContent = t.pSure; return; }
       reset(); return parents();

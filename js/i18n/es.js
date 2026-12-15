@@ -52,4 +52,5 @@ export default {
     stories: 'Libros del dragón', jokes: 'Chistes del dragón', fill: 'Escribe la palabra que falta en el cuento.', book: '¡Tu libro está terminado!', read: 'Leer', rewrite: 'Escribir otra vez', listen: 'Léemelo', end: 'Fin',
     why: '¡Dímelo!', more: 'Otro más', prize: 'Un chiste de premio', dragonSays: 'El dragón cuenta',
   },
+  a: { title: 'Sonido y lectura en voz alta', tones: 'Probar los sonidos', reading: 'Probar la lectura', off: 'El sonido está apagado en el juego. Activar', tonesOk: 'Los sonidos funcionan. Si no oyes nada, sube el volumen.', tonesBad: 'Los sonidos no han arrancado. Cierra el juego del todo y ábrelo otra vez.', readOk: 'La lectura funciona.', readBad: 'El dispositivo no ha empezado a leer.', voice: 'Voz', noVoice: 'Safari no ofrece ninguna voz para este idioma, pero el juego lo intentará.', help: 'Puedes descargar una voz en los Ajustes del dispositivo: Accesibilidad, la sección de contenido leído, Voces. Después cierra el juego y ábrelo otra vez.', sample: 'Hola, soy el dragoncito. Tres más dos son cinco.' },
 };

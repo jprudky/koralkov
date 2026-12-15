@@ -37,7 +37,7 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 2. Otevřete adresu `https://JMENO.github.io/koralkov/` v Safari.
 3. Sdílet → Přidat na plochu. Po prvním otevření hra funguje i offline.
 
-Postup se ukládá jen v daném zařízení. Předčítání používá hlas iPadu pro zvolený jazyk (Nastavení → Zpřístupnění). Když v zařízení chybí, hra nepředčítá.
+Postup se ukládá jen v daném zařízení. Předčítání používá hlas iPadu pro zvolený jazyk (Nastavení → Zpřístupnění). Zvuk i čtení jde vyzkoušet v části Pro rodiče.
 
 ## Vývoj
 

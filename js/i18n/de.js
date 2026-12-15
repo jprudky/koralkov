@@ -52,4 +52,5 @@ export default {
     stories: 'Drachenbücher', jokes: 'Drachenwitze', fill: 'Schreib das fehlende Wort in die Geschichte.', book: 'Dein Buch ist fertig!', read: 'Lesen', rewrite: 'Neu schreiben', listen: 'Lies es mir vor', end: 'Ende',
     why: 'Sag schon!', more: 'Noch einer', prize: 'Ein Witz zur Belohnung', dragonSays: 'Der Drache erzählt',
   },
+  a: { title: 'Ton und Vorlesen', tones: 'Töne testen', reading: 'Vorlesen testen', off: 'Der Ton ist im Spiel aus. Einschalten', tonesOk: 'Die Töne laufen. Wenn nichts zu hören ist, machen Sie lauter.', tonesBad: 'Die Töne sind nicht gestartet. Schließen Sie das Spiel ganz und öffnen Sie es neu.', readOk: 'Das Vorlesen funktioniert.', readBad: 'Das Gerät hat nicht angefangen vorzulesen.', voice: 'Stimme', noVoice: 'Safari bietet für diese Sprache keine Stimme an, das Spiel versucht es trotzdem.', help: 'Eine Stimme laden Sie in den Einstellungen des Geräts: Bedienungshilfen, Bereich für gesprochene Inhalte, Stimmen. Danach das Spiel schließen und neu öffnen.', sample: 'Hallo, ich bin der kleine Drache. Drei plus zwei ist fünf.' },
 };

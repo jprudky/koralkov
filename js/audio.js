@@ -1,12 +1,54 @@
 // Tóny pro korálky a předčítání (hlas dodává iPad).
 import { state } from './store.js';
 import { readable, t } from './i18n/index.js';
-let ac;
+const Context = window.AudioContext || window.webkitAudioContext;
+let ac, stale = false, used = 0, clock = 0, clockAt = 0;
+
+// iPhone a iPad jinak ztlumí hru v tichém režimu (Safari 16.4+). Vypíná se tlačítkem ve hře.
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* starší systém */ }
+
 function open() {
-  ac ||= new (window.AudioContext || window.webkitAudioContext)();
-  if (ac.state !== 'running') ac.resume();
+  if (!ac || ac.state === 'closed') {
+    ac = new Context();
+    ac.onstatechange = () => { if (ac.state === 'interrupted') stale = true; };
+    clockAt = 0;
+  }
+  if (ac.state !== 'running') ac.resume()?.catch?.(() => { stale = true; });
+  used = Date.now();
   return ac;
 }
+/**
+ * iOS zvukový systém po přerušení (předčítání, jiná aplikace, zamčení) často uspí, nebo hlásí „running“ a mlčí.
+ * Obnovit ho jde jen při doteku, proto se při každém zkontroluje a podle potřeby založí nový.
+ */
+function wake() {
+  if (!state.settings.sound || !Context) return;
+  try {
+    const now = Date.now();
+    if (ac) {
+      const frozen = ac.state === 'running' && clockAt && now - clockAt > 400 && ac.currentTime === clock;
+      if (stale || frozen || now - used > 25000) { const old = ac; ac = null; old.onstatechange = null; old.close?.()?.catch?.(() => {}); }
+    }
+    stale = false;
+    open();
+    clock = ac.currentTime; clockAt = now;
+    const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start();
+    setTimeout(() => { if (ac && ac.state !== 'running') stale = true; }, 350);
+  } catch { /* bez zvuku se dá hrát dál */ }
+  unlockSpeech();
+}
+for (const e of ['pointerup', 'touchend', 'click', 'keydown']) {
+  let last = 0;
+  addEventListener(e, () => { if (Date.now() - last > 250) { last = Date.now(); wake(); } }, { capture: true, passive: true });
+}
+const back = () => {
+  if (document.visibilityState !== 'visible') return;
+  stale = true;
+  try { ac?.resume()?.catch?.(() => {}); speechSynthesis.cancel(); speechSynthesis.resume(); } catch { /* nic */ }
+};
+document.addEventListener('visibilitychange', back);
+addEventListener('pageshow', e => { if (e.persisted) back(); });
+
 const scale = [0, 2, 4, 7, 9];
 export function tone(step = 0, len = .16) {
   if (!state.settings.sound) return;
@@ -60,31 +102,74 @@ export function fx(name) {
   try { open(); FX[name](); } catch { /* bez zvuku se dá hrát dál */ }
 }
 
+/* ---------- Předčítání ---------- */
 const GAP = 900;       // pauza mezi příkladem a pokynem
-let turn = 0, timer;
+const synth = window.speechSynthesis;
+const NOVELTY = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;   // robotické hlasy až jako poslední
+let turn = 0, timer, unlocked = false;
 
+/** Hlas pro zvolený jazyk, nebo undefined. Safari nevypisuje všechny hlasy, které v zařízení jsou. */
+export function findVoice() {
+  const code = v => v.lang.replace('_', '-'), mine = (synth?.getVoices() || []).filter(v => code(v).slice(0, 2) === t.locale.slice(0, 2));
+  return mine.sort((a, b) => NOVELTY.test(a.name) - NOVELTY.test(b.name) || (code(b) === t.locale) - (code(a) === t.locale))[0];
+}
+synth?.addEventListener?.('voiceschanged', () => synth.getVoices());
+/** Safari dovolí mluvit, až když poprvé promluví při doteku. Stačí neslyšná mezera. */
+function unlockSpeech() {
+  if (unlocked || !synth) return;
+  unlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = t.locale; synth.speak(u); } catch { /* nic */ }
+}
+
+/** Řekne jeden text. done(true) = dořečeno, done(false) = zařízení vůbec nezačalo mluvit. */
+function utter(text, mine, done, attempt = 0) {
+  if (mine !== turn) return;
+  let seen = false, over = false, idle = 0;
+  const end = ok => { if (over || mine !== turn) return; over = true; clearInterval(timer); done(ok); };
+  try {
+    const u = new SpeechSynthesisUtterance(readable(text)), voice = findVoice();
+    u.lang = t.locale; u.rate = .92;
+    // Když hlas v seznamu není, stačí jazyk: systém často najde vlastní. Druhý pokus je vždy jen s jazykem.
+    if (voice && !attempt) u.voice = voice;
+    u.onstart = () => { seen = true; };
+    u.onend = () => { if (seen) end(true); };
+    utter.now = u;         // Safari by jinak mohlo událost onend zahodit
+    if (synth.paused) synth.resume();
+    synth.speak(u);
+  } catch { end(false); return; }
+  const from = Date.now();
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (mine !== turn) { clearInterval(timer); return; }
+    if (synth.speaking) { seen = true; idle = 0; return; }
+    if (seen) { if (++idle > 1) end(true); return; }          // onend na iOS někdy nepřijde
+    if (Date.now() - from < 1500) return;
+    clearInterval(timer); over = true;
+    if (attempt) { done(false); return; }
+    synth.cancel(); synth.resume();
+    setTimeout(() => utter(text, mine, done, 1), 200);
+  }, 200);
+}
 /** Přečte text, nebo postupně několik textů s pauzou mezi nimi. Nové čtení přeruší předchozí. */
-export function speak(...texts) {
-  hush();
-  if (!state.settings.sound || !('speechSynthesis' in window)) return;
+export function speak(...texts) { return say(texts); }
+function say(texts, done = () => {}) {
+  const busy = hush();
+  if (!state.settings.sound || !synth) { done(false); return; }
   const mine = turn;
   const next = i => {
-    if (mine !== turn || i >= texts.length) return;
-    try {
-      const all = speechSynthesis.getVoices(), code = v => v.lang.replace('_', '-');
-      const voice = all.find(v => code(v) === t.locale) || all.find(v => code(v).startsWith(t.locale.slice(0, 2)));
-      if (all.length && !voice) return;   // cizí hlas by příklad jen zkomolil
-      const u = new SpeechSynthesisUtterance(readable(texts[i]));
-      u.lang = t.locale; u.rate = .92;
-      if (voice) u.voice = voice;
-      u.onend = () => { if (mine === turn) timer = setTimeout(next, GAP, i + 1); };
-      speak.now = u;   // Safari by jinak mohlo událost onend zahodit
-      speechSynthesis.speak(u);
-    } catch { /* bez hlasu se dá hrát dál */ }
+    if (mine !== turn) return;
+    if (i >= texts.length) { done(true); return; }
+    utter(texts[i], mine, ok => { if (!ok) { done(false); return; } timer = setTimeout(next, i + 1 < texts.length ? GAP : 0, i + 1); });
   };
-  next(0);
+  // Safari zahodí řeč zadanou hned po cancel(), proto krátká prodleva.
+  if (busy) timer = setTimeout(next, 120, 0); else next(0);
 }
 export function hush() {
-  turn++; clearTimeout(timer);
-  try { speechSynthesis.cancel(); } catch { /* nic */ }
+  turn++; clearTimeout(timer); clearInterval(timer);
+  try { if (synth && (synth.speaking || synth.pending)) { synth.cancel(); return true; } } catch { /* nic */ }
+  return false;
 }
+/** Zkouška čtení pro rodiče: vrátí true, když zařízení opravdu začalo mluvit. */
+export const trySpeech = text => new Promise(r => say([text], r));
+/** Zkouška zvuku: běží zvukový systém? */
+export const trySound = () => new Promise(r => { wake(); fanfare(); const c = ac?.currentTime; setTimeout(() => r(!!ac && ac.state === 'running' && ac.currentTime > c), 700); });

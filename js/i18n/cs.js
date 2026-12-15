@@ -56,4 +56,5 @@ export default {
     stories: 'Dráčkovy knížky', jokes: 'Dračí vtipy', fill: 'Dopiš slovo do příběhu.', book: 'Tvoje knížka je hotová!', read: 'Přečíst', rewrite: 'Napsat znovu', listen: 'Přečti mi to', end: 'Konec',
     why: 'Řekni mi to!', more: 'Ještě jeden', prize: 'Vtip za odměnu', dragonSays: 'Drak vypráví',
   },
+  a: { title: 'Zvuk a předčítání', tones: 'Vyzkoušet zvuky', reading: 'Vyzkoušet čtení', off: 'Zvuk je ve hře vypnutý. Zapnout', tonesOk: 'Zvuky běží. Když nic neslyšíte, přidejte hlasitost.', tonesBad: 'Zvuky se nespustily. Zavřete hru úplně a otevřete ji znovu.', readOk: 'Čtení funguje.', readBad: 'Zařízení nezačalo číst.', voice: 'Hlas', noVoice: 'Safari hlas pro tento jazyk nenabízí, hra to přesto zkusí.', help: 'Hlas stáhnete v Nastavení zařízení: Zpřístupnění, část o předčítání, Hlasy. Potom hru zavřete a znovu otevřete.', sample: 'Ahoj, já jsem dráček. Tři plus dva je pět.' },
 };
