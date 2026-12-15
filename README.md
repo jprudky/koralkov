@@ -10,7 +10,7 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 
 **Dráček píše** uvolňuje ruku před psaním. Nejdřív rozcvička ve vzduchu (rameno, loket, zápěstí, prsty), potom velké a menší plynulé tahy prstem nebo tužkou a nakonec volný let. Nehodnotí se přesnost, jen pohyb: dlouhý tah bez zastavení kouzlí duhovou stopu. Na konci se z čar dítěte stane ohňostroj.
 
-**Písmena, slova a věty:** drak písmeno předvede, dítě ho projede po široké cestě a pak napíše samo. Písmena jdou za sebou podle podobného pohybu ruky. Přesnost se nehodnotí, úspěch je napsat zhruba celý tvar. Písma v `js/glyphs.js` jsou vlastní kresba: tiskací, nespojované a psací vázané. Není to Comenia Script ani přesná školní předloha, velká písmena jsou v psacím písmu zjednodušená. Ukrajinština má zatím jen tiskací písmo.
+**Písmena, slova a věty:** drak písmeno předvede, dítě ho projede po široké cestě a pak napíše samo. Písmena jdou za sebou podle podobného pohybu ruky. Krása se nehodnotí. Drak ale slaví až po zvednutí ruky a jen když je napsané všechno včetně háčků a teček (`js/judge.js`). Písma v `js/glyphs.js` jsou vlastní kresba: tiskací, nespojované a psací vázané. Není to Comenia Script ani přesná školní předloha, velká písmena jsou v psacím písmu zjednodušená. Ukrajinština má zatím jen tiskací písmo.
 
 **Dráčkovy knížky:** čtyři příběhy po pěti stránkách. Dítě do každé stránky dopíše slovo a hotová knížka ho ukáže jeho vlastním rukopisem. **Dračí vtipy** jsou v nabídce i jako odměna po psaní. Texty všech jazyků jsou v `js/tales/`, slovo k dopsání je ve složených závorkách.
 

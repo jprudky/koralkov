@@ -142,12 +142,12 @@ export function strokes(small) {
     };
     demo = requestAnimationFrame(frame);
   };
-  const progress = () => {
+  const progress = lifted => {
     const seen = points.length ? 1 - left.size / points.length : 1;
     // Nejde o přesnost: stačí zhruba projet tvar, nebo se prostě dost nahýbat.
     const share = Math.max(Math.min(done / goal, seen / .75), done / goal / 2);
     s.effort(Math.min(1, share));
-    if (share >= 1 && !ready) { ready = true; next.hidden = false; fanfare(); react(s.flyer.firstChild); s.say(random(t.w.praise)); }
+    if (share >= 1 && !ready && lifted) { ready = true; next.hidden = false; fanfare(); react(s.flyer.firstChild); s.say(random(t.w.praise)); }
   };
   track(ink, {
     start(x, y) { cancelAnimationFrame(demo); spot = [x, y]; gap = 0; since = lastMove = performance.now(); s.fly(x, y, 0); bead(g, x, y, 7, R); },
@@ -162,7 +162,7 @@ export function strokes(small) {
       for (const j of left) if (Math.hypot(points[j][0] - x, points[j][1] - y) < (small ? 42 : 72)) left.delete(j);
       s.fly(x, y, x - px); spot = [x, y]; done += d; progress();
     },
-    end(pts) { if (pts.length > 4) keep.push(pts.filter((_, j) => j % Math.ceil(pts.length / 70) === 0).map(([x, y]) => [x / w, y / w])); save(); },
+    end(pts) { if (pts.length > 4) keep.push(pts.filter((_, j) => j % Math.ceil(pts.length / 70) === 0).map(([x, y]) => [x / w, y / w])); save(); progress(true); },
   });
   const ro = new ResizeObserver(() => { if (!s.gone() && (ink.clientWidth !== w || ink.clientHeight !== h)) { setup(); demonstrate(); } });
   s.v.onclick = e => {

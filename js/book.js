@@ -7,6 +7,7 @@ import { headSVG, flyerSVG } from './dragon.js';
 import { react } from './antics.js';
 import { surface, track } from './ink.js';
 import { along, length } from './shapes.js';
+import { judge } from './judge.js';
 import { layout, alphabet } from './glyphs.js';
 import { tales, SCENES, split, artSVG } from './tales/index.js';
 import { stage, landing, show, home, warmup, strokes, hooks } from './write.js';
@@ -42,7 +43,7 @@ function desk(rounds, done, again) {
   const s = stage(rounds.length, `<button class="round" data-x="clear">${t.w.clear}</button><button class="round" data-x="path"></button><button class="big" data-x="next" hidden>${t.next}</button>`);
   s.v.classList.add('slate');
   const ink = s.$('.ink'), next = s.$('[data-x=next]'), toggle = s.$('[data-x=path]'), flyer = s.flyer;
-  let i = 0, g, w, h, k = 1, ox = 0, oy = 0, lines = [], points = [], left = new Set(), total = 1, done_ = 0, mine = [], ready = false, demo = 0, last, width = 10, hue = 0;
+  let i = 0, g, w, h, k = 1, ox = 0, oy = 0, lines = [], raw = [], total = 1, mine = [], quiet = 0, ready = false, demo = 0, last, width = 10, hue = 0;
 
   const guided = () => rounds[i].guide === 'own' ? state.settings.path : rounds[i].guide;
   const perch = () => { flyer.classList.add('left', 'perch'); flyer.style.transform = `translate(${w - flyer.offsetWidth - 6}px,4px)`; };
@@ -64,10 +65,9 @@ function desk(rounds, done, again) {
       Object.assign(G, { lineCap: 'round', lineJoin: 'round', strokeStyle: '#cfe6f3', lineWidth: width * 1.6 });
       for (const l of lines) { G.beginPath(); l.forEach((p, j) => j ? G.lineTo(...p) : G.moveTo(...p)); G.stroke(); }
     }
-    points = lines.flatMap(l => { const L = length(l), out = []; for (let d = 0; d <= L; d += Math.max(5, 9 * k)) out.push(along(l, d)); return out; });
     total = lines.reduce((n, l) => n + length(l), 0);
     Object.assign(g, { lineCap: 'round', lineJoin: 'round', lineWidth: width });
-    left = new Set(points.keys()); done_ = 0; mine = []; ready = false; next.hidden = true;
+    hold(); raw = []; mine = []; ready = false; next.hidden = true;
     toggle.hidden = rounds[i].guide !== 'own';
     toggle.textContent = state.settings.path ? t.s.pathOff : t.s.pathOn;
     s.step(i, rounds.length); s.effort(0); perch();
@@ -94,36 +94,39 @@ function desk(rounds, done, again) {
     };
     demo = requestAnimationFrame(frame);
   };
-  const progress = () => {
-    // Přesnost se nehodnotí: stačí zhruba projet písmeno, nebo napsat podobné množství čar.
-    const share = Math.max(guided() ? (1 - left.size / points.length) / .72 : 0, done_ / total / (guided() ? 1.3 : .6));
-    s.effort(Math.min(1, share));
-    if (share >= 1 && !ready) { ready = true; next.hidden = false; fanfare(); react(flyer.firstChild); }
+  /** Posoudí, co je napsané. Volá se až po zvednutí ruky, nikdy uprostřed tahu. */
+  const verdict = () => judge(layout(rounds[i].text, style()).strokes, raw, guided(), Math.max(15, 17 / k));
+  const review = () => {
+    if (s.gone() || ready) return;
+    if (verdict().whole) { ready = true; s.effort(1); next.hidden = false; fanfare(); react(flyer.firstChild); return; }
+    // Kdo píše po svém, nesmí uvíznout: po delší pauze se dá potichu pokračovat.
+    quiet = setTimeout(() => { if (!s.gone() && !ready && verdict().share > .6) next.hidden = false; }, 7000);
   };
+  const hold = () => { clearTimeout(quiet); };
   track(ink, {
-    start(x, y) { cancelAnimationFrame(demo); perch(); last = [x, y]; g.fillStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.arc(x, y, width / 2, 0, 7); g.fill(); },
+    start(x, y) { hold(); cancelAnimationFrame(demo); perch(); last = [x, y]; g.fillStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.arc(x, y, width / 2, 0, 7); g.fill(); },
     move(x, y, d) {
       hue = (hue + d * .35) % 360;
       g.strokeStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.moveTo(...last); g.lineTo(x, y); g.stroke();
-      last = [x, y]; done_ += d;
-      const reach = Math.max(22, 17 * k);
-      for (const j of left) if (Math.hypot(points[j][0] - x, points[j][1] - y) < reach) left.delete(j);
-      progress();
+      last = [x, y];
     },
     end(pts) {
-      const step = Math.ceil(pts.length / 44), thin = pts.filter((_, j) => j % step === 0 || j === pts.length - 1);
+      const step = Math.max(1, Math.floor(pts.length * 6 * k / Math.max(length(pts), 1))), thin = pts.filter((_, j) => j % step === 0 || j === pts.length - 1);
       if (thin.length === 1) thin.push([thin[0][0] + 1, thin[0][1]]);     // tečka
       mine.push(thin.map(([x, y]) => [Math.round((x - ox) / k), Math.round((y - oy) / k)]));
+      raw.push(pts.map(([x, y]) => [(x - ox) / k, (y - oy) / k]));
       tone(mine.length + 2, .08); save();
+      if (!ready) s.effort(Math.min(.9, verdict().share));
+      hold(); quiet = setTimeout(review, guided() ? 650 : 1200);      // další tah oslavu odloží
     },
   });
   const ro = new ResizeObserver(() => { if (!s.gone() && (ink.clientWidth !== w || ink.clientHeight !== h)) { setup(); demonstrate(false); } });
-  const quit = to => { cancelAnimationFrame(demo); ro.disconnect(); hush(); to(); };
+  const quit = to => { hold(); cancelAnimationFrame(demo); ro.disconnect(); hush(); to(); };
   s.v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
     if (x === 'home') quit(home);
     else if (x === 'again') { setup(); demonstrate(); }
-    else if (x === 'clear') { g.clearRect(0, 0, w, h); mine = []; }
+    else if (x === 'clear') { hold(); g.clearRect(0, 0, w, h); mine = []; raw = []; if (!ready) s.effort(0); }
     else if (x === 'path') { state.settings.path = !state.settings.path; save(); setup(); demonstrate(false); }
     else if (x === 'next') {
       written.push(mine.length ? mine : layout(rounds[i].text, style()).strokes);
