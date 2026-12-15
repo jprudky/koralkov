@@ -175,6 +175,64 @@ h1,h2,p{margin:0}
 .gifts button:disabled{background:#ffffff73}
 .gifts button:disabled svg{filter:brightness(0);opacity:.28}
 
+/* ---------- Písmena, knížky, vtipy ---------- */
+.sky .say{grid-area:say}.sky .air{grid-area:air}.sky .btns{grid-area:btns}
+.sky .tale{display:none}.slate .tale{grid-area:tale}
+.slate.sky{grid-template:"top" auto "say" auto "tale" auto "air" minmax(180px,1fr) "btns" auto / minmax(0,1fr);gap:8px}
+.slate .tale:not(:empty){display:flex;align-items:center;gap:20px;background:#fff;color:var(--ink);border-radius:22px;padding:8px 18px 8px 8px;min-height:74px}
+.slate .say{min-height:1.4em}
+.slate .air{background:#fff}
+.slate .flyer{width:clamp(62px,9vw,92px)}
+.slate .flyer.perch{transition:transform .5s}
+.slate .effort{--b:15px}.slate .effort .todo{--c:#dcebf3}
+.line{font-size:clamp(22px,3.4vw,31px);line-height:1.75;flex:1;text-align:center;font-weight:700}
+.own{height:1.9em;vertical-align:-.56em;max-width:100%}
+.own polyline,.glyph polyline{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.own polyline{stroke:#c92d60;stroke-width:11}
+.line .now{border-bottom:4px solid var(--gold)}.line .later{opacity:.45}
+.blank{display:inline-block;width:3.2em;border-bottom:4px solid #c92d60}
+.scene{position:relative;flex:none;width:clamp(150px,27vw,250px);aspect-ratio:1.75;border-radius:16px;overflow:hidden;background:linear-gradient(#8fdcea 72%,#2c9562 72%)}
+.scene.night{display:block;min-height:0;padding:0;background:linear-gradient(#2b2266 72%,#1c5c46 72%)}
+.scene.dusk{background:linear-gradient(#ff9f6b 72%,#1a5fa6 72%)}
+.scene .art{position:absolute;right:7%;bottom:9%;height:74%}
+.scene .hero-fly{position:absolute;left:5%;bottom:12%;width:46%;cursor:pointer}
+.art{display:block}
+.hub,.reader,.joke{background:var(--field,#1a66ad);color:#fff;min-height:100svh;padding:16px max(18px,calc(50vw - 500px)) 28px;display:grid;gap:16px;align-content:start}
+.hub header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hub h2,.reader h2{font-size:clamp(27px,5vw,40px);line-height:1.1;font-weight:800}
+.hub h3{margin:0;font-size:24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tiles>button,.tile>button:first-child{background:#fff;color:var(--ink);border-radius:24px;padding:16px 12px;display:grid;gap:10px;justify-items:center;align-content:center;font-size:20px;line-height:1.2;width:100%;min-height:150px}
+.tiles .art{height:clamp(74px,13svh,120px)}
+.tiles .glyph{height:74px;max-width:100%}
+.tiles i{width:110px}
+.tiles.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tile{display:grid;gap:8px;grid-template-rows:1fr auto}
+.hub .pick{align-items:center}
+.hub .pick button{background:#ffffff38}
+.hub .pick button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.abc button{background:#fff;color:var(--ink);border-radius:16px;min-height:68px;padding:4px 8px;display:grid;place-items:center}
+.abc .glyph{height:56px;max-width:100%}
+.abc .done{background:var(--gold)}
+.play.slate{height:auto;min-height:100svh}
+.reader .top,.joke .top{grid-area:auto}.hub .btns,.reader .btns,.joke .btns{grid-area:auto;align-items:center}
+.tiles .art,.cover .art{background:#8fdcea;border-radius:18px;padding:6px}
+.model{flex:1;text-align:center}.model .glyph{height:66px;max-width:100%;vertical-align:middle}
+.reader,.joke{grid-template-rows:auto minmax(0,1fr) auto auto}
+.reader .scene{width:min(100%,calc(52svh*1.75));justify-self:center;align-self:center}
+.reader .line{background:#fff;color:var(--ink);border-radius:22px;padding:10px 20px;font-size:clamp(25px,4.2vw,38px)}
+.cover{grid-row:span 2;place-self:center;display:grid;justify-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:12px 28px 28px 12px;border-left:18px solid #c92d60;padding:30px 44px;text-align:center}
+.cover .art{height:clamp(120px,28svh,240px)}
+.joke{--field:#ffa23a;color:var(--ink);grid-template-rows:auto auto auto minmax(0,1fr) auto;justify-items:center}
+.joke .top{width:100%}
+.joke .bubble{white-space:normal;max-width:640px;font-size:clamp(23px,4vw,32px);line-height:1.3;padding:16px 26px;border-radius:28px}
+.joke .punch{background:#fff;color:var(--ink)}
+.teller{align-self:end;width:min(64vw,38svh,330px);cursor:pointer}
+[hidden]{display:none!important}
+/* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
+.sky .btns .big[hidden]{display:block!important;visibility:hidden}
+
 /* ---------- Konec kola, rodiče ---------- */
 .finish{background:var(--sky);min-height:100svh;display:grid;align-content:center;justify-items:center;gap:20px;padding:24px;text-align:center}
 .finish h2,.parents h2{font-size:38px;line-height:1.05;font-weight:800}
@@ -224,11 +282,16 @@ h1,h2,p{margin:0}
   .play{padding:10px 12px 14px;gap:8px}
   .eqrow{grid-template-columns:minmax(0,1fr);justify-items:center}
   .say{min-height:2.5em;font-size:18px;text-align:center}
-  .steps{--b:16px;gap:4px}.top{gap:8px}.icon{width:52px}.top .round:not(.icon){padding:0 14px;font-size:16px}
+  .steps{--b:16px;gap:4px}.slate .steps{--b:12px;gap:2px}.top .round{white-space:nowrap}.top{gap:8px}.icon{width:52px}.top .round:not(.icon){padding:0 14px;font-size:16px}
   .sky .say{font-size:18px}
+  .slate .tale:not(:empty){gap:10px;padding:6px 10px 6px 6px}.slate .scene{width:118px}.line{font-size:19px;line-height:1.5}
+  .slate .tale:has(.scene){min-height:0}.slate:has(.scene) .say{display:none}
+  .slate .btns{gap:8px}.slate .btns .round{padding:0 12px;font-size:16px}.slate .btns .big{padding:8px 20px;font-size:20px}
+  .abc{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles>button,.tile>button:first-child{font-size:17px;min-height:120px}
   .pad{gap:6px}.pad button{min-height:54px;border-radius:15px;font-size:26px}
   .work.eat{flex-direction:column-reverse;justify-content:space-evenly;gap:6px}
   .bubble{white-space:nowrap}
   .eater{width:auto;grid-auto-flow:column;align-items:center;gap:12px}.eater svg{width:auto;height:clamp(64px,11svh,104px)}
 }
+@media (max-height:480px){.slate:has(.tale:not(:empty)) .say{display:none}.slate .scene{width:130px}.slate .tale:not(:empty){min-height:0;padding:4px 12px 4px 4px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.parent.hold::before{transition:transform 1.2s linear!important}}

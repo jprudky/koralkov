@@ -41,9 +41,10 @@ export function react(svg, name) {
     if (name === 'sneeze' || name === 'burp') burst(left ? r.left + r.width * .1 : r.right - r.width * .1, r.top + r.height * .65, name === 'burp' ? 5 : 18, left ? -1 : 1);
     const say = el('span', 'blurb');
     say.textContent = t.antics[name];
-    say.style.left = Math.max(70, Math.min(innerWidth - 70, r.left + r.width / 2)) + 'px';
     say.style.top = Math.max(50, r.top - 6) + 'px';
     document.body.append(say);
+    const half = say.offsetWidth / 2 + 6;
+    say.style.left = Math.max(half, Math.min(innerWidth - half, r.left + r.width / 2)) + 'px';
     setTimeout(() => say.remove(), 1150);
   }, late);
 }

@@ -37,7 +37,7 @@ export default {
   turned: (x, y) => `Ahora es ${x} por ${y}. Hay las mismas cuentas. ¿Cuántas?`,
   antics: { sneeze: '¡Achís!', burp: '¡Brrp! Perdón.', giggle: '¡Ji, ji, ji!', hop: '¡Yupi!', spin: '¡Yujuuu!' },
   w: {
-    name: 'El dragón escribe', about: 'Suelta la mano y vuela con el dragón.', levels: ['Calentar', 'Trazos grandes', 'Trazos pequeños'],
+    name: 'El dragón escribe', about: 'Suelta la mano y vuela con el dragón.', levels: ['Soltar la mano', 'Letras y palabras', 'Cuentos y chistes'], loosen: ['Calentar', 'Trazos grandes', 'Trazos pequeños'],
     flown: 'Volado', wardrobe: 'Armario del dragón', closet: 'Armario', show: 'Otra vez', clear: 'Borrar', write: 'Escribir a mano', keys: 'Usar el teclado',
     arms: ['Ponte de pie. Dibuja círculos grandes en el aire con todo el brazo. Se mueve el hombro.', 'Dibuja en el aire un ocho tumbado. Ahora trabaja el codo.', 'Haz olas como en el mar. Se mueve la muñeca.', 'Junta los dedos como con un lápiz y dibuja bucles pequeños.'],
     paths: { circle: 'Vuela en círculos con el dragón. No hace falta seguir bien la línea.', spiral: 'Enrolla un ovillo. Despacio y sin parar.', eight: 'Vuela en un ocho tumbado, una y otra vez.', waves: 'Vuela sobre las olas, ida y vuelta.', bowls: 'Balancéate como un barco, ida y vuelta.', loops: 'Haz bucles. Puedes repasarlos muchas veces.' },
@@ -45,5 +45,11 @@ export default {
     landed: '¡Fuegos artificiales con tus líneas!', got: x => `Un regalo para el dragón: ${x}.`, today: m => `Esta vez habéis volado ${m} juntos.`, coming: m => `Próximo regalo en ${m}.`,
     paper: 'Ahora prueba con un lápiz en un papel grande.',
     items: { nose: 'nariz roja', glasses: 'gafas', hat: 'gorro de lana', moustache: 'bigote', phones: 'auriculares', crown: 'corona' },
+  },
+  s: {
+    script: 'Tipo de letra', scripts: ['Imprenta', 'Sin unir', 'Ligada'], letters: 'Letras', words: 'Palabras', sentences: 'Frases cortas', choose: 'Elige una letra. Luego vendrán más.',
+    path: 'Recorre el camino con un trazo suave.', alone: 'Ahora sin camino, como le guste a tu mano.', word: 'Escríbelo a tu ritmo.', pathOn: 'Ver el camino', pathOff: 'Ocultar el camino',
+    stories: 'Libros del dragón', jokes: 'Chistes del dragón', fill: 'Escribe la palabra que falta en el cuento.', book: '¡Tu libro está terminado!', read: 'Leer', rewrite: 'Escribir otra vez', listen: 'Léemelo', end: 'Fin',
+    why: '¡Dímelo!', more: 'Otro más', prize: 'Un chiste de premio', dragonSays: 'El dragón cuenta',
   },
 };

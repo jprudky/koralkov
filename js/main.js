@@ -7,7 +7,8 @@ import { t, langs, setLang, detect } from './i18n/index.js';
 import { tone, fanfare, speak, hush } from './audio.js';
 import { react, peek } from './antics.js';
 import { paper } from './ink.js';
-import { setup, warmup, strokes, wardrobe, metres, claim } from './write.js';
+import { setup, wardrobe, metres, claim } from './write.js';
+import { loosen, letters, stories } from './book.js';
 
 const app = document.getElementById('app');
 const $ = (s, r = app) => r.querySelector(s);
@@ -51,7 +52,7 @@ function home() {
     </section>`);
   v.onclick = e => {
     const w = e.target.closest('[data-w]');
-    if (w) { [warmup, () => strokes(false), () => strokes(true), wardrobe][+w.dataset.w](); return; }
+    if (w) { [loosen, letters, stories, wardrobe][+w.dataset.w](); return; }
     if (e.target.closest('[data-head]')) { react($('.hero .dragon', v)); return; }
     const b = e.target.closest('[data-l]'), s = e.target.closest('[data-bar]'), r = e.target.closest('[data-r]');
     if (r) {

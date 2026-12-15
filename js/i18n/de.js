@@ -37,7 +37,7 @@ export default {
   turned: (x, y) => [`Jetzt ist es ${x} mal ${y}. Es sind gleich viele Perlen. Wie viele?`, `Jetzt ist es ${mul(x, y)}. Es sind gleich viele Perlen. Wie viele?`],
   antics: { sneeze: 'Hatschi!', burp: 'Rülps! Pardon.', giggle: 'Hihihi!', hop: 'Juhu!', spin: 'Huiii!' },
   w: {
-    name: 'Drache schreibt', about: 'Lockere deine Hand und flieg mit dem Drachen.', levels: ['Aufwärmen', 'Große Schwünge', 'Kleine Schwünge'],
+    name: 'Drache schreibt', about: 'Lockere deine Hand und flieg mit dem Drachen.', levels: ['Hand lockern', 'Buchstaben, Wörter', 'Geschichten, Witze'], loosen: ['Aufwärmen', 'Große Schwünge', 'Kleine Schwünge'],
     flown: 'Geflogen', wardrobe: 'Drachengarderobe', closet: 'Garderobe', show: 'Noch mal zeigen', clear: 'Löschen', write: 'Mit der Hand schreiben', keys: 'Tastatur benutzen',
     arms: ['Steh auf. Male mit dem ganzen Arm große Kreise in die Luft. Die Schulter bewegt sich.', 'Male eine liegende Acht in die Luft. Jetzt arbeitet der Ellbogen.', 'Mach Wellen wie im Meer. Das Handgelenk bewegt sich.', 'Halte die Finger wie mit einem Stift und male kleine Schleifen.'],
     paths: { circle: 'Flieg mit dem Drachen im Kreis. Du musst die Linie nicht treffen.', spiral: 'Wickle ein Wollknäuel. Schön langsam und ohne Pause.', eight: 'Flieg eine liegende Acht, immer wieder.', waves: 'Flieg über die Wellen, hin und zurück.', bowls: 'Schaukle wie ein Boot, hin und her.', loops: 'Mach Schleifen. Gern mehrmals übereinander.' },
@@ -45,5 +45,11 @@ export default {
     landed: 'Feuerwerk aus deinen Linien!', got: x => `Ein Geschenk für den Drachen: ${x}!`, today: m => `Dieses Mal seid ihr zusammen ${m} geflogen.`, coming: m => `Nächstes Geschenk in ${m}.`,
     paper: 'Probier es jetzt mit einem Stift auf großem Papier.',
     items: { nose: 'rote Nase', glasses: 'Brille', hat: 'Bommelmütze', moustache: 'Schnurrbart', phones: 'Kopfhörer', crown: 'Krone' },
+  },
+  s: {
+    script: 'Schrift', scripts: ['Druckschrift', 'Unverbunden', 'Verbunden'], letters: 'Buchstaben', words: 'Wörter', sentences: 'Kurze Sätze', choose: 'Such dir einen Buchstaben aus. Weitere kommen von selbst.',
+    path: 'Fahr den Weg in einem Schwung nach.', alone: 'Und jetzt ohne Weg, so wie deine Hand es mag.', word: 'Schreib es in deinem Tempo.', pathOn: 'Weg zeigen', pathOff: 'Weg verstecken',
+    stories: 'Drachenbücher', jokes: 'Drachenwitze', fill: 'Schreib das fehlende Wort in die Geschichte.', book: 'Dein Buch ist fertig!', read: 'Lesen', rewrite: 'Neu schreiben', listen: 'Lies es mir vor', end: 'Ende',
+    why: 'Sag schon!', more: 'Noch einer', prize: 'Ein Witz zur Belohnung', dragonSays: 'Der Drache erzählt',
   },
 };

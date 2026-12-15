@@ -1,0 +1,254 @@
+// Písmena, slova, věty, dráčkovy knížky s vlastním rukopisem a vtipy.
+import { el } from './beads.js';
+import { state, save } from './store.js';
+import { t, langs } from './i18n/index.js';
+import { tone, fanfare, fx, speak, hush } from './audio.js';
+import { headSVG, flyerSVG } from './dragon.js';
+import { react } from './antics.js';
+import { surface, track } from './ink.js';
+import { along, length } from './shapes.js';
+import { layout, alphabet } from './glyphs.js';
+import { tales, SCENES, split, artSVG } from './tales/index.js';
+import { stage, landing, show, home, warmup, strokes, hooks } from './write.js';
+
+const lang = () => Object.keys(langs).find(k => langs[k] === t);
+const tale = () => tales[lang()];
+/** Ukrajinština má zatím jen tiskací písmo. */
+const style = () => lang() === 'uk' ? 0 : state.settings.script;
+/** Postupně bere další položky ze seznamu, aby se neopakovaly. */
+function take(kind, list, n) {
+  const key = kind + lang(), from = state.next[key] || 0;
+  state.next[key] = (from + n) % list.length; save();
+  return Array.from({ length: n }, (_, i) => (from + i) % list.length);
+}
+
+/* ---------- Písmo jako obrázek ---------- */
+const poly = (lines, cls) => lines.map(p => `<polyline class="${cls}" points="${p.map(q => q.map(v => Math.round(v * 10) / 10).join(',')).join(' ')}"/>`).join('');
+const glyphSVG = text => { const g = layout(text, style()); return `<svg class="glyph" viewBox="-8 -32 ${g.w + 16} 190" aria-hidden="true">${poly(g.strokes, '')}</svg>`; };
+/** Rukopis dítěte vložený do řádku textu (základní linka sedí na řádku). */
+function handSVG(lines, label) {
+  const xs = lines.flat().map(p => p[0]), a = Math.min(...xs), w = Math.max(...xs) - a;
+  return `<svg class="own" viewBox="${a - 8} -34 ${w + 16} 190" role="img" aria-label="${label}">${poly(lines, '')}</svg>`;
+}
+const GAP = '<span class="blank"></span>';
+
+/* ---------- Psací stůl ---------- */
+/**
+ * rounds: [{ text, guide, say, read, head }]; guide: true/false nebo 'own' (dítě si přepíná samo)
+ * head(written) vrací HTML nad papírem, done(written) dostane rukopis v jednotkách písma.
+ */
+function desk(rounds, done, again) {
+  const start = state.fly, written = [];
+  const s = stage(rounds.length, `<button class="round" data-x="clear">${t.w.clear}</button><button class="round" data-x="path"></button><button class="big" data-x="next" hidden>${t.next}</button>`);
+  s.v.classList.add('slate');
+  const ink = s.$('.ink'), next = s.$('[data-x=next]'), toggle = s.$('[data-x=path]'), flyer = s.flyer;
+  let i = 0, g, w, h, k = 1, ox = 0, oy = 0, lines = [], points = [], left = new Set(), total = 1, done_ = 0, mine = [], ready = false, demo = 0, last, width = 10, hue = 0;
+
+  const guided = () => rounds[i].guide === 'own' ? state.settings.path : rounds[i].guide;
+  const perch = () => { flyer.classList.add('left', 'perch'); flyer.style.transform = `translate(${w - flyer.offsetWidth - 6}px,4px)`; };
+  const setup = () => {
+    cancelAnimationFrame(demo);
+    ({ g, w, h } = surface(ink));
+    const G = surface(s.$('.guide')).g, m = layout(rounds[i].text, style()), top = Math.min(62, h * .16);
+    k = Math.min((h - top - 8) / 186, (w - 36) / m.w, 3.4);
+    ox = (w - m.w * k) / 2; oy = top + (h - top - 186 * k) / 2 + 32 * k;
+    lines = m.strokes.map(p => p.map(([x, y]) => [ox + x * k, oy + y * k]));
+    width = Math.max(5, Math.min(18, 9 * k));
+    // linky
+    for (const [y, c, dash] of [[0, '#b9d3e6', [6, 8]], [50, '#b9d3e6', [6, 8]], [100, '#e58aa5', []]]) {
+      G.strokeStyle = c; G.lineWidth = 2; G.setLineDash(dash);
+      G.beginPath(); G.moveTo(12, oy + y * k); G.lineTo(w - 12, oy + y * k); G.stroke();
+    }
+    G.setLineDash([]);
+    if (guided()) {
+      Object.assign(G, { lineCap: 'round', lineJoin: 'round', strokeStyle: '#cfe6f3', lineWidth: width * 1.6 });
+      for (const l of lines) { G.beginPath(); l.forEach((p, j) => j ? G.lineTo(...p) : G.moveTo(...p)); G.stroke(); }
+    }
+    points = lines.flatMap(l => { const L = length(l), out = []; for (let d = 0; d <= L; d += Math.max(5, 9 * k)) out.push(along(l, d)); return out; });
+    total = lines.reduce((n, l) => n + length(l), 0);
+    Object.assign(g, { lineCap: 'round', lineJoin: 'round', lineWidth: width });
+    left = new Set(points.keys()); done_ = 0; mine = []; ready = false; next.hidden = true;
+    toggle.hidden = rounds[i].guide !== 'own';
+    toggle.textContent = state.settings.path ? t.s.pathOff : t.s.pathOn;
+    s.step(i, rounds.length); s.effort(0); perch();
+  };
+  const head = () => { s.$('.tale').innerHTML = rounds[i].head?.(written) || ''; };
+  const demonstrate = (aloud = true) => {
+    cancelAnimationFrame(demo);
+    s.$('.say').textContent = rounds[i].say;
+    if (aloud) speak(...[rounds[i].read, rounds[i].say].filter(Boolean));
+    const G = s.$('.guide').getContext('2d');
+    let t0 = 0, n = 0, from = 0;
+    const speed = Math.max(170, total / 7);     // delší slovo se předvede nejvýš za 7 s
+    Object.assign(G, { lineCap: 'round', lineJoin: 'round' });
+    flyer.classList.remove('left', 'perch');
+    let at = lines[0][0];
+    const frame = now => {
+      if (s.gone()) return;
+      t0 ||= now;
+      const l = lines[n], L = length(l), d = Math.min(L, (now - t0) / 1000 * speed - from), p = along(l, Math.max(0, d));
+      if (guided()) { G.strokeStyle = '#ffc629'; G.lineWidth = width * .7; G.beginPath(); G.moveTo(at[0], at[1]); G.lineTo(p[0], p[1]); G.stroke(); }
+      at = p; s.fly(p[0], p[1], 1);
+      if (d >= L) { from += L + speed * .16; if (++n >= lines.length) { perch(); return; } at = lines[n][0]; }
+      demo = requestAnimationFrame(frame);
+    };
+    demo = requestAnimationFrame(frame);
+  };
+  const progress = () => {
+    // Přesnost se nehodnotí: stačí zhruba projet písmeno, nebo napsat podobné množství čar.
+    const share = Math.max(guided() ? (1 - left.size / points.length) / .72 : 0, done_ / total / (guided() ? 1.3 : .6));
+    s.effort(Math.min(1, share));
+    if (share >= 1 && !ready) { ready = true; next.hidden = false; fanfare(); react(flyer.firstChild); }
+  };
+  track(ink, {
+    start(x, y) { cancelAnimationFrame(demo); perch(); last = [x, y]; g.fillStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.arc(x, y, width / 2, 0, 7); g.fill(); },
+    move(x, y, d) {
+      hue = (hue + d * .35) % 360;
+      g.strokeStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.moveTo(...last); g.lineTo(x, y); g.stroke();
+      last = [x, y]; done_ += d;
+      const reach = Math.max(22, 17 * k);
+      for (const j of left) if (Math.hypot(points[j][0] - x, points[j][1] - y) < reach) left.delete(j);
+      progress();
+    },
+    end(pts) {
+      const step = Math.ceil(pts.length / 44), thin = pts.filter((_, j) => j % step === 0 || j === pts.length - 1);
+      if (thin.length === 1) thin.push([thin[0][0] + 1, thin[0][1]]);     // tečka
+      mine.push(thin.map(([x, y]) => [Math.round((x - ox) / k), Math.round((y - oy) / k)]));
+      tone(mine.length + 2, .08); save();
+    },
+  });
+  const ro = new ResizeObserver(() => { if (!s.gone() && (ink.clientWidth !== w || ink.clientHeight !== h)) { setup(); demonstrate(false); } });
+  const quit = to => { cancelAnimationFrame(demo); ro.disconnect(); hush(); to(); };
+  s.v.onclick = e => {
+    const x = e.target.closest('[data-x]')?.dataset.x;
+    if (x === 'home') quit(home);
+    else if (x === 'again') { setup(); demonstrate(); }
+    else if (x === 'clear') { g.clearRect(0, 0, w, h); mine = []; }
+    else if (x === 'path') { state.settings.path = !state.settings.path; save(); setup(); demonstrate(false); }
+    else if (x === 'next') {
+      written.push(mine.length ? mine : layout(rounds[i].text, style()).strokes);
+      if (++i < rounds.length) { head(); setup(); demonstrate(); }
+      else quit(() => done(written, start, again));
+    }
+  };
+  show(s.v); head(); setup(); demonstrate(); ro.observe(ink);
+}
+/** Čáry pro závěrečný ohňostroj. */
+const art = written => written.flat().filter(p => p.length > 4).sort((a, b) => b.length - a.length).slice(0, 8).map(p => p.map(([x, y]) => [x / 100, y / 100]));
+
+/* ---------- Rozcestníky ---------- */
+function hub(title, html, click) {
+  const v = el('main', 'hub', `<header><h2>${title}</h2><button class="round" data-x="home">${t.home}</button></header>${html}`);
+  v.onclick = e => {
+    if (e.target.closest('[data-x=home]')) { hush(); home(); return; }
+    const d = e.target.closest('.dragon');
+    if (d) react(d);
+    const b = e.target.closest('[data-go]');
+    if (b) click(b.dataset.go, b);
+  };
+  show(v);
+}
+export function loosen() {
+  hub(t.w.levels[0], `<div class="tiles">${t.w.loosen.map((l, i) => `<button data-go="${i}">${artSVG(['cloud', 'sun', 'star'][i])}<span>${l}</span></button>`).join('')}</div>`,
+    go => [warmup, () => strokes(false), () => strokes(true)][go]());
+}
+export function letters() {
+  const script = lang() === 'uk' ? '' : `<div class="pick" role="group" aria-label="${t.s.script}"><span>${t.s.script}</span>${t.s.scripts.map((n, i) => `<button data-go="s${i}" aria-pressed="${i === style()}">${n}</button>`).join('')}</div>`;
+  const list = alphabet(lang());
+  hub(t.w.levels[1], `${script}
+    <div class="tiles wide"><button data-go="words">${glyphSVG(tale().words[2])}<span>${t.s.words}</span></button><button data-go="sentences">${glyphSVG(tale().sentences[0])}<span>${t.s.sentences}</span></button></div>
+    <p>${t.s.choose}</p><div class="abc">${list.map((c, i) => `<button data-go="l${i}" aria-label="${c}" ${state.wrote[c] ? 'class="done"' : ''}>${glyphSVG(c)}</button>`).join('')}</div>`,
+  go => {
+    if (go[0] === 's' && go.length === 2) { state.settings.script = +go[1]; save(); letters(); }
+    else if (go === 'words') words();
+    else if (go === 'sentences') sentence();
+    else practise(+go.slice(1));
+  });
+}
+function practise(from) {
+  const list = alphabet(lang()), set = [0, 1, 2, 3].map(i => list[(from + i) % list.length]);
+  desk(set.flatMap(c => {
+    const text = c === 'ß' ? 'ß' : `${c.toLocaleUpperCase(t.locale)} ${c}`;
+    return [{ text, guide: true, say: t.s.path, read: c }, { text, guide: false, say: t.s.alone, head: () => `<div class="model">${glyphSVG(text)}</div>` }];
+  }), (w, start) => {
+    for (const c of set) state.wrote[c] = (state.wrote[c] || 0) + 1;
+    save(); landing(art(w), start, letters);
+  });
+}
+function words() {
+  const all = tale().words;
+  desk(take('words', all, 4).map(i => ({ text: all[i], guide: 'own', say: t.s.word, read: all[i] })), (w, start) => landing(art(w), start, words));
+}
+function sentence() {
+  const all = tale().sentences, text = all[take('sentences', all, 1)[0]], parts = text.split(' ');
+  desk(parts.map((p, i) => ({
+    text: p, guide: 'own', say: t.s.word, read: i ? p : text,
+    head: done => `<p class="line">${parts.map((x, j) => j < done.length ? handSVG(done[j], x) : `<span class="${j === done.length ? 'now' : 'later'}">${x}</span>`).join(' ')}</p>`,
+  })), (w, start) => landing(art(w), start, sentence));
+}
+
+/* ---------- Dráčkovy knížky ---------- */
+const scene = ([pic, sky]) => `<div class="scene ${sky}">${artSVG(pic)}<div class="hero-fly">${flyerSVG(state.worn)}</div></div>`;
+const key = id => id + lang();
+export function stories() {
+  hub(t.w.levels[2], `<h3>${t.s.stories}</h3><div class="tiles books">${SCENES.map((b, i) => `
+      <div class="tile"><button data-go="b${i}">${artSVG(b.cover)}<span>${tale().stories[i][0]}</span></button>${state.books[key(b.id)] ? `<button class="round" data-go="r${i}">${t.s.read}</button>` : ''}</div>`).join('')}
+    </div><div class="tiles wide"><button data-go="joke"><i>${headSVG(state.worn)}</i><span>${t.s.jokes}</span></button></div>`,
+  go => { if (go === 'joke') joke(); else if (go[0] === 'r') read(+go[1]); else writeStory(+go[1]); });
+}
+function writeStory(i) {
+  const pages = tale().stories[i][1].map(split);
+  desk(pages.map(([a, word, z], j) => ({
+    text: word, guide: 'own', say: t.s.fill, read: a + word + z,
+    head: () => `${scene(SCENES[i].pages[j])}<p class="line">${a}${GAP}${z}</p>`,
+  })), (w, start) => {
+    state.books[key(SCENES[i].id)] = w; save();
+    read(i, () => landing(art(w), start, stories));
+  });
+}
+/** Hotová knížka: text příběhu se slovy napsanými rukou dítěte. */
+function read(i, after) {
+  const pages = tale().stories[i][1].map(split), hand = state.books[key(SCENES[i].id)];
+  const v = el('main', 'reader');
+  let j = -1;
+  const say = () => { const [a, w, z] = pages[j]; speak(a + w + z); };
+  const page = () => {
+    const cover = j < 0, [a, word, z] = cover ? [] : pages[j];
+    v.innerHTML = `<div class="top"><button class="round" data-x="home">${t.home}</button>${cover ? '' : `<button class="round" data-x="listen">${t.s.listen}</button>`}</div>
+      ${cover ? `<div class="cover">${artSVG(SCENES[i].cover)}<h2>${tale().stories[i][0]}</h2>${after ? `<p>${t.s.book}</p>` : ''}</div>` : `${scene(SCENES[i].pages[j])}<p class="line">${a}${handSVG(hand[j], word)}${z}</p>`}
+      <div class="btns"><button class="big" data-x="next">${cover ? t.s.read : j === pages.length - 1 ? t.s.end : t.next}</button></div>`;
+    if (cover) { speak(tale().stories[i][0]); return; }
+    say();
+    setTimeout(() => { const d = v.querySelector('.hero-fly .dragon'); if (d?.isConnected) react(d, SCENES[i].pages[j][2]); }, 900);
+  };
+  v.onclick = e => {
+    const x = e.target.closest('[data-x]')?.dataset.x, d = e.target.closest('.dragon');
+    if (d) react(d);
+    else if (x === 'home') { hush(); home(); }
+    else if (x === 'listen') say();
+    else if (x === 'next') { if (++j < pages.length) page(); else { hush(); (after || stories)(); } }
+  };
+  show(v); page();
+}
+
+/* ---------- Vtipy ---------- */
+export function joke() {
+  const all = tale().jokes, [ask, punch] = all[take('jokes', all, 1)[0]];
+  const v = el('main', 'joke', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
+    <p class="bubble ask">${ask}</p><p class="bubble punch" hidden>${punch}</p>
+    <div class="teller">${headSVG(state.worn)}</div>
+    <div class="btns"><button class="big" data-x="why">${t.s.why}</button><button class="big" data-x="more" hidden>${t.s.more}</button></div>`);
+  const $ = q => v.querySelector(q), dragon = $('.dragon');
+  v.onclick = e => {
+    const x = e.target.closest('[data-x]')?.dataset.x;
+    if (x === 'home') { hush(); home(); }
+    else if (x === 'more') { hush(); joke(); }
+    else if (x === 'why') {
+      $('.punch').hidden = false; $('[data-x=why]').hidden = true; $('[data-x=more]').hidden = false;
+      speak(punch); dragon.classList.add('open'); setTimeout(() => dragon.classList.remove('open'), 900);
+      setTimeout(() => { if (dragon.isConnected) react(dragon, 'giggle'); }, 1400 + punch.length * 55);   // smát se až po pointě
+    } else if (e.target.closest('.dragon')) react(dragon);
+  };
+  show(v); fx('hop'); speak(ask);
+}
+hooks.joke = joke;

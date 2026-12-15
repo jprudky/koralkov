@@ -22,16 +22,21 @@ function wear(id, on) {
   if (on) state.worn.push(id);
 }
 
+/** Vtip za odměnu doplní book.js. */
+export const hooks = { joke: null };
 let app, goHome;
+export const home = () => goHome();
 export const setup = (root, home) => { app = root; goHome = home; };
-const show = node => { app.replaceChildren(node); scrollTo(0, 0); };
+export const show = node => {
+  document.querySelectorAll('.blurb').forEach(b => b.remove());
+  app.replaceChildren(node); scrollTo(0, 0); };
 const random = a => a[Math.floor(Math.random() * a.length)];
 
 /** Společná obloha: nahoře lišta a pokyn, pod tím plocha s drakem. */
-function stage(steps, buttons) {
+export function stage(steps, buttons) {
   const v = el('main', 'play sky', `
     <div class="top"><button class="round" data-x="home">${t.home}</button><div class="steps" role="img"></div><button class="round" data-x="again">${t.w.show}</button></div>
-    <p class="say" aria-live="polite"></p>
+    <p class="say" aria-live="polite"></p><div class="tale"></div>
     <div class="air"><canvas class="guide"></canvas><canvas class="ink"></canvas><div class="flyer">${flyerSVG(state.worn)}</div><div class="effort"></div></div>
     <div class="btns">${buttons}</div>`);
   v.dataset.g = 'fly';
@@ -175,13 +180,13 @@ export function strokes(small) {
 }
 
 /* ---------- Odměna: ohňostroj z vlastních čar ---------- */
-function landing(art, start, again) {
+export function landing(art, start, again) {
   const fresh = claim(), coming = GIFTS.find(g => g.at > state.fly);
   const title = fresh.length ? t.w.got(t.w.items[fresh.at(-1).id]) : t.w.landed;
   const v = el('main', 'night', `<canvas></canvas><div class="flyer">${flyerSVG(state.worn)}</div>
     <section><h2>${title}</h2>${fresh.length ? `<div class="gift">${headSVG(state.worn)}</div>` : ''}
     <p><b>${t.w.today(metres(state.fly - start))}</b> ${coming ? t.w.coming(metres(coming.at - state.fly + .05)) : ''}</p><p>${t.w.paper}</p>
-    <div class="btns"><button class="big" data-x="home">${t.toDragon}</button><button class="round" data-x="again">${t.again}</button></div></section>`);
+    <div class="btns"><button class="big" data-x="home">${t.toDragon}</button><button class="round" data-x="joke">${t.s.prize}</button><button class="round" data-x="again">${t.again}</button></div></section>`);
   show(v);
   const { g, w, h } = surface(v.querySelector('canvas')), flyer = v.querySelector('.flyer'), shows = art.filter(a => a.length > 3).slice(0, 8);
   const sky = Math.max(h * .3, v.querySelector('section').offsetTop), stars = Array.from({ length: 60 }, () => [Math.random() * w, Math.random() * h, Math.random() * 1.6 + .4]);
@@ -225,7 +230,7 @@ function landing(art, start, again) {
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x, d = e.target.closest('.dragon');
     if (d) react(d);
-    else if (x === 'home') { hush(); goHome(); } else if (x) again();
+    else if (x === 'home') { hush(); goHome(); } else if (x === 'joke') hooks.joke(); else if (x) again();
   };
 }
 

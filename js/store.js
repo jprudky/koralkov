@@ -10,7 +10,10 @@ const fresh = () => ({
   got: [],     // dárky pro draka
   worn: [],    // co má drak na sobě
   hand: {},    // vzory rukopisu: { 4: [tahy, …] }
-  settings: { write: false, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
+  wrote: {},   // kolikrát dítě psalo které písmeno
+  next: {},    // kde pokračovat ve slovech, větách a vtipech
+  books: {},   // knížky s rukopisem dítěte
+  settings: { write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
 function load() {
   const f = fresh();

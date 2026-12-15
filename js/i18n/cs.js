@@ -41,7 +41,7 @@ export default {
   turned: (x, y) => [`Teď je to ${x} krát ${y}. Korálků je pořád stejně. Kolik?`, `Teď je to ${mul(x, y)}. Korálků je pořád stejně. Kolik?`],
   antics: { sneeze: 'Hapčí!', burp: 'Krk! Pardon.', giggle: 'Hihihi!', hop: 'Juchů!', spin: 'Uííí!' },
   w: {
-    name: 'Dráček píše', about: 'Rozhýbej ruku a leť s drakem.', levels: ['Rozcvička', 'Velké tahy', 'Menší tahy'],
+    name: 'Dráček píše', about: 'Rozhýbej ruku a leť s drakem.', levels: ['Rozhýbej ruku', 'Písmena a slova', 'Příběhy a vtipy'], loosen: ['Rozcvička', 'Velké tahy', 'Menší tahy'],
     flown: 'Nalétáno', wardrobe: 'Dračí šatník', closet: 'Šatník', show: 'Ukaž znovu', clear: 'Smazat', write: 'Psát rukou', keys: 'Psát na klávesnici',
     arms: ['Postav se. Celou paží kresli do vzduchu velká kola. Hýbe se rameno.', 'Maluj ve vzduchu ležatou osmičku. Teď hlavně pracuje loket.', 'Udělej rukou vlnky na moři. Hýbe se zápěstí.', 'Dej prsty k sobě jako na tužce a kresli malé kličky.'],
     paths: { circle: 'Leť s drakem dokola. Čáru trefit nemusíš.', spiral: 'Namotej klubíčko. Pěkně pomalu a bez zastavení.', eight: 'Leť ležatou osmičku. Pořád dokola.', waves: 'Leť přes vlny, sem a zase zpátky.', bowls: 'Houpej se jako loďka, sem a tam.', loops: 'Dělej kličky. Klidně několikrát přes sebe.' },
@@ -49,5 +49,11 @@ export default {
     landed: 'Ohňostroj z tvých čar!', got: x => `Drak dostal dárek: ${x}!`, today: m => `Teď jste spolu nalétali ${m}.`, coming: m => `Další dárek za ${m}.`,
     paper: 'Teď si to zkus tužkou na velký papír.',
     items: { nose: 'červený nos', glasses: 'brýle', hat: 'kulich', moustache: 'knír', phones: 'sluchátka', crown: 'koruna' },
+  },
+  s: {
+    script: 'Písmo', scripts: ['Tiskací', 'Nespojované', 'Psací'], letters: 'Písmena', words: 'Slova', sentences: 'Krátké věty', choose: 'Vyber si písmenko. Další přijdou samy.',
+    path: 'Projeď cestu jedním plynulým tahem.', alone: 'A teď bez cesty, jak to máš v ruce.', word: 'Napiš to svým tempem.', pathOn: 'Ukázat cestu', pathOff: 'Schovat cestu',
+    stories: 'Dráčkovy knížky', jokes: 'Dračí vtipy', fill: 'Dopiš slovo do příběhu.', book: 'Tvoje knížka je hotová!', read: 'Přečíst', rewrite: 'Napsat znovu', listen: 'Přečti mi to', end: 'Konec',
+    why: 'Řekni mi to!', more: 'Ještě jeden', prize: 'Vtip za odměnu', dragonSays: 'Drak vypráví',
   },
 };
