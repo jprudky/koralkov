@@ -53,4 +53,12 @@ export default {
     why: '¡Dímelo!', more: 'Otro más', prize: 'Un chiste de premio', dragonSays: 'El dragón cuenta',
   },
   a: { title: 'Sonido y lectura en voz alta', tones: 'Probar los sonidos', reading: 'Probar la lectura', off: 'El sonido está apagado en el juego. Activar', tonesOk: 'Los sonidos funcionan. Si no oyes nada, sube el volumen.', tonesBad: 'Los sonidos no han arrancado. Cierra el juego del todo y ábrelo otra vez.', readOk: 'La lectura funciona.', readBad: 'El dispositivo no ha empezado a leer.', voice: 'Voz', noVoice: 'Safari no ofrece ninguna voz para este idioma, pero el juego lo intentará.', help: 'Puedes descargar una voz en los Ajustes del dispositivo: Accesibilidad, la sección de contenido leído, Voces. Después cierra el juego y ábrelo otra vez.', sample: 'Hola, soy el dragoncito. Tres más dos son cinco.' },
+  d: {
+    quest: 'La aventura de hoy', go: '¡Vamos!', cont: 'Seguir', doneToday: 'Por hoy está todo. El dragón duerme.', pick: 'Elige por dónde empezar.',
+    parts: { math: 'Contar', write: 'Cuento', extra: 'Sorpresa' }, finished: '¡Aventura cumplida!', sleep: 'El dragón se va a dormir. Mañana te espera otra aventura.', plus: n => `Se han sumado ${n} cuentas al tesoro.`, weekend: '¡Bonus de fin de semana!',
+    mission: 'Misión sin tableta', did: '¡Lo he hecho!', riddle: '¿Qué es?', tryAgain: 'Prueba otro dibujo.', yes: '¡Sí, eso es!',
+    hoard: 'Tesoro del dragón', week: 'Cofre de la semana', month: 'Dibujo del mes', year: 'Mapa del año', chestOf: (n, g) => `${n} de ${g} cuentas`, open: 'Abrir el cofre', opened: 'El cofre está abierto. El lunes empieza otro.', before: n => `La semana pasada: ${n}`,
+    monthHint: 'Cada diez cuentas descubren un trozo.', monthDone: '¡El dibujo está completo!', yearTotal: n => `Este año: ${n}`, stickers: 'Pegatinas de los cofres',
+    yawn: 'El dragón bosteza. ¿Hacemos una pausa?', night: 'Buenas noches', bit: 'Un ratito más', pRest: 'Cuándo propone el dragón una pausa', never: 'Nunca', min: n => `${n} min`, pToday: n => `Hoy en el juego: ${n} min`,
+  },
 };

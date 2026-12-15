@@ -14,6 +14,24 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 
 **Dráčkovy knížky:** čtyři příběhy po pěti stránkách. Dítě do každé stránky dopíše slovo a hotová knížka ho ukáže jeho vlastním rukopisem. **Dračí vtipy** jsou v nabídce i jako odměna po psaní. Texty všech jazyků jsou v `js/tales/`, slovo k dopsání je ve složených závorkách.
 
+## Denní výprava a poklad
+
+Každý den čekají tři krátké části v libovolném pořadí: počítání (každý druhý den to, co minule nešlo), jedna stránka příběhu na pokračování a překvapení (mise bez tabletu, hádanka nebo vtip). Pak jde drak spát. Hrát dál se dá, bonus už ale nepřibude.
+
+- **Týden:** truhla se otevře po 100 korálcích, zhruba za čtyři výpravy ze sedmi dnů. Je v ní samolepka.
+- **Měsíc:** každých 10 korálků odkryje dílek obrázku.
+- **Rok:** mapa dvanácti měsíců.
+
+Vynechaný den nic nebere a příběh počká. Hra nepočítá dny v řadě. Po nastavené době (výchozích 20 minut, mění se v části Pro rodiče) drak nabídne pauzu.
+
+Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů v každém jazyce (`js/tales/`), potom se opakuje. Pravidla dne jsou v `js/day.js`.
+
+## Bezpečí
+
+- Žádné fotky, jména, účty, chat, reklama, nákupy ani odkazy ven.
+- Nic se neodesílá. `Content-Security-Policy` v `index.html` dovoluje načítat jen vlastní soubory hry.
+- Postup i rukopis zůstávají v zařízení.
+
 ## Pravidla hry
 
 - Kolo má pět úloh. Není tu čas, životy ani prohra.

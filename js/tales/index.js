@@ -13,6 +13,14 @@ export const SCENES = [
   { id: 'moon', cover: 'moon', pages: [['moon', 'night', 'hop'], ['cloud', 'night', 'spin'], ['star', 'night', 'giggle'], ['cake', 'night', 'burp'], ['house', 'night', 'hop']] },
   { id: 'friend', cover: 'fish', pages: [['boat', 'day', 'hop'], ['sea', 'day', 'spin'], ['fish', 'day', 'giggle'], ['ball', 'day', 'hop'], ['sunset', 'dusk', 'giggle']] },
 ];
+/** Obrázky k 28 stránkám příběhu na pokračování a k hádankám. */
+export const SERIAL = [
+  ['bed0', 'day', 'giggle'], ['map', 'day', 'hop'], ['tree', 'day', 'hop'], ['owl', 'dusk', 'hop'], ['map', 'day', 'giggle'], ['key', 'day', 'spin'], ['sea', 'day', 'hop'],
+  ['boat', 'day', 'hop'], ['sea', 'day', 'spin'], ['fish', 'day', 'giggle'], ['shell', 'day', 'hop'], ['key', 'day', 'spin'], ['cake', 'day', 'burp'], ['rainbow', 'day', 'hop'],
+  ['cloud', 'day', 'spin'], ['star', 'night', 'giggle'], ['star', 'night', 'hop'], ['house', 'night', 'hop'], ['moon', 'night', 'spin'], ['house', 'night', 'giggle'], ['chest', 'night', 'hop'],
+  ['mouse', 'night', 'sneeze'], ['bed0', 'night', 'giggle'], ['flakes', 'night', 'sneeze'], ['fire', 'night', 'sneeze'], ['chest', 'night', 'spin'], ['cake', 'day', 'burp'], ['mouse', 'day', 'hop'],
+].map(([a, ...r]) => [a === 'bed0' ? 'beads' : a, ...r]);
+export const RIDDLES = ['sun', 'moon', 'snowman', 'tree', 'fish', 'boat', 'house', 'key', 'owl', 'rainbow', 'shell', 'cup'];
 const snowman = top => `<circle cx="60" cy="88" r="30" fill="#fff"/><circle cx="60" cy="44" r="21" fill="#fff"/><circle cx="53" cy="40" r="3" fill="#2a1b4a"/><circle cx="67" cy="40" r="3" fill="#2a1b4a"/><path d="M60 45l20 5-20 4z" fill="#ff9c3a"/><circle cx="60" cy="80" r="3" fill="#2a1b4a"/><circle cx="60" cy="94" r="3" fill="#2a1b4a"/>${top}`;
 const STAR = 'M60 10l14 33 36 3-27 24 8 35-31-19-31 19 8-35-27-24 36-3z';
 const WAVES = '<path d="M0 78q15-16 30 0t30 0 30 0 30 0v42H0z" fill="#2477c4"/><path d="M0 94q15-14 30 0t30 0 30 0 30 0v26H0z" fill="#1a5fa6"/>';
@@ -34,6 +42,15 @@ const ART = {
   sea: WAVES + '<circle cx="92" cy="30" r="17" fill="#ffc629"/>',
   fish: '<path d="M84 60l30-24v48z" fill="#ff7a2e"/><ellipse cx="54" cy="60" rx="42" ry="28" fill="#ff9c3a"/><circle cx="34" cy="52" r="8" fill="#fff"/><circle cx="32" cy="53" r="4" fill="#2a1b4a"/><path d="M20 70q8 8 16 2" fill="none" stroke="#2a1b4a" stroke-width="4" stroke-linecap="round"/><path d="M60 46q12 14 0 28" fill="none" stroke="#ff7a2e" stroke-width="5"/>',
   ball: '<circle cx="60" cy="64" r="44" fill="#e2382f"/><path d="M18 52q42 24 84 0M60 20q-28 44 0 88M60 20q28 44 0 88" fill="none" stroke="#fff" stroke-width="6"/>',
+  owl: '<path d="M4 104h112" stroke="#8a5a35" stroke-width="10" stroke-linecap="round"/><path d="M28 20l14 12h36l14-12v52a32 32 0 01-64 0z" fill="#8a5a35"/><ellipse cx="60" cy="80" rx="19" ry="22" fill="#f4d199"/><circle cx="46" cy="48" r="15" fill="#fff"/><circle cx="74" cy="48" r="15" fill="#fff"/><circle cx="47" cy="49" r="7" fill="#2a1b4a"/><circle cx="73" cy="49" r="7" fill="#2a1b4a"/><path d="M54 60h12l-6 11z" fill="#ff9c3a"/>',
+  key: '<g transform="rotate(-38 60 60)" fill="none" stroke="#ffc629" stroke-width="13"><circle cx="30" cy="60" r="18"/><path d="M48 60h62M92 60v20M108 60v15" stroke-linecap="round"/></g>',
+  chest: '<path d="M14 54a30 30 0 0130-30h32a30 30 0 0130 30z" fill="#a5672f"/><rect x="14" y="58" width="92" height="46" rx="5" fill="#8a5a35"/><path d="M14 56h92M36 26v78M84 26v78" stroke="#ffc629" stroke-width="7"/><rect x="50" y="48" width="20" height="24" rx="4" fill="#ffc629"/><circle cx="60" cy="59" r="4" fill="#2a1b4a"/>',
+  shell: '<path d="M60 104L12 56C16 26 36 14 60 14s44 12 48 42z" fill="#ffc9d9"/><path d="M60 104L30 24M60 104V14M60 104L90 24M60 104L14 46M60 104l46-58" stroke="#ff8fb3" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 98h28l-6 12H52z" fill="#ff8fb3"/>',
+  map: '<path d="M10 26l32-10 36 10 32-10v78l-32 10-36-10-32 10z" fill="#f6dfa6"/><path d="M42 16v78M78 26v78" stroke="#d9b969" stroke-width="3"/><path d="M22 80q14-26 30-14t30-20" fill="none" stroke="#c92d60" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/><path d="M84 32l14 14M98 32L84 46" stroke="#c92d60" stroke-width="6" stroke-linecap="round"/>',
+  rainbow: '<g fill="none" stroke-width="9"><path d="M10 92a50 50 0 01100 0" stroke="#e2382f"/><path d="M19 92a41 41 0 0182 0" stroke="#ffc629"/><path d="M28 92a32 32 0 0164 0" stroke="#2faa4c"/><path d="M37 92a23 23 0 0146 0" stroke="#3f8fe0"/></g><g fill="#fff"><circle cx="18" cy="94" r="13"/><circle cx="34" cy="98" r="11"/><circle cx="102" cy="94" r="13"/><circle cx="86" cy="98" r="11"/></g>',
+  mouse: '<path d="M96 88q22 4 18-22" fill="none" stroke="#e89ab0" stroke-width="5" stroke-linecap="round"/><ellipse cx="66" cy="78" rx="38" ry="27" fill="#a9b3c1"/><circle cx="34" cy="62" r="23" fill="#b9c2cf"/><circle cx="24" cy="38" r="14" fill="#b9c2cf"/><circle cx="50" cy="36" r="14" fill="#b9c2cf"/><circle cx="24" cy="38" r="7" fill="#ffb3cb"/><circle cx="50" cy="36" r="7" fill="#ffb3cb"/><circle cx="28" cy="60" r="4" fill="#2a1b4a"/><circle cx="42" cy="60" r="4" fill="#2a1b4a"/><circle cx="13" cy="70" r="5" fill="#e2382f"/>',
+  beads: '<path d="M14 44q46 70 92 0" fill="none" stroke="#2a1b4a" stroke-width="3"/><g stroke="#2a1b4a" stroke-opacity=".35" stroke-width="1.5"><circle cx="16" cy="47" r="11" fill="#e2382f"/><circle cx="29" cy="64" r="11" fill="#ffc629"/><circle cx="45" cy="76" r="11" fill="#2faa4c"/><circle cx="64" cy="79" r="11" fill="#8fd0f5"/><circle cx="82" cy="72" r="11" fill="#9b63c9"/><circle cx="96" cy="58" r="11" fill="#ff9cc0"/><circle cx="106" cy="41" r="11" fill="#f2a900"/></g>',
+  gift: '<rect x="18" y="50" width="84" height="60" rx="6" fill="#9b63c9"/><rect x="12" y="36" width="96" height="22" rx="6" fill="#b47fdd"/><path d="M60 36v74" stroke="#ffc629" stroke-width="13"/><path d="M60 36C40 4 16 18 34 36zM60 36c20-32 44-18 26 0z" fill="#ffc629"/>',
   sunset: '<circle cx="60" cy="74" r="38" fill="#ff7a2e"/>' + WAVES,
 };
 export const artSVG = id => `<svg class="art" viewBox="0 0 120 120" aria-hidden="true">${ART[id]}</svg>`;

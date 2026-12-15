@@ -17,7 +17,7 @@ const headShapes = (worn = []) => `<g class="wob">
  <ellipse cx="144" cy="96" rx="60" ry="33" fill="#d5376b"/>
  <ellipse cx="182" cy="82" rx="6" ry="4.5" fill="#7c1740"/>
  <circle cx="98" cy="58" r="21" fill="#fff"/><circle cx="105" cy="60" r="11" fill="#2a1b4a"/><circle cx="109" cy="55" r="4" fill="#fff"/>
- <circle class="lid" cx="98" cy="58" r="22.5" fill="#b9285a"/>
+ <circle class="lid" cx="98" cy="58" r="22.5" fill="#b9285a"/><path class="lash" d="M78 62q20 17 40 0" fill="none" stroke="#2a1b4a" stroke-width="5" stroke-linecap="round"/>
  <circle cx="82" cy="106" r="12" fill="#ff9cc0" opacity=".75"/>
  ${GIFTS.filter(g => worn.includes(g.id)).map(g => g.art).join('')}</g>`;
 

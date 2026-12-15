@@ -1,4 +1,5 @@
 // Postup se ukládá jen v tomto zařízení (localStorage). Nic se nikam neposílá.
+import { dayKey } from './day.js';
 const KEY = 'koralkov-v1';
 const fresh = () => ({
   done: {},    // { "sub2": kolikrát dokončeno }
@@ -13,7 +14,11 @@ const fresh = () => ({
   wrote: {},   // kolikrát dítě psalo které písmeno
   next: {},    // kde pokračovat ve slovech, větách a vtipech
   books: {},   // knížky s rukopisem dítěte
-  settings: { write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
+  log: {},     // korálky po dnech: { '2026-12-15': 30 }
+  day: null,   // dnešní výprava
+  chests: {},  // otevřené týdenní truhly: { pondělí: samolepka }
+  serial: {},  // příběh na pokračování: { cs: { n, hand } }
+  settings: { rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
 function load() {
   const f = fresh();
@@ -29,6 +34,11 @@ function load() {
 }
 export const state = load();
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* hraje se bez ukládání */ } };
+/** Připíše korálky do pokladu i do dnešního dne. */
+export function earn(n) {
+  const k = dayKey(new Date());
+  state.gold += n; state.log[k] = (state.log[k] || 0) + n;
+}
 export function reset() {
   const { settings } = state;
   Object.assign(state, fresh(), { settings });

@@ -229,6 +229,56 @@ h1,h2,p{margin:0}
 .joke .bubble{white-space:normal;max-width:640px;font-size:clamp(23px,4vw,32px);line-height:1.3;padding:16px 26px;border-radius:28px}
 .joke .punch{background:#fff;color:var(--ink)}
 .teller{align-self:end;width:min(64vw,38svh,330px);cursor:pointer}
+/* ---------- Denní výprava a poklad ---------- */
+.treasure{padding:10px 24px 12px;justify-content:space-between}
+.treasure .go{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--gold);color:var(--ink);border-radius:30px;min-height:56px;padding:6px 8px 6px 24px;font-size:21px;font-weight:800}
+.treasure .go b{background:var(--ink);color:#fff;border-radius:24px;padding:12px 20px;font-size:18px}
+.go .dots{display:flex;gap:4px;--b:20px}.go .dots .todo{--c:#ffffffa6}
+.treasure .slept{font-size:20px}
+.treasure .hoard{display:flex;align-items:center;gap:14px;min-height:56px;padding:4px 20px;border-radius:30px;background:#ffffff2e}
+.hero.asleep{background:linear-gradient(#2b2266 76%,#1c5c46 76%)}
+.hero.asleep h1{color:#fff}.hero.asleep::before{background:#fff6cf}
+.lash{display:none}.asleep .lash,.sleeper .lash{display:block}
+.asleep .lid,.sleeper .lid{animation:none;transform:scaleY(1)}
+.quest,.bedtime{background:var(--sky);min-height:100svh;padding:16px 20px 24px;display:grid;gap:14px;justify-items:center;align-content:space-between;text-align:center;font-size:21px}
+.quest .top{width:100%;grid-area:auto}
+.quest h2,.bedtime h2{font-size:clamp(30px,5.4vw,46px);line-height:1.1;font-weight:800}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:900px}
+.stops button{position:relative;background:#fff;border-radius:28px;padding:20px 12px;min-height:200px;display:grid;gap:12px;justify-items:center;align-content:center;font-size:23px;font-weight:800;line-height:1.15}
+.stops .art{height:104px;background:#8fdcea;border-radius:20px;padding:6px}
+.stairs{display:grid;gap:5px;--b:17px}
+.stops button:disabled{background:var(--gold);color:var(--ink)}
+.tick{position:absolute;right:10px;top:10px;width:46px;background:var(--ink);border-radius:50%;padding:8px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.guide-dragon{width:clamp(130px,22vw,210px);cursor:pointer}
+.bedtime{background:#2b2266;color:#fff;align-content:center;gap:18px}
+.sleeper{position:relative;width:clamp(170px,34svh,300px)}
+.sleeper i{position:absolute;right:-30px;top:-6px;font-size:34px;font-style:normal;font-weight:800}
+.round.tall{min-height:64px;border-radius:32px}
+.joke h2{font-size:clamp(26px,4.6vw,38px);line-height:1.1;font-weight:800}
+.joke:has(h2){grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.joke:has(.answers){grid-template-rows:auto auto auto auto auto auto;align-content:start}
+.joke .top .round{background:#fff}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:720px}
+.answers button{background:#8fdcea;border-radius:26px;padding:12px;border:6px solid #fff}
+.answers .art{width:100%;max-height:26svh}
+.answers .right{border-color:#16803f;background:#fff6cf}.answers .wrong{opacity:.4}
+.hint{min-height:1.4em;font-size:22px}
+.hoarding{background:var(--hill);color:#fff;min-height:100svh;padding:16px max(18px,calc(50vw - 520px)) 30px;display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hoarding header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hoarding h2{font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:800}
+.hoarding h3{margin:0 0 10px;font-size:22px;line-height:1.2}
+.hoarding section{background:#fff;color:var(--ink);border-radius:26px;padding:18px 20px}
+.chest{display:flex;gap:18px;align-items:center}
+.chest .box{flex:none;width:clamp(96px,15vw,150px);background:#8fdcea;border-radius:22px;padding:8px}
+.chest .art{width:100%}.chest.ready .box{background:var(--gold)}
+.fill{--b:clamp(14px,2.1vw,21px);margin-bottom:8px}.fill .todo{--c:#dcebf3}
+.chest .big{margin-top:10px}.soft{font-weight:500;font-size:17px}
+.monthly{grid-row:span 2}.picture{display:block;width:100%;border-radius:18px;margin-bottom:8px}
+.isles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.isles button{display:grid;justify-items:center;align-content:end;gap:2px;background:#dcebf3;border-radius:16px;padding:6px 2px;font-size:14px;line-height:1.2;min-height:76px}
+.isles .on{background:#8fdcea}.isles .art{width:min(100%,44px)}.isles i{font-style:normal;font-size:24px;opacity:.4}
+.isles button:disabled span{opacity:.6}.isles button[aria-pressed=true]{box-shadow:0 0 0 4px var(--gold)}
+.sticky{grid-column:1/-1}.stickers{display:flex;flex-wrap:wrap;gap:10px}.stickers .art{width:68px;background:#8fdcea;border-radius:18px;padding:6px}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}
@@ -255,7 +305,7 @@ h1,h2,p{margin:0}
 /* iPad na šířku: všechno na jednu obrazovku */
 @media (orientation:landscape) and (max-height:760px) and (min-width:761px){
   .game{padding-top:12px;gap:7px}.game h2{font-size:25px}.game>p{font-size:16px}.levels{gap:6px}.levels button{min-height:46px}
-  .treasure{min-height:48px;padding:4px 24px 8px;--b:5.5px}
+  .treasure{min-height:48px;padding:6px 24px 8px;--b:4.6px;flex-wrap:nowrap}.treasure .go,.treasure .hoard{min-height:50px}
   .hero{min-height:210px}
 }
 
@@ -288,6 +338,9 @@ h1,h2,p{margin:0}
   .slate .tale:not(:empty){gap:10px;padding:6px 10px 6px 6px}.slate .scene{width:118px}.line{font-size:19px;line-height:1.5}
   .slate .tale:has(.scene){min-height:0}.slate:has(.scene) .say{display:none}
   .slate .btns{gap:8px}.slate .btns .round{padding:0 12px;font-size:16px}.slate .btns .big{padding:8px 20px;font-size:20px}
+  .treasure{padding:10px 12px;justify-content:center}.treasure .go{font-size:18px;padding-left:18px;width:100%;justify-content:space-between}.treasure .go b{padding:10px 14px;font-size:16px}.treasure .hoard{width:100%}
+  .stops{gap:10px}.stops button{min-height:150px;font-size:14px;padding:12px 2px}.stops .art{height:70px}.stairs{--b:10px}
+  .hoarding{grid-template-columns:minmax(0,1fr)}.monthly{grid-row:auto}.answers{gap:8px}.answers button{padding:6px;border-width:4px;border-radius:20px}
   .abc{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles>button,.tile>button:first-child{font-size:17px;min-height:120px}
   .pad{gap:6px}.pad button{min-height:54px;border-radius:15px;font-size:26px}
   .work.eat{flex-direction:column-reverse;justify-content:space-evenly;gap:6px}

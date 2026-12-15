@@ -52,4 +52,12 @@ export default {
     why: 'Tell me!', more: 'One more', prize: 'A joke as a treat', dragonSays: 'The dragon says',
   },
   a: { title: 'Sound and reading aloud', tones: 'Test the sounds', reading: 'Test the reading', off: 'Sound is off in the game. Turn on', tonesOk: 'Sounds are playing. If you hear nothing, turn the volume up.', tonesBad: 'The sounds did not start. Close the game fully and open it again.', readOk: 'Reading works.', readBad: 'The device did not start reading.', voice: 'Voice', noVoice: 'Safari offers no voice for this language, but the game will still try.', help: 'You can download a voice in the device Settings: Accessibility, the section on spoken content, Voices. Then close the game and open it again.', sample: 'Hello, I am the little dragon. Three plus two is five.' },
+  d: {
+    quest: 'Today’s quest', go: 'Let’s go', cont: 'Carry on', doneToday: 'All done today. The dragon is asleep.', pick: 'Choose where to start.',
+    parts: { math: 'Counting', write: 'Story', extra: 'Surprise' }, finished: 'Quest complete!', sleep: 'The dragon is going to sleep. A new quest is waiting tomorrow.', plus: n => `${n} beads were added to the treasure.`, weekend: 'Weekend bonus!',
+    mission: 'A mission without the tablet', did: 'I did it!', riddle: 'What is it?', tryAgain: 'Try another picture.', yes: 'Yes, that is it!',
+    hoard: 'Dragon treasure', week: 'This week’s chest', month: 'Picture of the month', year: 'Dragon map of the year', chestOf: (n, g) => `${n} of ${g} beads`, open: 'Open the chest', opened: 'The chest is open. A new one starts on Monday.', before: n => `Last week: ${n}`,
+    monthHint: 'Every ten beads uncover a piece.', monthDone: 'The picture is complete!', yearTotal: n => `This year: ${n}`, stickers: 'Stickers from the chests',
+    yawn: 'The dragon is yawning. Shall we take a break?', night: 'Good night', bit: 'A little longer', pRest: 'When the dragon suggests a break', never: 'Never', min: n => `${n} min`, pToday: n => `Time in the game today: ${n} min`,
+  },
 };

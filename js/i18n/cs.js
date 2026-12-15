@@ -57,4 +57,12 @@ export default {
     why: 'Řekni mi to!', more: 'Ještě jeden', prize: 'Vtip za odměnu', dragonSays: 'Drak vypráví',
   },
   a: { title: 'Zvuk a předčítání', tones: 'Vyzkoušet zvuky', reading: 'Vyzkoušet čtení', off: 'Zvuk je ve hře vypnutý. Zapnout', tonesOk: 'Zvuky běží. Když nic neslyšíte, přidejte hlasitost.', tonesBad: 'Zvuky se nespustily. Zavřete hru úplně a otevřete ji znovu.', readOk: 'Čtení funguje.', readBad: 'Zařízení nezačalo číst.', voice: 'Hlas', noVoice: 'Safari hlas pro tento jazyk nenabízí, hra to přesto zkusí.', help: 'Hlas stáhnete v Nastavení zařízení: Zpřístupnění, část o předčítání, Hlasy. Potom hru zavřete a znovu otevřete.', sample: 'Ahoj, já jsem dráček. Tři plus dva je pět.' },
+  d: {
+    quest: 'Dnešní výprava', go: 'Jdeme na to', cont: 'Pokračovat', doneToday: 'Dnes je hotovo, drak spí.', pick: 'Vyber si, čím začneš.',
+    parts: { math: 'Počítání', write: 'Příběh', extra: 'Překvapení' }, finished: 'Výprava je splněná!', sleep: 'Drak jde spát. Zítra tě čeká nová výprava.', plus: n => `Do pokladu přibylo ${n} korálků.`, weekend: 'Víkendový bonus!',
+    mission: 'Mise bez tabletu', did: 'Mám splněno!', riddle: 'Co je to?', tryAgain: 'Zkus jiný obrázek.', yes: 'Ano, je to ono!',
+    hoard: 'Dračí poklad', week: 'Truhla týdne', month: 'Obrázek měsíce', year: 'Dračí mapa roku', chestOf: (n, g) => `${n} z ${g} korálků`, open: 'Otevřít truhlu', opened: 'Truhla je otevřená. V pondělí začne nová.', before: n => `Minulý týden: ${n}`,
+    monthHint: 'Každých deset korálků odkryje kousek.', monthDone: 'Obrázek je celý!', yearTotal: n => `Letos: ${n}`, stickers: 'Samolepky z truhel',
+    yawn: 'Drak zívá. Dáme si pauzu?', night: 'Dobrou noc', bit: 'Ještě chvilku', pRest: 'Kdy drak navrhne pauzu', never: 'Nikdy', min: n => `${n} min`, pToday: n => `Dnes ve hře: ${n} min`,
+  },
 };

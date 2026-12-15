@@ -1,6 +1,6 @@
 // Dráček píše: rozcvička paže, plynulé tahy, ohňostroj z vlastních čar a šatník.
 import { el, barHTML } from './beads.js';
-import { state, save } from './store.js';
+import { state, save, earn } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { GIFTS, headSVG, flyerSVG } from './dragon.js';
@@ -181,6 +181,7 @@ export function strokes(small) {
 
 /* ---------- Odměna: ohňostroj z vlastních čar ---------- */
 export function landing(art, start, again) {
+  earn(5);
   const fresh = claim(), coming = GIFTS.find(g => g.at > state.fly);
   const title = fresh.length ? t.w.got(t.w.items[fresh.at(-1).id]) : t.w.landed;
   const v = el('main', 'night', `<canvas></canvas><div class="flyer">${flyerSVG(state.worn)}</div>

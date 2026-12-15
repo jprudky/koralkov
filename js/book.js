@@ -9,15 +9,15 @@ import { surface, track } from './ink.js';
 import { along, length } from './shapes.js';
 import { judge } from './judge.js';
 import { layout, alphabet } from './glyphs.js';
-import { tales, SCENES, split, artSVG } from './tales/index.js';
+import { tales, SCENES, SERIAL, split, artSVG } from './tales/index.js';
 import { stage, landing, show, home, warmup, strokes, hooks } from './write.js';
 
 const lang = () => Object.keys(langs).find(k => langs[k] === t);
-const tale = () => tales[lang()];
+export const tale = () => tales[lang()];
 /** Ukrajinština má zatím jen tiskací písmo. */
 const style = () => lang() === 'uk' ? 0 : state.settings.script;
 /** Postupně bere další položky ze seznamu, aby se neopakovaly. */
-function take(kind, list, n) {
+export function take(kind, list, n) {
   const key = kind + lang(), from = state.next[key] || 0;
   state.next[key] = (from + n) % list.length; save();
   return Array.from({ length: n }, (_, i) => (from + i) % list.length);
@@ -194,10 +194,10 @@ function sentence() {
 const scene = ([pic, sky]) => `<div class="scene ${sky}">${artSVG(pic)}<div class="hero-fly">${flyerSVG(state.worn)}</div></div>`;
 const key = id => id + lang();
 export function stories() {
-  hub(t.w.levels[2], `<h3>${t.s.stories}</h3><div class="tiles books">${SCENES.map((b, i) => `
+  hub(t.w.levels[2], `<h3>${t.s.stories}</h3><div class="tiles books">${serial().n ? `<div class="tile"><button data-go="serial">${artSVG('beads')}<span>${tale().serial.title}</span></button></div>` : ''}${SCENES.map((b, i) => `
       <div class="tile"><button data-go="b${i}">${artSVG(b.cover)}<span>${tale().stories[i][0]}</span></button>${state.books[key(b.id)] ? `<button class="round" data-go="r${i}">${t.s.read}</button>` : ''}</div>`).join('')}
     </div><div class="tiles wide"><button data-go="joke"><i>${headSVG(state.worn)}</i><span>${t.s.jokes}</span></button></div>`,
-  go => { if (go === 'joke') joke(); else if (go[0] === 'r') read(+go[1]); else writeStory(+go[1]); });
+  go => { if (go === 'joke') joke(); else if (go === 'serial') readSerial(); else if (go[0] === 'r') read(+go[1]); else writeStory(+go[1]); });
 }
 function writeStory(i) {
   const pages = tale().stories[i][1].map(split);
@@ -211,41 +211,62 @@ function writeStory(i) {
 }
 /** Hotová knížka: text příběhu se slovy napsanými rukou dítěte. */
 function read(i, after) {
-  const pages = tale().stories[i][1].map(split), hand = state.books[key(SCENES[i].id)];
+  const b = SCENES[i];
+  reader({ title: tale().stories[i][0], art: b.cover, note: after ? t.s.book : '', pages: tale().stories[i][1].map(split), scenes: b.pages, hand: state.books[key(b.id)] }, after || stories);
+}
+function reader({ title, art: pic, note, pages, scenes, hand }, after, cover = true) {
   const v = el('main', 'reader');
-  let j = -1;
+  let j = cover ? -1 : 0;
   const say = () => { const [a, w, z] = pages[j]; speak(a + w + z); };
   const page = () => {
-    const cover = j < 0, [a, word, z] = cover ? [] : pages[j];
-    v.innerHTML = `<div class="top"><button class="round" data-x="home">${t.home}</button>${cover ? '' : `<button class="round" data-x="listen">${t.s.listen}</button>`}</div>
-      ${cover ? `<div class="cover">${artSVG(SCENES[i].cover)}<h2>${tale().stories[i][0]}</h2>${after ? `<p>${t.s.book}</p>` : ''}</div>` : `${scene(SCENES[i].pages[j])}<p class="line">${a}${handSVG(hand[j], word)}${z}</p>`}
-      <div class="btns"><button class="big" data-x="next">${cover ? t.s.read : j === pages.length - 1 ? t.s.end : t.next}</button></div>`;
-    if (cover) { speak(tale().stories[i][0]); return; }
+    const front = j < 0, [a, word, z] = front ? [] : pages[j];
+    v.innerHTML = `<div class="top"><button class="round" data-x="home">${t.home}</button>${front ? '' : `<button class="round" data-x="listen">${t.s.listen}</button>`}</div>
+      ${front ? `<div class="cover">${artSVG(pic)}<h2>${title}</h2>${note ? `<p>${note}</p>` : ''}</div>` : `${scene(scenes[j])}<p class="line">${a}${hand[j] ? handSVG(hand[j], word) : word}${z}</p>`}
+      <div class="btns"><button class="big" data-x="next">${front ? t.s.read : cover && j === pages.length - 1 ? t.s.end : t.next}</button></div>`;
+    if (front) { speak(title); return; }
     say();
-    setTimeout(() => { const d = v.querySelector('.hero-fly .dragon'); if (d?.isConnected) react(d, SCENES[i].pages[j][2]); }, 900);
+    setTimeout(() => { const d = v.querySelector('.hero-fly .dragon'); if (d?.isConnected) react(d, scenes[j][2]); }, 900);
   };
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x, d = e.target.closest('.dragon');
     if (d) react(d);
     else if (x === 'home') { hush(); home(); }
     else if (x === 'listen') say();
-    else if (x === 'next') { if (++j < pages.length) page(); else { hush(); (after || stories)(); } }
+    else if (x === 'next') { if (++j < pages.length) page(); else { hush(); after(); } }
   };
   show(v); page();
 }
 
+/* ---------- Příběh na pokračování: každý den jedna stránka ---------- */
+const CHAPTER = 7;
+/** Která stránka je na řadě. Nezávisí na datu, takže vynechaný den nic nepřeskočí. */
+const serial = () => state.serial[lang()] ||= { n: 0, hand: [] };
+export const serialScene = () => SERIAL[serial().n % SERIAL.length];
+export function serialPage(after) {
+  const s = serial(), book = tale().serial, i = s.n % SERIAL.length, [a, word, z] = split(book.pages[i]);
+  desk([{ text: word, guide: 'own', say: t.s.fill, read: a + word + z, head: () => `${scene(SERIAL[i])}<p class="line">${a}${GAP}${z}</p>` }], w => {
+    s.hand[i] = w[0]; s.n++; save();
+    const from = i - i % CHAPTER, whole = i % CHAPTER === CHAPTER - 1, cut = x => whole ? x.slice(from, i + 1) : [x[i]];
+    reader({ title: book.chapters[from / CHAPTER], art: SERIAL[from][0], note: book.title, pages: cut(book.pages).map(split), scenes: cut(SERIAL), hand: cut(s.hand) }, after, whole);
+  });
+}
+function readSerial() {
+  const s = serial(), book = tale().serial, n = Math.min(s.n, SERIAL.length);
+  reader({ title: book.title, art: 'beads', pages: book.pages.slice(0, n).map(split), scenes: SERIAL, hand: s.hand }, stories);
+}
+
 /* ---------- Vtipy ---------- */
-export function joke() {
+export function joke(after) {
   const all = tale().jokes, [ask, punch] = all[take('jokes', all, 1)[0]];
   const v = el('main', 'joke', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
     <p class="bubble ask">${ask}</p><p class="bubble punch" hidden>${punch}</p>
     <div class="teller">${headSVG(state.worn)}</div>
-    <div class="btns"><button class="big" data-x="why">${t.s.why}</button><button class="big" data-x="more" hidden>${t.s.more}</button></div>`);
+    <div class="btns"><button class="big" data-x="why">${t.s.why}</button><button class="big" data-x="more" hidden>${after ? t.next : t.s.more}</button></div>`);
   const $ = q => v.querySelector(q), dragon = $('.dragon');
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
     if (x === 'home') { hush(); home(); }
-    else if (x === 'more') { hush(); joke(); }
+    else if (x === 'more') { hush(); after ? after() : joke(); }
     else if (x === 'why') {
       $('.punch').hidden = false; $('[data-x=why]').hidden = true; $('[data-x=more]').hidden = false;
       speak(punch); dragon.classList.add('open'); setTimeout(() => dragon.classList.remove('open'), 900);
@@ -254,4 +275,4 @@ export function joke() {
   };
   show(v); fx('hop'); speak(ask);
 }
-hooks.joke = joke;
+hooks.joke = () => joke();

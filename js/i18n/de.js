@@ -53,4 +53,12 @@ export default {
     why: 'Sag schon!', more: 'Noch einer', prize: 'Ein Witz zur Belohnung', dragonSays: 'Der Drache erzählt',
   },
   a: { title: 'Ton und Vorlesen', tones: 'Töne testen', reading: 'Vorlesen testen', off: 'Der Ton ist im Spiel aus. Einschalten', tonesOk: 'Die Töne laufen. Wenn nichts zu hören ist, machen Sie lauter.', tonesBad: 'Die Töne sind nicht gestartet. Schließen Sie das Spiel ganz und öffnen Sie es neu.', readOk: 'Das Vorlesen funktioniert.', readBad: 'Das Gerät hat nicht angefangen vorzulesen.', voice: 'Stimme', noVoice: 'Safari bietet für diese Sprache keine Stimme an, das Spiel versucht es trotzdem.', help: 'Eine Stimme laden Sie in den Einstellungen des Geräts: Bedienungshilfen, Bereich für gesprochene Inhalte, Stimmen. Danach das Spiel schließen und neu öffnen.', sample: 'Hallo, ich bin der kleine Drache. Drei plus zwei ist fünf.' },
+  d: {
+    quest: 'Abenteuer heute', go: 'Los geht’s', cont: 'Weiter', doneToday: 'Für heute fertig. Der Drache schläft.', pick: 'Such dir aus, womit du anfängst.',
+    parts: { math: 'Rechnen', write: 'Geschichte', extra: 'Überraschung' }, finished: 'Abenteuer geschafft!', sleep: 'Der Drache geht schlafen. Morgen wartet ein neues Abenteuer.', plus: n => `${n} Perlen sind in den Schatz gekommen.`, weekend: 'Wochenend-Bonus!',
+    mission: 'Mission ohne Tablet', did: 'Geschafft!', riddle: 'Was ist das?', tryAgain: 'Versuch ein anderes Bild.', yes: 'Ja, genau!',
+    hoard: 'Drachenschatz', week: 'Truhe der Woche', month: 'Bild des Monats', year: 'Drachenkarte des Jahres', chestOf: (n, g) => `${n} von ${g} Perlen`, open: 'Truhe öffnen', opened: 'Die Truhe ist offen. Am Montag beginnt eine neue.', before: n => `Letzte Woche: ${n}`,
+    monthHint: 'Je zehn Perlen decken ein Stück auf.', monthDone: 'Das Bild ist fertig!', yearTotal: n => `Dieses Jahr: ${n}`, stickers: 'Sticker aus den Truhen',
+    yawn: 'Der Drache gähnt. Machen wir eine Pause?', night: 'Gute Nacht', bit: 'Noch ein bisschen', pRest: 'Wann der Drache eine Pause vorschlägt', never: 'Nie', min: n => `${n} Min.`, pToday: n => `Heute im Spiel: ${n} Min.`,
+  },
 };
