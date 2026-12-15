@@ -8,12 +8,18 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 | Odčítání: nakrm draka | jednotek je dost | desítka se rozmění na deset jednotek | z hlavy, korálky na požádání |
 | Násobení: stav řady | řady a průběžné součty | obdélník se otočí: 4 × 6 = 6 × 4 | z hlavy, korálky na požádání |
 
+**Dráček píše** uvolňuje ruku před psaním. Nejdřív rozcvička ve vzduchu (rameno, loket, zápěstí, prsty), potom velké a menší plynulé tahy prstem nebo tužkou a nakonec volný let. Nehodnotí se přesnost, jen pohyb: dlouhý tah bez zastavení kouzlí duhovou stopu. Na konci se z čar dítěte stane ohňostroj.
+
 ## Pravidla hry
 
 - Kolo má pět úloh. Není tu čas, životy ani prohra.
 - Po chybě hra spočítá korálky spolu s dítětem. Úloha se vrátí na začátku některého dalšího kola.
 - Každá z devíti úrovní dá drakovi jeden osten. Za každou úlohu přibude korálek do pokladu, který sám ukazuje desítkovou soustavu.
 - Úrovně nejsou zamčené, pořadí si dítě volí samo.
+
+**Odměna za snahu:** hra měří, kolik metrů ruka nakreslila, i při psaní výsledků. Za metry dostává drak dárky do šatníku (`GIFTS` v `js/dragon.js`). Za celou rozcvičku ve vzduchu se připíší 2 metry.
+
+**Psaní výsledků rukou:** zapíná se tužkou vpravo nahoře ve hře. Každý řád má své okénko. Přečtená číslice se hned ukáže v příkladu a potvrzuje se fajfkou. Rozpoznávání (`js/digits.js`) běží v zařízení a ze správných odpovědí si ukládá až tři vzory rukopisu na číslici. Po prvním doteku Apple Pencil hra přestane reagovat na kreslení prstem a dlaní.
 
 **Obtížnost** si dítě volí u každé hry zvlášť na úvodní obrazovce: čísla do 10, 20, 50 nebo 100, u násobení násobilky 2, 5, 10, dále 2–5 a 10, nebo 1–10. Začíná se do 20 a s násobilkami 2–5 a 10.
 
@@ -57,4 +63,5 @@ Zkopírujte `js/i18n/en.js`, přeložte texty a přidejte soubor do `js/i18n/ind
 - Dělení: spravedlivé rozdělování korálků a zbytek
 - Porovnávání: o kolik je víc, o kolik míň
 - Slovní úlohy, čísla do 1000, hodiny, zlomky
+- Psaní písmen a slov: tiskací, nespojované a vázané písmo (Comenia Script jen se souhlasem autorky)
 - Další obory: čeština, příroda

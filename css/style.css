@@ -49,9 +49,10 @@ h1,h2,p{margin:0}
 .treasure .pile{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
 .square{display:flex}
 .stack{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;align-content:end;gap:2px 8px}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .game{background:var(--field);color:var(--on);padding:18px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
 @media (min-width:641px){.game{grid-row:span 4;grid-template-rows:subgrid}}
+@media (max-width:1000px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .game h2{font-size:28px;line-height:1.1;font-weight:800}
 .game>p{font-size:17px;line-height:1.3}
 .levels{display:grid;gap:8px}
@@ -60,6 +61,7 @@ h1,h2,p{margin:0}
 [data-g=add]{--field:#ffa23a;--on:var(--ink)}
 [data-g=sub]{--field:#c92d60;--on:#fff}
 [data-g=mul]{--field:#5b3fc4;--on:#fff}
+[data-g=fly]{--field:#1a66ad;--on:#fff}
 
 /* ---------- Hra ---------- */
 .play{background:var(--field);color:var(--on);height:100svh;min-height:560px;padding:14px 18px 18px;display:grid;gap:12px;
@@ -114,6 +116,65 @@ h1,h2,p{margin:0}
 .mulwrap .rows{cursor:pointer}
 .mulwrap .big{margin:0 0 12px}
 
+.top .steps{margin-right:auto;margin-left:auto}
+/* Psaní číslic rukou */
+.paper{display:none}
+.hand .pad button[data-d]{display:none}
+.hand .paper{display:flex;gap:8px;grid-column:1/-1;touch-action:none}
+.hand .pad.done .paper{display:none}
+.hand .pad:not(.done){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}
+.hand .pad.off .paper{opacity:.38;pointer-events:none}
+.cell{position:relative;flex:1;background:#fff;border-radius:16px;border-bottom:7px solid var(--line);overflow:hidden}
+.cell canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cell b{position:absolute;right:8px;top:4px;font-size:22px;line-height:1;color:var(--line);pointer-events:none}
+
+/* ---------- Drak a jeho legrácky ---------- */
+.dragon{overflow:visible}
+.wob{transform-box:fill-box;transform-origin:45% 90%}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96.5%,98%{transform:scaleY(1)}}
+[data-head]{cursor:pointer}
+.bead.fly{position:fixed;z-index:20;pointer-events:none}
+.blurb{position:fixed;z-index:21;pointer-events:none;transform:translate(-50%,-100%);background:var(--ink);color:#fff;border-radius:18px;padding:6px 16px;font-size:21px;font-weight:800;white-space:nowrap}
+.peek{position:absolute;right:2%;bottom:-12px;width:clamp(90px,24%,170px);pointer-events:none;animation:peek .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.peek svg{display:block;transform:scaleX(-1)}
+@keyframes peek{from{transform:translateY(110%)}}
+
+/* ---------- Dráček píše ---------- */
+.play.sky{min-height:340px}
+.play.sky{grid-template:"top" auto "say" auto "air" minmax(0,1fr) "btns" auto / minmax(0,1fr)}
+.sky .say{min-height:2.5em;font-size:21px;justify-content:center;text-align:center}
+.sky .btns{min-height:64px;align-items:center}
+.air{position:relative;background:linear-gradient(#6cc6e8,#c9ecf5);border-radius:22px;overflow:hidden;touch-action:none}
+.air canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.effort{position:absolute;left:14px;top:12px;--b:clamp(16px,2.6vw,24px);pointer-events:none}
+.effort .todo{--c:#ffffff80}
+.flyer{position:absolute;left:0;top:0;width:clamp(96px,17vw,170px);pointer-events:none;will-change:transform}
+.flyer svg{display:block}
+.flyer.left svg{transform:scaleX(-1)}
+.wing{transform-box:fill-box;transform-origin:100% 100%;animation:flap .42s ease-in-out infinite alternate}
+.wing.far{transform-origin:30% 100%;animation-delay:-.1s}
+@keyframes flap{from{transform:rotate(16deg) scaleY(1.04)}to{transform:rotate(-34deg) scaleY(.72)}}
+.night{position:relative;background:#1b1440;color:#fff;min-height:100svh;overflow:hidden;display:grid;align-content:end;justify-items:center;padding:24px}
+.night canvas{position:absolute;inset:0;width:100%;height:100%}
+.night .flyer{pointer-events:auto;z-index:1}
+.night section{position:relative;z-index:2;display:grid;gap:10px;justify-items:center;text-align:center;font-size:19px;background:#1b1440d9;border-radius:24px;padding:14px 20px}
+.night h2{font-size:clamp(27px,5vw,40px);line-height:1.1;font-weight:800}
+.night .round{min-height:64px;border-radius:32px}
+.gift{width:clamp(110px,20vw,170px)}
+.night .gift{width:clamp(84px,14svh,130px)}
+.gift svg,.mirror svg{display:block;width:100%}
+.wardrobe{background:var(--sky);min-height:100svh;padding:20px max(20px,calc(50vw - 440px)) 32px;display:grid;gap:16px;align-content:start;justify-items:center;font-size:20px}
+.wardrobe header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wardrobe h2{font-size:clamp(26px,6.4vw,34px);line-height:1.1;font-weight:800}
+.mirror{width:clamp(170px,30svh,300px);margin-top:24px;cursor:pointer}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;width:100%}
+.gifts button{overflow-wrap:anywhere;background:#fff;border-radius:22px;padding:16px 10px 10px;display:grid;justify-items:center;gap:6px;font-size:17px;line-height:1.2}
+.gifts svg{width:92px}
+.gifts button[aria-pressed=true]{background:var(--gold)}
+.gifts button:disabled{background:#ffffff73}
+.gifts button:disabled svg{filter:brightness(0);opacity:.28}
+
 /* ---------- Konec kola, rodiče ---------- */
 .finish{background:var(--sky);min-height:100svh;display:grid;align-content:center;justify-items:center;gap:20px;padding:24px;text-align:center}
 .finish h2,.parents h2{font-size:38px;line-height:1.05;font-weight:800}
@@ -147,18 +208,24 @@ h1,h2,p{margin:0}
   .pad button{min-height:68px}
   .hero{background:linear-gradient(var(--sky) 88%,var(--hill) 88%)}
   .game{padding-top:26px;gap:16px}
-  .levels{gap:12px}.levels button{min-height:76px;border-radius:38px;font-size:19px;--b:9px}
+  .hero svg.dragon{height:calc(100% - 46px)}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr))}.game{padding-top:18px;gap:10px}
+  .levels{gap:8px}.levels button{min-height:56px;border-radius:28px;font-size:19px;--b:11px}
+  .hand .pad:not(.done){grid-template:"paper ok" 1fr "paper del" 1fr / minmax(0,1fr) 84px;height:clamp(160px,24svh,250px)}
+  .hand .paper{grid-area:paper}.hand .pad .ok{grid-area:ok}.hand .pad .del{grid-area:del}
+  .hand .pad button{min-height:0}
 }
 @media (max-width:640px){
   .hero{min-height:280px}.hero::before{display:none}
   .home{grid-template-rows:auto auto 1fr}
   .games{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .hero h1{font-size:32px;left:16px}.lang{left:16px}.parent{right:12px;padding:0 12px;font-size:14px}
-  .game{padding-top:18px;gap:12px}.game>p{min-height:0}.levels button{min-height:56px;--b:12px}
+  .game{gap:12px}.levels button{min-height:56px;--b:12px}
   .play{padding:10px 12px 14px;gap:8px}
   .eqrow{grid-template-columns:minmax(0,1fr);justify-items:center}
   .say{min-height:2.5em;font-size:18px;text-align:center}
-  .steps{--b:18px}
+  .steps{--b:16px;gap:4px}.top{gap:8px}.icon{width:52px}.top .round:not(.icon){padding:0 14px;font-size:16px}
+  .sky .say{font-size:18px}
   .pad{gap:6px}.pad button{min-height:54px;border-radius:15px;font-size:26px}
   .work.eat{flex-direction:column-reverse;justify-content:space-evenly;gap:6px}
   .bubble{white-space:nowrap}

@@ -39,4 +39,15 @@ export default {
   rowNow: (i, n, k) => `${i}. řada po ${k}. Postav jich ${n}.`, rowsAria: (n, k) => `Řady: ${n}, v každé ${k}`,
   mulDone: 'Řady stojí. Kolik korálků je v nich dohromady?', turnFirst: 'Obdélník stojí. Otoč ho a podívej se, co se změní.', turn: 'Otočit',
   turned: (x, y) => [`Teď je to ${x} krát ${y}. Korálků je pořád stejně. Kolik?`, `Teď je to ${mul(x, y)}. Korálků je pořád stejně. Kolik?`],
+  antics: { sneeze: 'Hapčí!', burp: 'Krk! Pardon.', giggle: 'Hihihi!', hop: 'Juchů!', spin: 'Uííí!' },
+  w: {
+    name: 'Dráček píše', about: 'Rozhýbej ruku a leť s drakem.', levels: ['Rozcvička', 'Velké tahy', 'Menší tahy'],
+    flown: 'Nalétáno', wardrobe: 'Dračí šatník', closet: 'Šatník', show: 'Ukaž znovu', clear: 'Smazat', write: 'Psát rukou', keys: 'Psát na klávesnici',
+    arms: ['Postav se. Celou paží kresli do vzduchu velká kola. Hýbe se rameno.', 'Maluj ve vzduchu ležatou osmičku. Teď hlavně pracuje loket.', 'Udělej rukou vlnky na moři. Hýbe se zápěstí.', 'Dej prsty k sobě jako na tužce a kresli malé kličky.'],
+    paths: { circle: 'Leť s drakem dokola. Čáru trefit nemusíš.', spiral: 'Namotej klubíčko. Pěkně pomalu a bez zastavení.', eight: 'Leť ležatou osmičku. Pořád dokola.', waves: 'Leť přes vlny, sem a zase zpátky.', bowls: 'Houpej se jako loďka, sem a tam.', loops: 'Dělej kličky. Klidně několikrát přes sebe.' },
+    free: 'Volný let! Kresli, co chceš.', praise: ['To byl let!', 'Ruka se krásně rozhýbala.', 'Drak má z té stopy radost.', 'Krásně se to točí!'],
+    landed: 'Ohňostroj z tvých čar!', got: x => `Drak dostal dárek: ${x}!`, today: m => `Teď jste spolu nalétali ${m}.`, coming: m => `Další dárek za ${m}.`,
+    paper: 'Teď si to zkus tužkou na velký papír.',
+    items: { nose: 'červený nos', glasses: 'brýle', hat: 'kulich', moustache: 'knír', phones: 'sluchátka', crown: 'koruna' },
+  },
 };

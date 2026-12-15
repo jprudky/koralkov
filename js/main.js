@@ -2,9 +2,12 @@ import { games } from './games/index.js';
 import { makeRound, ROUND } from './tasks.js';
 import { state, save, reset } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
-import { dragonSVG } from './dragon.js';
+import { dragonSVG, headSVG } from './dragon.js';
 import { t, langs, setLang, detect } from './i18n/index.js';
 import { tone, fanfare, speak, hush } from './audio.js';
+import { react, peek } from './antics.js';
+import { paper } from './ink.js';
+import { setup, warmup, strokes, wardrobe, metres, claim } from './write.js';
 
 const app = document.getElementById('app');
 const $ = (s, r = app) => r.querySelector(s);
@@ -37,13 +40,19 @@ function home() {
   const v = el('main', 'home', `
     <section class="hero"><h1>Korálkov</h1>
       <label class="lang"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 100 26 13 13 0 000-26zM4 17h26M17 4c-9 8-9 18 0 26M17 4c9 8 9 18 0 26"/></svg><select aria-label="${t.language}">${Object.entries(langs).map(([id, l]) => `<option value="${id}" ${l === t ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>
-      <button class="parent">${t.parents}</button>${dragonSVG(spines(), t.dragonAria(spines().filter(Boolean).length))}</section>
+      <button class="parent">${t.parents}</button>${dragonSVG(spines(), t.dragonAria(spines().filter(Boolean).length), state.worn)}</section>
     <section class="treasure"><span>${t.treasure}</span><b>${state.gold}</b><span class="pile">${state.gold ? goldHTML(state.gold) : t.treasureEmpty}</span></section>
     <section class="games">${games.map(g => `
       <div class="game" data-g="${g.id}"><h2>${t.games[g.id].name}</h2><p>${t.games[g.id].about}</p>${ranges(g)}<div class="levels">${t.games[g.id].levels.map((l, i) =>
         `<button data-l="${i + 1}">${l}${barHTML(spine(g, i + 1), state.done[g.id + (i + 1)] ? '' : 'ghost')}</button>`).join('')}</div></div>`).join('')}
+      <div class="game" data-g="fly"><h2>${t.w.name}</h2><p>${t.w.about}</p>
+        <div class="range"><span>${t.w.flown} ${metres(state.fly)}</span><div><button data-w="3">${t.w.closet}</button></div></div>
+        <div class="levels">${t.w.levels.map((l, i) => `<button data-w="${i}">${l}</button>`).join('')}</div></div>
     </section>`);
   v.onclick = e => {
+    const w = e.target.closest('[data-w]');
+    if (w) { [warmup, () => strokes(false), () => strokes(true), wardrobe][+w.dataset.w](); return; }
+    if (e.target.closest('[data-head]')) { react($('.hero .dragon', v)); return; }
     const b = e.target.closest('[data-l]'), s = e.target.closest('[data-bar]'), r = e.target.closest('[data-r]');
     if (r) {
       setRange(r.closest('[data-g]').dataset.g, +r.dataset.r);
@@ -71,10 +80,10 @@ function play(game, level) {
   let i = 0, typed = '', first = true, busy = false, open = false, solved = false, turned = false, rig = null, a, b;
 
   const v = el('main', 'play', `
-    <div class="top"><button class="round" data-home>${t.home}</button><div class="steps" role="img"></div><button class="round icon" data-sound></button></div>
+    <div class="top"><button class="round" data-home>${t.home}</button><div class="steps" role="img"></div><button class="round icon" data-write></button><button class="round icon" data-sound></button></div>
     <div class="eqrow"><button class="eq" aria-label="${t.readAria}"></button><p class="say" aria-live="polite"></p></div>
     <div class="mat"></div>
-    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join('')}<button class="zero" data-d="0">0</button>
+    <div class="pad"><div class="paper"></div>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join('')}<button class="zero" data-d="0">0</button>
       <button class="del" aria-label="${t.del}"><svg viewBox="0 0 34 34"><path d="M11 7h17a2 2 0 012 2v16a2 2 0 01-2 2H11L3 17zM15 13l8 8M23 13l-8 8"/></svg></button>
       <button class="ok" aria-label="${t.ok}"><svg viewBox="0 0 34 34"><path d="M6 18l8 8L28 9"/></svg></button><button class="next">${t.next}</button></div>`);
   v.dataset.g = game.id;
@@ -101,6 +110,20 @@ function play(game, level) {
     s.innerHTML = `<svg viewBox="0 0 34 34"><path fill="currentColor" d="M4 13h6l8-7v22l-8-7H4z"/><path d="${on ? 'M23 12q4 5 0 10M27 8q7 9 0 18' : 'M23 13l8 8M31 13l-8 8'}"/></svg>`;
     s.setAttribute('aria-label', on ? t.soundOff : t.soundOn);
   };
+  // Odpověď rukou: okénko na každý řád, přečtená číslice se hned ukáže v příkladu.
+  const boxes = paper($('.paper', v), game.id === 'mul' && state.settings.tables.includes(10) ? 3 : 2, s => {
+    if (busy || solved) return;
+    typed = s.replace(/^0+(?=\d)/, ''); drawEq();
+  });
+  const drawWrite = () => {
+    const on = state.settings.write, b = $('[data-write]', v);
+    v.classList.toggle('hand', on);
+    b.innerHTML = on
+      ? '<svg viewBox="0 0 34 34"><rect x="3" y="8" width="28" height="18" rx="4"/><path d="M9 14h.1M15 14h.1M21 14h.1M26 14h.1M11 20h12"/></svg>'
+      : '<svg viewBox="0 0 34 34"><path d="M5 29l2-8L23 5l6 6-16 16zM19 9l6 6"/></svg>';
+    b.setAttribute('aria-label', on ? t.w.keys : t.w.write);
+    boxes.reset();
+  };
   const setOpen = on => { open = on; pad.classList.toggle('off', !on); };
   const clearMat = () => { rig?.off?.(); rig = null; mat.replaceChildren(); };
   const beads = () => {
@@ -110,7 +133,7 @@ function play(game, level) {
 
   function next() {
     [a, b] = round[i];
-    typed = ''; first = true; solved = turned = false; busy = false;
+    typed = ''; first = true; solved = turned = false; busy = false; boxes.clear();
     pad.classList.remove('done');
     drawEq(); drawSteps();
     if (level < 3) { quiet = true; beads(); quiet = false; speak(problem(), spokenMsg); return; }
@@ -123,6 +146,7 @@ function play(game, level) {
   }
 
   async function check() {
+    if (open && !busy && !solved) boxes.flush();
     if (!typed || busy || !open || solved) return;
     const right = +typed === game.solve(a, b), fact = `${game.id}:${a}:${b}`;
     if (first) {
@@ -133,7 +157,9 @@ function play(game, level) {
       state.retry[key] = q.slice(-12);
     }
     if (right) {
-      solved = true; state.gold++; save();
+      solved = true; state.gold++;
+      if (state.settings.write) boxes.learn();
+      save(); peek(mat);
       drawSteps(); fanfare();
       say(t.correct(cap(problem()), +typed));
       pad.classList.add('done');
@@ -141,7 +167,7 @@ function play(game, level) {
     }
     first = false; save();
     tone(0, .25);
-    typed = '';
+    typed = ''; boxes.clear();
     if (!rig) {
       turned = false; quiet = true; beads(); quiet = false;
       speak(t.notYetBeads, spokenMsg);
@@ -166,7 +192,7 @@ function play(game, level) {
     typed = (typed === '0' ? '' : typed).length < 3 ? (typed === '0' ? '' : typed) + d : typed;
     tone(3, .05); drawEq();
   };
-  const del = () => { if (!busy && !solved) { typed = typed.slice(0, -1); drawEq(); } };
+  const del = () => { if (!busy && !solved) { typed = state.settings.write ? '' : typed.slice(0, -1); boxes.clear(); drawEq(); } };
   const forward = () => { if (!solved) return; if (++i < ROUND) next(); else leave(() => finish(game, level)); };
   const keys = e => {
     if (/^\d$/.test(e.key)) type(e.key);
@@ -187,8 +213,10 @@ function play(game, level) {
   eq.onclick = () => speak(problem());
   $('[data-home]', v).onclick = () => leave(home);
   $('[data-sound]', v).onclick = () => { state.settings.sound = !state.settings.sound; save(); hush(); drawSound(); };
+  $('[data-write]', v).onclick = () => { state.settings.write = !state.settings.write; save(); if (!solved) typed = ''; drawWrite(); drawEq(); };
   drawSound();
   show(v);
+  drawWrite();
   next();
 }
 
@@ -196,12 +224,13 @@ function play(game, level) {
 function finish(game, level) {
   const key = game.id + level, isNew = !state.done[key], n = spine(game, level);
   state.done[key] = (state.done[key] || 0) + 1;
-  save();
+  const gift = claim().at(-1);
   const full = spines().every(Boolean);
   const tens = Math.floor(state.gold / 10) > Math.floor((state.gold - ROUND) / 10);
   const title = !isNew ? t.grew : full ? t.allSpines : t.newSpine;
   const v = el('main', 'finish', `<h2>${title}</h2><div class="prize">${isNew ? barHTML(n) : goldHTML(ROUND)}</div>
     <div class="sum"><span class="pile">${goldHTML(state.gold)}</span><span>${t.goldTotal(state.gold)}${tens ? `<br>${t.swapped}` : ''}</span></div>
+    ${gift ? `<div class="gift">${headSVG(state.worn)}</div><p>${t.w.got(t.w.items[gift.id])}</p>` : ''}
     <div class="btns"><button class="big" data-x="home">${t.toDragon}</button><button class="round" style="min-height:64px;border-radius:32px" data-x="again">${t.again}</button></div>`);
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
@@ -250,6 +279,7 @@ function parents() {
 }
 
 setLang(state.settings.lang || detect());
+setup(app, home);
 home();
 if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:')
   navigator.serviceWorker.register('sw.js').catch(() => { /* hra běží i bez offline režimu */ });

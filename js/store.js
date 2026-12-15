@@ -6,7 +6,11 @@ const fresh = () => ({
   stats: {},   // { sub: { n, first } }
   misses: {},  // { "sub:34:8": počet chyb }
   retry: {},   // { "sub2": [[34, 8]] } – úlohy, které se mají vrátit
-  settings: { max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
+  fly: 0,      // kolik metrů ruka nakreslila
+  got: [],     // dárky pro draka
+  worn: [],    // co má drak na sobě
+  hand: {},    // vzory rukopisu: { 4: [tahy, …] }
+  settings: { write: false, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
 function load() {
   const f = fresh();

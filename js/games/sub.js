@@ -1,6 +1,7 @@
 import { el, barHTML, fit, flip, flyTo } from '../beads.js';
 import { headSVG } from '../dragon.js';
 import { t } from '../i18n/index.js';
+import { state } from '../store.js';
 import { countGold } from './add.js';
 
 export default {
@@ -23,7 +24,7 @@ export default {
     const make = n => Array.from({ length: n }, () => 'k' + id++);
     const T = make(Math.floor(a / 10)), U = make(a % 10);
     const root = el('div', 'work eat'), heap = el('div', 'pile2'), eater = el('div', 'eater');
-    eater.innerHTML = `<p class="bubble">${t.want(b)}</p>${headSVG()}`;
+    eater.innerHTML = `<p class="bubble">${t.want(b)}</p>${headSVG(state.worn)}`;
     root.append(heap, eater);
     mat.append(root);
     const bubble = eater.firstChild, head = eater.lastChild;

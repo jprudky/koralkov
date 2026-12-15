@@ -34,4 +34,15 @@ export default {
   rowNow: (i, n, k) => `Row ${i} of ${n}, with ${k} in each.`, rowsAria: (n, k) => `Rows: ${n}, beads in each: ${k}`,
   mulDone: 'The rows are ready. How many beads are there altogether?', turnFirst: 'The rectangle is ready. Turn it and see what changes.', turn: 'Turn',
   turned: (x, y) => `Now it is ${x} times ${y}. The number of beads is the same. How many?`,
+  antics: { sneeze: 'Achoo!', burp: 'Burp! Sorry.', giggle: 'Hee hee!', hop: 'Yippee!', spin: 'Wheee!' },
+  w: {
+    name: 'Dragon writes', about: 'Loosen your hand and fly with the dragon.', levels: ['Warm-up', 'Big strokes', 'Smaller strokes'],
+    flown: 'Flown', wardrobe: 'Dragon wardrobe', closet: 'Wardrobe', show: 'Show again', clear: 'Clear', write: 'Write by hand', keys: 'Use the keypad',
+    arms: ['Stand up. Draw big circles in the air with your whole arm. Your shoulder moves.', 'Draw a lying eight in the air. Now your elbow does the work.', 'Make waves like the sea. Your wrist moves.', 'Hold your fingers as if you had a pencil and draw small loops.'],
+    paths: { circle: 'Fly round and round with the dragon. You don’t have to hit the line.', spiral: 'Wind a ball of wool. Nice and slow, without stopping.', eight: 'Fly a lying eight, over and over.', waves: 'Fly over the waves, there and back.', bowls: 'Rock like a boat, there and back.', loops: 'Make loops. You can go over them many times.' },
+    free: 'Free flight! Draw anything you like.', praise: ['What a flight!', 'Your hand is moving beautifully.', 'The dragon loves that trail.', 'Lovely loops!'],
+    landed: 'Fireworks from your lines!', got: x => `A present for the dragon: ${x}!`, today: m => `This time you flew ${m} together.`, coming: m => `Next present in ${m}.`,
+    paper: 'Now try it with a pencil on a big sheet of paper.',
+    items: { nose: 'a red nose', glasses: 'glasses', hat: 'a woolly hat', moustache: 'a moustache', phones: 'headphones', crown: 'a crown' },
+  },
 };
