@@ -36,13 +36,22 @@ h1,h2,p{margin:0}
 .parent{position:absolute;right:16px;top:14px;z-index:1;min-height:44px;padding:0 16px;border-radius:22px;background:#ffffffb8;font-size:16px;overflow:hidden}
 .parent::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:-1}
 .parent.hold::before{transform:none;transition:transform 1.2s linear}
+.lang{position:absolute;left:24px;top:clamp(58px,8.6vw,78px);z-index:1;display:flex;align-items:center;min-height:44px;padding-left:14px;border-radius:22px;background:#ffffffb8}
+.hero .lang svg{position:static;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4}
+.lang select{font:inherit;font-size:16px;color:inherit;border:0;background:none;min-height:44px;padding:0 14px 0 8px;border-radius:22px;-webkit-appearance:none;appearance:none}
+.lang:focus-within{outline:4px solid var(--ink)}
+.range{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:16px;line-height:1.2}
+.range div{display:flex;gap:4px}
+.range button{min-width:44px;min-height:44px;padding:0 11px;border-radius:22px;background:#ffffff38;font-size:16px;white-space:nowrap}
+.range button[aria-pressed=true]{background:var(--ink);color:#fff}
 .treasure{background:var(--hill);color:#fff;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px 24px 14px;min-height:64px;--b:6.5px}
 .treasure b{font-size:30px;line-height:1}
 .treasure .pile{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
 .square{display:flex}
 .stack{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;align-content:end;gap:2px 8px}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr}
 .game{background:var(--field);color:var(--on);padding:18px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+@media (min-width:641px){.game{grid-row:span 4;grid-template-rows:subgrid}}
 .game h2{font-size:28px;line-height:1.1;font-weight:800}
 .game>p{font-size:17px;line-height:1.3}
 .levels{display:grid;gap:8px}
@@ -123,6 +132,13 @@ h1,h2,p{margin:0}
 .parents .pick button[aria-pressed=true]{background:var(--ink);color:#fff}
 .hard{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:20px;font-weight:700}
 
+/* iPad na šířku: všechno na jednu obrazovku */
+@media (orientation:landscape) and (max-height:760px) and (min-width:761px){
+  .game{padding-top:12px;gap:7px}.game h2{font-size:25px}.game>p{font-size:16px}.levels{gap:6px}.levels button{min-height:46px}
+  .treasure{min-height:48px;padding:4px 24px 8px;--b:5.5px}
+  .hero{min-height:210px}
+}
+
 /* iPad na výšku a telefon: klávesnice dole */
 @media (orientation:portrait),(max-width:760px){
   .play{grid-template:"top" auto "eq" auto "mat" minmax(0,1fr) "pad" auto / minmax(0,1fr)}
@@ -130,13 +146,14 @@ h1,h2,p{margin:0}
   .pad .del,.pad .zero,.pad .ok{order:0}
   .pad button{min-height:68px}
   .hero{background:linear-gradient(var(--sky) 88%,var(--hill) 88%)}
-  .game{padding-top:26px;gap:16px}.game>p{min-height:2.6em}
+  .game{padding-top:26px;gap:16px}
   .levels{gap:12px}.levels button{min-height:76px;border-radius:38px;font-size:19px;--b:9px}
 }
 @media (max-width:640px){
-  .hero{min-height:230px}.hero::before{display:none}
+  .hero{min-height:280px}.hero::before{display:none}
   .home{grid-template-rows:auto auto 1fr}
-  .games{grid-template-columns:minmax(0,1fr)}
+  .games{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .hero h1{font-size:32px;left:16px}.lang{left:16px}.parent{right:12px;padding:0 12px;font-size:14px}
   .game{padding-top:18px;gap:12px}.game>p{min-height:0}.levels button{min-height:56px;--b:12px}
   .play{padding:10px 12px 14px;gap:8px}
   .eqrow{grid-template-columns:minmax(0,1fr);justify-items:center}

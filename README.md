@@ -15,7 +15,11 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 - Každá z devíti úrovní dá drakovi jeden osten. Za každou úlohu přibude korálek do pokladu, který sám ukazuje desítkovou soustavu.
 - Úrovně nejsou zamčené, pořadí si dítě volí samo.
 
-**Pro rodiče:** podržte tlačítko vpravo nahoře. Je tam přehled chyb, obor do 20, 50 nebo 100 a výběr násobilek. Začíná se do 20 a s násobilkami 2, 3, 4, 5 a 10.
+**Obtížnost** si dítě volí u každé hry zvlášť na úvodní obrazovce: čísla do 10, 20, 50 nebo 100, u násobení násobilky 2, 5, 10, dále 2–5 a 10, nebo 1–10. Začíná se do 20 a s násobilkami 2–5 a 10.
+
+**Pro rodiče:** podržte tlačítko vpravo nahoře. Je tam přehled chyb a vlastní výběr násobilek.
+
+**Jazyky:** čeština, angličtina, španělština, němčina a ukrajinština, včetně předčítání. Při prvním spuštění se použije jazyk zařízení. Znaménko i pořadí činitelů se řídí zvyklostí jazyka: 4 řady po 6 jsou česky 4 × 6, německy 4 · 6, ukrajinsky 6 · 4.
 
 ## Spuštění na iPadu
 
@@ -23,7 +27,7 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 2. Otevřete adresu `https://JMENO.github.io/koralkov/` v Safari.
 3. Sdílet → Přidat na plochu. Po prvním otevření hra funguje i offline.
 
-Postup se ukládá jen v daném zařízení. Předčítání používá český hlas iPadu (Nastavení → Zpřístupnění).
+Postup se ukládá jen v daném zařízení. Předčítání používá hlas iPadu pro zvolený jazyk (Nastavení → Zpřístupnění). Když v zařízení chybí, hra nepředčítá.
 
 ## Vývoj
 
@@ -31,17 +35,22 @@ Bez závislostí a bez sestavování.
 
 ```
 npm start   # http://localhost:8000
-npm test    # kontrola výběru úloh
+npm test    # kontrola úloh, překladů a offline seznamu
 ```
 
 ### Přidání další hry
 
-1. Vytvořte `js/games/nazev.js` podle `sub.js`. Exportuje `id`, `name`, `about`, `levels` (tři názvy), `sign`, `spoken()`, `solve()`, `candidates()` a `mount()`.
+1. Vytvořte `js/games/nazev.js` podle `sub.js`. Exportuje `id`, `solve()`, `candidates()` a `mount()`.
 2. `mount({ mat, a, b, level, say, ready, tone, turn })` vykreslí práci na podložce, po dokončení zavolá `ready()` a vrátí `{ off, count }`.
-3. Přidejte hru do `js/games/index.js` a soubor do seznamu v `sw.js`.
-4. Barvu nastavte v `css/style.css` (`[data-g=nazev]`).
+3. Do všech souborů v `js/i18n/` doplňte název, popis, úrovně, znaménko, čtení příkladu a pokyny.
+4. Přidejte hru do `js/games/index.js` a soubor do seznamu v `sw.js`.
+5. Barvu nastavte v `css/style.css` (`[data-g=nazev]`).
 
 Drak má nyní místo pro devět ostnů (3 hry × 3 úrovně). Se čtvrtou hrou je potřeba rozšířit `spines()` v `main.js` a `dragonSVG()`.
+
+### Přidání dalšího jazyka
+
+Zkopírujte `js/i18n/en.js`, přeložte texty a přidejte soubor do `js/i18n/index.js` a `sw.js`. Testy ohlídají, že nic nechybí.
 
 ### Možné další kroky
 

@@ -13,7 +13,7 @@ const headShapes = `
 export const headSVG = () => `<svg viewBox="-24 -26 236 182" aria-hidden="true">${headShapes}</svg>`;
 
 /** Celý drak. done[i] = je osten s i+1 korálky už získaný? */
-export function dragonSVG(done) {
+export function dragonSVG(done, label) {
   const bars = done.map((on, i) => {
     let s = '';
     for (let j = 0; j <= i; j++) {
@@ -24,7 +24,7 @@ export function dragonSVG(done) {
     }
     return `<g data-bar="${i + 1}">${s}</g>`;
   }).join('');
-  return `<svg viewBox="0 10 1000 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Drak Korálek, má ${done.filter(Boolean).length} z 9 korálkových ostnů">
+  return `<svg viewBox="0 10 1000 400" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
   <path d="M24 196c-14-26-4-44 16-52 4 18 18 26 34 28-4 18-20 30-34 34z" fill="#ffc629"/>
   <ellipse cx="300" cy="384" rx="52" ry="20" fill="#a82052"/><ellipse cx="640" cy="384" rx="52" ry="20" fill="#a82052"/>
   ${bars}

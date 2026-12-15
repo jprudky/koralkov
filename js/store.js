@@ -6,13 +6,17 @@ const fresh = () => ({
   stats: {},   // { sub: { n, first } }
   misses: {},  // { "sub:34:8": počet chyb }
   retry: {},   // { "sub2": [[34, 8]] } – úlohy, které se mají vrátit
-  settings: { max: 20, tables: [2, 3, 4, 5, 10], sound: true },
+  settings: { max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
 function load() {
   const f = fresh();
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && typeof s === 'object') return { ...f, ...s, settings: { ...f.settings, ...s.settings } };
+    if (s && typeof s === 'object') {
+      const o = { ...f, ...s, settings: { ...f.settings, lang: 'cs', ...s.settings } };   // starší uložené hry byly jen česky
+      if (typeof o.settings.max === 'number') o.settings.max = { add: o.settings.max, sub: o.settings.max };
+      return o;
+    }
   } catch { /* začneme od začátku */ }
   return f;
 }

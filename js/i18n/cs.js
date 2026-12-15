@@ -1,0 +1,42 @@
+const O = ['nula', 'jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct'];
+const T = ['', '', 'dvacet', 'třicet', 'čtyřicet', 'padesát', 'šedesát', 'sedmdesát', 'osmdesát', 'devadesát'];
+const words = n => n < 20 ? O[n] : n === 100 ? 'sto' : T[Math.floor(n / 10)] + (n % 10 ? ' ' + O[n % 10] : '');
+const TIMES = ['', 'jednou', 'dvakrát', 'třikrát', 'čtyřikrát', 'pětkrát', 'šestkrát', 'sedmkrát', 'osmkrát', 'devětkrát', 'desetkrát'];
+const BY = ['', 'jednom', 'dvou', 'třech', 'čtyřech', 'pěti', 'šesti', 'sedmi', 'osmi', 'devíti', 'deseti'];
+const rows = n => n === 1 ? 'řadu' : n < 5 ? 'řady' : 'řad';
+const mul = (a, b) => `${TIMES[a]} ${words(b)}`;
+
+export default {
+  name: 'Čeština', locale: 'cs-CZ', words,
+  sign: { add: '+', sub: '−', mul: '×' },
+  spoken: { add: (a, b) => `${a} plus ${b}`, sub: (a, b) => `${a} mínus ${b}`, mul },
+  games: {
+    add: { name: 'Sčítání', about: 'Sesyp dvě hromádky na jednu.', levels: ['Sesypáváme', 'Vyměňujeme', 'Z hlavy'] },
+    sub: { name: 'Odčítání', about: 'Nakrm draka a zjisti, kolik korálků zbylo.', levels: ['Krmíme', 'Rozměňujeme', 'Z hlavy'] },
+    mul: { name: 'Násobení', about: 'Stav řady ze stejných tyčinek.', levels: ['Stavíme', 'Otáčíme', 'Z hlavy'] },
+  },
+  language: 'Jazyk', upTo: 'Čísla do', tables: 'Násobilky',
+  parents: 'Pro rodiče (podržte)', treasure: 'Dračí poklad', treasureEmpty: 'Za každou úlohu přibude jeden zlatý korálek.',
+  dragonAria: n => `Drak Korálek, má ${n} z 9 korálkových ostnů`,
+  home: 'Domů', soundOff: 'Vypnout zvuk', soundOn: 'Zapnout zvuk', readAria: 'Přečíst příklad', del: 'Smazat', ok: 'Hotovo', next: 'Další',
+  stepAria: (i, n) => `Úloha ${i} z ${n}`,
+  headStart: 'Kolik to je? Kdykoli si můžeš vzít korálky.', takeBeads: 'Vzít si korálky',
+  correct: (s, n) => `Ano! ${s} je ${n}.`,
+  notYetBeads: 'Ještě ne. Pomůžou korálky.', notYetCount: 'Ještě ne. Spočítáme to spolu.', typeCount: 'Napiš, kolik jsme napočítali.',
+  newSpine: 'Drak má nový osten!', allSpines: 'Drak má všech devět ostnů!', grew: 'Poklad zase vyrostl',
+  goldTotal: n => `V pokladu je ${n} ${n === 1 ? 'zlatý korálek' : n > 1 && n < 5 ? 'zlaté korálky' : 'zlatých korálků'}.`,
+  swapped: 'Deset jednotek se vyměnilo za desítku.', toDragon: 'Za drakem', again: 'Ještě jednou',
+  pTitle: 'Pro rodiče', pBack: 'Zpět do hry', pHow: 'Jak to jde', pGame: 'Hra', pSolved: 'Vyřešeno úloh', pFirst: 'Správně napoprvé', pNone: 'zatím nic',
+  pWrong: 'Co nešlo napoprvé', pNoWrong: 'Zatím žádná chyba.', pTables: 'Které násobilky procvičujeme', pProgress: 'Postup', pLocal: 'Ukládá se jen v tomto zařízení.',
+  pErase: 'Vymazat postup', pSure: 'Opravdu vymazat ostny i poklad?',
+  tensAria: n => `Desítky: ${n}`, unitsAria: n => `Jednotky: ${n}`, moveTens: 'Přesypat desítky', moveUnits: 'Přesypat jednotky',
+  addStart: 'Ťukni na druhou hromádku a přesyp ji k první.', addSwap: 'Máš aspoň deset jednotek. Ťukni na ně a vyměň je za desítku.', addDone: 'Hotovo. Kolik korálků je to dohromady?',
+  want: n => `Mám chuť na ${n}`, left: n => `Ještě ${n}`, full: 'Mňam, díky!',
+  tensFirst: 'Začni desítkami. Ťukni na tyčinku a drak ji sní.', unitsFirst: 'Ťukej na jednotky a nakrm draka.', noUnits: 'Jednotky došly. Ťukni na desítku a rozměň ji.',
+  oneByOne: 'Teď krm po jednom korálku.', tooMuch: 'Celá desítka je moc. Jednotek máš dost, krm jimi.', broke: 'Z jedné desítky je deset jednotek. Krm dál.', subDone: 'Drak je sytý. Kolik korálků zbylo?',
+  // [napsat, přečíst]
+  mulStart: (n, k) => [`Ťukej a postav ${n} ${rows(n)} po ${k}.`, `Ťukej a postav ${n === 2 ? 'dvě' : words(n)} ${rows(n)} po ${BY[k]}.`],
+  rowNow: (i, n, k) => `${i}. řada po ${k}. Postav jich ${n}.`, rowsAria: (n, k) => `Řady: ${n}, v každé ${k}`,
+  mulDone: 'Řady stojí. Kolik korálků je v nich dohromady?', turnFirst: 'Obdélník stojí. Otoč ho a podívej se, co se změní.', turn: 'Otočit',
+  turned: (x, y) => [`Teď je to ${x} krát ${y}. Korálků je pořád stejně. Kolik?`, `Teď je to ${mul(x, y)}. Korálků je pořád stejně. Kolik?`],
+};

@@ -1,9 +1,8 @@
 import { el, barHTML, fit, flip, wait } from '../beads.js';
+import { t } from '../i18n/index.js';
 
 export default {
-  id: 'add', name: 'Sčítání', about: 'Sesyp dvě hromádky na jednu.',
-  levels: ['Sesypáváme', 'Vyměňujeme', 'Z hlavy'],
-  sign: '+', spoken: (a, b) => `${a} plus ${b}`,
+  id: 'add',
   solve: (a, b) => a + b,
 
   // 1: bez přechodu přes desítku, 2: s přechodem, 3: obojí
@@ -30,13 +29,13 @@ export default {
     const draw = () => {
       const left = B.t.length || B.u.length;
       const swap = !left && A.u.length >= 10;
-      root.innerHTML = `<div class="pile2"><div class="zone">${bars(A.t)}</div><button class="zone units ${swap ? 'call' : ''}" data-z="swap" aria-label="${A.u.length} jednotek">${dots(A.u)}</button></div>` +
-        (left ? `<span class="plus">+</span><div class="pile2">${B.t.length ? `<button class="zone call" data-z="t" aria-label="Přesypat desítky">${bars(B.t)}</button>` : ''}${B.u.length ? `<button class="zone units call" data-z="u" aria-label="Přesypat jednotky">${dots(B.u)}</button>` : ''}</div>` : '');
+      root.innerHTML = `<div class="pile2"><div class="zone">${bars(A.t)}</div><button class="zone units ${swap ? 'call' : ''}" data-z="swap" aria-label="${t.unitsAria(A.u.length)}">${dots(A.u)}</button></div>` +
+        (left ? `<span class="plus">+</span><div class="pile2">${B.t.length ? `<button class="zone call" data-z="t" aria-label="${t.moveTens}">${bars(B.t)}</button>` : ''}${B.u.length ? `<button class="zone units call" data-z="u" aria-label="${t.moveUnits}">${dots(B.u)}</button>` : ''}</div>` : '');
     };
     const after = () => {
       if (B.t.length || B.u.length) return;
-      if (A.u.length >= 10) say('Máš aspoň deset jednotek. Ťukni na ně a vyměň je za desítku.');
-      else { say('Hotovo. Kolik korálků je to dohromady?'); ready(); }
+      if (A.u.length >= 10) say(t.addSwap);
+      else { say(t.addDone); ready(); }
     };
     root.onclick = e => {
       const z = e.target.closest('[data-z]')?.dataset.z;
@@ -48,7 +47,7 @@ export default {
       }
     };
     draw();
-    say('Ťukni na druhou hromádku a přesyp ji k první.');
+    say(t.addStart);
     return { off, count: show => countGold(root, show) };
   },
 };
