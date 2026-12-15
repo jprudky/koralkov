@@ -1,0 +1,147 @@
+/* Barvy korálků odpovídají montessori barevným tyčinkám 1–9, desítka je zlatá. */
+:root{
+  color-scheme:light;
+  --sky:#8fdcea; --hill:#2c9562; --ink:#2a1b4a; --mat:#f3fafc; --gold:#ffc629; --dragon:#d5376b;
+  --c1:#e2382f; --c2:#2faa4c; --c3:#ff9cc0; --c4:#ffe04a; --c5:#8fd0f5;
+  --c6:#9b63c9; --c7:#ffffff; --c8:#8a5a35; --c9:#22409a; --c10:#f2a900;
+  --units:#16803f; --tens:#1d58c9; --hundreds:#cf2b25;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 18px/1.4 var(--font);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h1,h2,p{margin:0}
+#app{min-height:100svh;display:grid}
+.loading{place-self:center}
+
+/* ---------- Korálky ---------- */
+.bead{display:block;flex:none;width:var(--b);height:var(--b);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fffc 0 9%,#fff0 26%),var(--c,var(--c10));
+  box-shadow:inset 0 0 0 max(1px,calc(var(--b)*.05)) #2a1b4a59,inset calc(var(--b)*-.09) calc(var(--b)*-.11) calc(var(--b)*.14) #2a1b4a38}
+.bar{display:flex;position:relative;flex:none;width:max-content}
+.bar.v{flex-direction:column}
+.bead.lit,.bar.lit .bead{box-shadow:0 0 0 calc(var(--b)*.13) var(--ink)}
+.bar.ghost .bead{background:#ffffff2e;box-shadow:inset 0 0 0 1.5px #2a1b4a80;transform:scale(.55)}
+
+/* ---------- Domů ---------- */
+.home{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:100svh}
+.hero{position:relative;overflow:hidden;min-height:230px;display:grid;background:linear-gradient(var(--sky) 76%,var(--hill) 76%)}
+.hero h1{position:absolute;left:24px;top:14px;font-size:clamp(34px,5.4vw,54px);line-height:1.05;font-weight:800;z-index:1}
+.hero::before{content:"";position:absolute;left:33%;top:9%;width:clamp(44px,8vw,84px);aspect-ratio:1;border-radius:50%;background:#ffe27a}
+.hero svg{position:absolute;inset:auto 0 0;width:100%;height:100%}
+.parent{position:absolute;right:16px;top:14px;z-index:1;min-height:44px;padding:0 16px;border-radius:22px;background:#ffffffb8;font-size:16px;overflow:hidden}
+.parent::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:-1}
+.parent.hold::before{transform:none;transition:transform 1.2s linear}
+.treasure{background:var(--hill);color:#fff;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px 24px 14px;min-height:64px;--b:6.5px}
+.treasure b{font-size:30px;line-height:1}
+.treasure .pile{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.square{display:flex}
+.stack{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;align-content:end;gap:2px 8px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.game{background:var(--field);color:var(--on);padding:18px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+.game h2{font-size:28px;line-height:1.1;font-weight:800}
+.game>p{font-size:17px;line-height:1.3}
+.levels{display:grid;gap:8px}
+.levels button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 16px;border-radius:26px;background:#fff;color:var(--ink);font-size:18px;text-align:left;--b:11px}
+.levels button:active,.big:active,.pad button:active{transform:translateY(2px)}
+[data-g=add]{--field:#ffa23a;--on:var(--ink)}
+[data-g=sub]{--field:#c92d60;--on:#fff}
+[data-g=mul]{--field:#5b3fc4;--on:#fff}
+
+/* ---------- Hra ---------- */
+.play{background:var(--field);color:var(--on);height:100svh;min-height:560px;padding:14px 18px 18px;display:grid;gap:12px;
+  grid-template:"top top" auto "eq eq" auto "mat pad" minmax(0,1fr) / minmax(0,1fr) 270px}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.round{min-height:48px;padding:0 20px;border-radius:24px;background:#fff;color:var(--ink);font-size:18px}
+.icon{width:60px;display:grid;place-items:center;padding:0}
+.icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:flex;gap:6px;--b:24px}
+.steps .todo{--c:#ffffff40}
+.eqrow{grid-area:eq;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 24px}
+.eq{background:#fff;border-radius:18px;padding:4px 22px;font-size:clamp(40px,7.4vw,64px);font-weight:800;line-height:1.2;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .u{color:var(--units)}.eq .t{color:var(--tens)}.eq .h{color:var(--hundreds)}
+.eq .ans{display:inline-block;min-width:1.35em;text-align:center;border-bottom:5px solid var(--ink);line-height:1.02}
+.say{font-size:21px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+.mat{grid-area:mat;position:relative;background:var(--mat);color:var(--ink);border-radius:22px;overflow:hidden;display:grid}
+.pad{grid-area:pad;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:stretch}
+.pad button{background:#fff;color:var(--ink);border-radius:20px;font-size:32px;font-weight:800;min-height:52px;display:grid;place-items:center}
+.pad .del{order:1}.pad .zero{order:2}.pad .ok{order:3;background:var(--gold)}
+.pad.off button{opacity:.38;pointer-events:none}
+.pad svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.big{min-height:64px;padding:8px 32px;border-radius:32px;background:var(--gold);color:var(--ink);font-size:23px;font-weight:800}
+.pad .next{display:none}
+.pad.done button{display:none}
+.pad.done .next{display:grid;grid-column:1/-1;background:var(--gold);font-size:30px}
+.counter{position:absolute;left:14px;top:10px;font-size:44px;line-height:1;font-weight:800;background:var(--gold);border-radius:16px;padding:8px 16px;z-index:3}
+.center{place-self:center;display:grid;gap:14px;justify-items:center;text-align:center;padding:16px}
+
+/* Podložka: desítky a jednotky */
+.work{display:flex;align-items:center;justify-content:space-evenly;gap:calc(var(--b)*.7);padding:10px;width:100%;height:100%}
+.pile2{display:flex;align-items:flex-end;gap:calc(var(--b)*.7)}
+.zone{display:flex;align-items:flex-end;gap:calc(var(--b)*.14);min-width:var(--b);border-radius:14px;padding:4px}
+.zone.units{display:grid;grid-template-columns:repeat(5,var(--b));gap:calc(var(--b)*.14);align-content:end}
+.zone.call{box-shadow:0 0 0 5px var(--field);animation:call 1.4s ease-in-out infinite}
+@keyframes call{50%{box-shadow:0 0 0 2px var(--field)}}
+.plus{font-size:calc(var(--b)*1.8);line-height:1;font-weight:800}
+.eater{display:grid;justify-items:center;width:clamp(120px,25%,220px);flex:none}
+.eater svg{width:100%;height:auto;transform:scaleX(-1)}
+.bubble{background:var(--ink);color:#fff;border-radius:18px;padding:6px 16px;font-size:21px;line-height:1.2;text-align:center;font-weight:800}
+.jaw,.inside{transition:transform .14s,opacity .14s}
+.jaw{transform-origin:80px 118px}.inside{opacity:0}
+.open .jaw{transform:rotate(17deg)}.open .inside{opacity:1}
+
+/* Podložka: řady */
+.rows{display:grid;gap:calc(var(--b)*.12);align-content:center;justify-content:center;width:100%;height:100%;padding:8px}
+.row{display:flex;align-items:center;gap:calc(var(--b)*.4);min-height:var(--b)}
+.row.five{margin-bottom:calc(var(--b)*.4)}
+.row i{font-style:normal;font-size:max(16px,calc(var(--b)*.72));line-height:1;font-weight:800;width:2.2em;text-align:left}
+.row.empty .bead{background:#2a1b4a0d;box-shadow:inset 0 0 0 2px #2a1b4a2e}
+.mulwrap{display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;justify-items:center}
+.mulwrap .rows{cursor:pointer}
+.mulwrap .big{margin:0 0 12px}
+
+/* ---------- Konec kola, rodiče ---------- */
+.finish{background:var(--sky);min-height:100svh;display:grid;align-content:center;justify-items:center;gap:20px;padding:24px;text-align:center}
+.finish h2,.parents h2{font-size:38px;line-height:1.05;font-weight:800}
+.finish .prize{--b:clamp(26px,6vw,46px)}
+.finish .sum{--b:13px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-size:21px}
+.finish .sum .pile{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.parents{background:#fff;min-height:100svh;padding:24px max(24px,calc(50vw - 420px)) 40px;display:grid;gap:26px;align-content:start;font-weight:500}
+.parents header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.parents h3{margin:0 0 8px;font-size:22px}
+.parents .round,.parents .pick button{background:#e3f4f8}
+.parents table{border-collapse:collapse;width:100%}
+.parents th,.parents td{text-align:left;padding:9px 8px 9px 0;border-bottom:2px solid #d8ebf0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-width:52px;min-height:48px;padding:0 16px;border-radius:24px;font-weight:700}
+.parents .pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hard{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:20px;font-weight:700}
+
+/* iPad na výšku a telefon: klávesnice dole */
+@media (orientation:portrait),(max-width:760px){
+  .play{grid-template:"top" auto "eq" auto "mat" minmax(0,1fr) "pad" auto / minmax(0,1fr)}
+  .pad{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pad .del,.pad .zero,.pad .ok{order:0}
+  .pad button{min-height:68px}
+  .hero{background:linear-gradient(var(--sky) 88%,var(--hill) 88%)}
+  .game{padding-top:26px;gap:16px}.game>p{min-height:2.6em}
+  .levels{gap:12px}.levels button{min-height:76px;border-radius:38px;font-size:19px;--b:9px}
+}
+@media (max-width:640px){
+  .hero{min-height:230px}.hero::before{display:none}
+  .home{grid-template-rows:auto auto 1fr}
+  .games{grid-template-columns:minmax(0,1fr)}
+  .game{padding-top:18px;gap:12px}.game>p{min-height:0}.levels button{min-height:56px;--b:12px}
+  .play{padding:10px 12px 14px;gap:8px}
+  .eqrow{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .say{min-height:2.5em;font-size:18px;text-align:center}
+  .steps{--b:18px}
+  .pad{gap:6px}.pad button{min-height:54px;border-radius:15px;font-size:26px}
+  .work.eat{flex-direction:column-reverse;justify-content:space-evenly}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.parent.hold::before{transition:transform 1.2s linear!important}}

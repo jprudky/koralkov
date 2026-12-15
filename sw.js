@@ -1,0 +1,12 @@
+// Offline režim: hned odpoví z paměti a na pozadí stáhne novější verzi pro příští spuštění.
+const CACHE = 'koralkov-1';
+const FILES = ['./', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png',
+  ...['main', 'beads', 'dragon', 'audio', 'store', 'tasks', 'games/index', 'games/add', 'games/sub', 'games/mul'].map(f => `js/${f}.js`)];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('koralkov-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
+  const net = fetch(e.request).then(async r => { if (r.ok) (await caches.open(CACHE)).put(e.request, r.clone()); return r; });
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || net));
+  e.waitUntil(net.catch(() => {}));
+});
