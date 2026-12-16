@@ -6,7 +6,7 @@ export const hero = () => kind;
 /** Dárky za naletěné metry. slot: na jednom místě může být jen jeden. */
 export const GIFTS = [
   { id: 'nose', at: 1, slot: 'nose', art: '<circle cx="198" cy="83" r="15" fill="#e2382f"/><circle cx="193" cy="77" r="4" fill="#fff" opacity=".8"/>' },
-  { id: 'glasses', at: 5, slot: 'eye', art: '<g fill="#8fd0f5" fill-opacity=".35" stroke="#2a1b4a" stroke-width="6"><circle cx="146" cy="60" r="20"/><circle cx="98" cy="59" r="28"/></g><path d="M70 55L24 46" stroke="#2a1b4a" stroke-width="6" stroke-linecap="round"/>' },
+  { id: 'glasses', at: 5, slot: 'eye', art: '<path d="M69 54C54 48 40 46 24 48" stroke="#22409a" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M127 55c8-11 20-12 27-3" stroke="#22409a" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="99" cy="59" r="29" fill="#bfe9fb" fill-opacity=".28" stroke="#22409a" stroke-width="8"/><path d="M83 49q4-9 13-11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>' },
   { id: 'hat', at: 12, slot: 'top', art: '<path d="M22 34C24-34 138-38 142 26Z" fill="#22409a"/><path d="M18 36Q80 10 146 26" stroke="#8fd0f5" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="82" cy="-28" r="15" fill="#fff"/>' },
   { id: 'moustache', at: 22, slot: 'lip', art: '<path d="M172 108c-8-15-34-12-44 1-5 7-14 8-20 3 2 16 20 22 36 18 13-3 22-10 28-15 7 6 15 10 25 9 12-1 20-8 21-19-6 5-12 4-17-1-9-9-24-8-29 4z" fill="#6b3f20"/>' },
   { id: 'phones', at: 35, slot: 'top', art: '<path d="M40 66C22-34 130-34 134 18" stroke="#2faa4c" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="76" rx="17" ry="24" fill="#2faa4c"/><ellipse cx="46" cy="76" rx="8" ry="14" fill="#16803f"/>' },

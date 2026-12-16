@@ -1,6 +1,6 @@
 import { games } from './games/index.js';
 import { makeRound, ROUND } from './tasks.js';
-import { state, save, reset, earn, pre } from './store.js';
+import { state, save, reset, earn, pre, enterWorld } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
 import { dragonSVG, headSVG, flyerSVG, setHero, hero } from './dragon.js';
 import { t, langs, langId, setLang, detect } from './i18n/index.js';
@@ -48,7 +48,7 @@ function enter() {
 /** První spuštění: kdo si bude hrát? */
 function who() {
   const v = el('main', 'who', `<h2>${t.p.who}</h2><div class="pair">${[['pre', 'unicorn', t.p.little], ['school', 'dragon', t.p.big]].map(([w, h, n]) => `<button data-world="${w}">${headSVG([], h)}<span>${n}</span></button>`).join('')}</div>`);
-  v.onclick = e => { const w = e.target.closest('[data-world]')?.dataset.world; if (w) { state.settings.world = w; save(); enter(); home(); } };
+  v.onclick = e => { const w = e.target.closest('[data-world]')?.dataset.world; if (w) { enterWorld(w); enter(); home(); } };
   show(v);
 }
 function home() {
@@ -74,7 +74,7 @@ function home() {
   fillTag(v);
   v.onclick = e => {
     const world = e.target.closest('[data-world]')?.dataset.world;
-    if (world) { state.settings.world = world; save(); enter(); home(); return; }
+    if (world) { enterWorld(world); enter(); home(); return; }
     if (e.target.closest('[data-name]')) { if (!hello()) naming(); else react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v), 'hop'); return; }
     if (preClick(e) || questClick(e)) return;
     const w = e.target.closest('[data-w]');
@@ -277,7 +277,7 @@ function parents() {
     return g ? `<span>${pair(g, +a, +b).join(` ${t.sign[id]} `)} (${+c}×)</span>` : '';
   }).join('');
   const v = el('main', 'parents', `
-    <header><h2>${t.pTitle}</h2><button class="round" data-x="home">${t.pBack}</button></header>
+    <header><h2>${t.pTitle}: ${pre() ? t.p.little : t.p.big}</h2><button class="round" data-x="home">${t.pBack}</button></header>
     <section><h3>${t.pHow}</h3><table><thead><tr><th>${t.pGame}</th><th>${t.pSolved}</th><th>${t.pFirst}</th></tr></thead><tbody>${games.map(g => {
       const x = state.stats[g.id];
       return `<tr><td>${t.games[g.id].name}</td><td>${x ? +x.n : 0}</td><td>${x ? Math.round(100 * x.first / x.n) + ' %' : t.pNone}</td></tr>`;
@@ -289,7 +289,7 @@ function parents() {
     <section><h3>${t.d.pRest}</h3><div class="pick">${[10, 15, 20, 30, 0].map(n => `<button data-rest="${n}" aria-pressed="${s.rest === n}">${n ? t.d.min(n) : t.d.never}</button>`).join('')}</div><p style="margin-top:8px">${t.d.pToday(Math.round((state.day?.secs || 0) / 60))}</p></section>
     <section><h3>${t.a.title}</h3>${s.sound ? `<div class="btns left"><button class="round" data-x="tones">${t.a.tones}</button><button class="round" data-x="reading">${t.a.reading}</button></div>
       <p data-out role="status">${findVoice() ? `${t.a.voice}: ${findVoice().name} (${findVoice().lang})` : t.a.noVoice}</p>` : `<button class="round" data-x="unmute">${t.a.off}</button>`}</section>
-    <section><h3>${t.pProgress}</h3><p>${t.pLocal}</p><p style="margin-top:10px"><button class="round" data-x="reset">${t.pErase}</button></p></section>`);
+    <section><h3>${t.pProgress}</h3><p>${t.pLocal}</p><p style="margin-top:10px"><button class="round" data-x="reset">${t.pErase}: ${pre() ? t.p.little : t.p.big}</button></p></section>`);
   let sure = false;
   v.onclick = e => {
     const b = e.target.closest('button');

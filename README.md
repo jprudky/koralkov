@@ -26,7 +26,7 @@ Při prvním spuštění se hra zeptá, kdo si bude hrát. Školka a Škola se d
 | Čtu a hledám | přečte slovo se slabikami ve dvou barvách a najde obrázek |
 | Písmenka | obtahuje písmeno prstem, u slova s obrázkem |
 
-Samostatné souhlásky hra nečte, protože je hlas zařízení vyslovuje jménem („em“), ne hláskou. Slova se dělí na slabiky v `js/tales/*.js` (`pics`), výběr úloh je v `js/words.js`. Poklad a čas jsou na zařízení společné pro školku i školu.
+Samostatné souhlásky hra nečte, protože je hlas zařízení vyslovuje jménem („em“), ne hláskou. Slova se dělí na slabiky v `js/tales/*.js` (`pics`), výběr úloh je v `js/words.js`. Škola a Školka mají na jednom zařízení každá svůj poklad, výpravy, dárky, jméno kamaráda i nastavení. Společný je jen jazyk a zvuk.
 
 **Jméno kamaráda** je odměna za první splněnou výpravu. Dítě ho vybere, nebo složí z písmen, a napíše jmenovku vlastní rukou. Zůstává jen v zařízení.
 

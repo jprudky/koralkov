@@ -1,4 +1,5 @@
 // Postup se ukládá jen v tomto zařízení (localStorage). Nic se nikam neposílá.
+// Škola a Školka mají každá svůj poklad, výpravy, dárky i nastavení. Společný je jen jazyk a zvuk.
 import { dayKey } from './day.js';
 const KEY = 'koralkov-v1';
 const fresh = () => ({
@@ -23,23 +24,59 @@ const fresh = () => ({
   serial: {},  // příběh na pokračování: { cs: { n, hand } }
   settings: { world: '', friend: 'unicorn', rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
-function load() {
-  const f = fresh();
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && typeof s === 'object') {
-      const o = { ...f, ...s, settings: { ...f.settings, lang: 'cs', ...s.settings } };   // starší uložené hry byly jen česky
-      if (typeof o.settings.max === 'number') o.settings.max = { add: o.settings.max, sub: o.settings.max };
-      return o;
-    }
-  } catch { /* začneme od začátku */ }
-  return f;
+const PRE = 'koralkov-pre-v1', APP = 'koralkov-app-v1', SHARED = ['world', 'lang', 'sound'];
+const read = k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : null; } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* hraje se bez ukládání */ } };
+const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
+
+/**
+ * Rozdělí starší společné uložení na školu a školku. Vrací { app, school, pre }.
+ * Poklad zůstane škole; jen kdo hrál pouze školku, toho postup jde celý do ní.
+ */
+export function divide(old) {
+  const set = { lang: 'cs', ...old.settings };                       // nejstarší uložené hry byly jen česky
+  if (typeof set.max === 'number') set.max = { add: set.max, sub: set.max };
+  const school = Object.keys(old.done || {}).length || Object.keys(old.stats || {}).length || set.world !== 'pre';
+  const app = { ...only(set, SHARED), world: set.world || 'school' };
+  if (!school) return { app, school: null, pre: { ...old, settings: set } };
+  const names = only(old.names || {}, ['unicorn']), played = Object.keys(old.pre || {}).length || names.unicorn;
+  const { pre, ...rest } = old;
+  return {
+    app,
+    school: { ...rest, names: only(old.names || {}, ['dragon']), settings: set },
+    pre: played ? { pre: pre || {}, names, trips: names.unicorn ? 1 : 0, settings: only(set, ['friend', 'script', 'rest']) } : null,
+  };
 }
+if (!read(APP)) {
+  const old = read(KEY);
+  if (old) {
+    const d = divide(old);
+    if (d.pre) write(PRE, d.pre);
+    if (d.school) write(KEY, d.school); else try { localStorage.removeItem(KEY); } catch { /* nic */ }
+    write(APP, d.app);
+  }
+}
+const app = read(APP) || {};
+const slot = () => app.world === 'pre' ? PRE : KEY;
+function load() {
+  const f = fresh(), s = read(slot()) || {};
+  return { ...f, ...s, settings: { ...f.settings, ...s.settings, ...only(app, SHARED) } };
+}
+/** Postup právě zvoleného světa. */
 export const state = load();
-/** 'school' = drak a počítání, 'pre' = předškoláci. Dosavadní hráči jsou školáci. */
-if (!state.settings.world && (state.gold || state.fly)) state.settings.world = 'school';
 export const pre = () => state.settings.world === 'pre';
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* hraje se bez ukládání */ } };
+export function save() {
+  if (!state.settings.world) return;                                 // ještě se neví, kdo hraje
+  Object.assign(app, only(state.settings, SHARED));
+  write(APP, app); write(slot(), state);
+}
+/** Přepne mezi školou a školkou: uloží jednu a načte druhou. */
+export function enterWorld(w) {
+  save();
+  Object.assign(app, only(state.settings, SHARED), { world: w });
+  for (const k of Object.keys(state)) delete state[k];
+  Object.assign(state, load()); save();
+}
 /** Připíše korálky do pokladu i do dnešního dne. */
 export function earn(n) {
   const k = dayKey(new Date());
