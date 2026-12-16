@@ -8,8 +8,12 @@ export const langs = { cs, en, es, de, uk };
 
 /** Texty právě zvoleného jazyka. */
 export let t = cs;
-export function setLang(id) {
-  t = langs[id] || cs;
+export let langId = 'cs';
+const mix = (a, b) => ({ ...a, ...Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? mix(a[k], v) : v])) });
+/** hero: když provází jednorožec, vymění se věty, ve kterých je drak (klíč uni). */
+export function setLang(id, hero = 'dragon') {
+  langId = langs[id] ? id : 'cs';
+  t = hero === 'unicorn' ? mix(langs[langId], langs[langId].uni) : langs[langId];
   if (typeof document !== 'undefined') document.documentElement.lang = t.locale.slice(0, 2);
 }
 /** První spuštění: jazyk zařízení, slovensky → česky, jinak anglicky. */

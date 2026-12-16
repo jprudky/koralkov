@@ -1,12 +1,14 @@
 // Denní výprava a dračí poklad (týden, měsíc, rok).
 import { el, barHTML } from './beads.js';
-import { state, save, earn } from './store.js';
+import { state, save, earn, pre } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
-import { headSVG, flyerSVG } from './dragon.js';
+import { headSVG, flyerSVG, hero } from './dragon.js';
 import { react, burst } from './antics.js';
 import { show, home } from './write.js';
 import { joke, serialPage, serialScene, take, tale } from './book.js';
+import { daily, trace } from './pre.js';
+import { naming } from './name.js';
 import { artSVG, ART, RIDDLES } from './tales/index.js';
 import { today, weekKey, weekSum, lastWeek, monthSum, yearSum, revealed, surprise, bonus, PARTS, STEP, WEEK_GOAL, TILES } from './day.js';
 
@@ -55,6 +57,7 @@ export function quest() {
   const d = day();
   if (complete()) { home(); return; }
   const kind = surprise(now()), icon = { math: `<span class="stairs">${[3, 5, 7].map(n => barHTML(n)).join('')}</span>`, write: artSVG(serialScene()[0]), extra: artSVG('gift') };
+  if (pre()) Object.assign(icon, { math: artSVG('fish'), write: artSVG('flower') });
   const v = el('main', 'quest', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
     <h2>${t.d.quest}</h2><p>${t.d.pick}</p>
     <div class="stops">${PARTS.map(p => `<button data-p="${p}" ${d.done.includes(p) ? 'disabled' : ''}>${icon[p]}<span>${t.d.parts[p]}</span>${d.done.includes(p) ? '<svg class="tick" viewBox="0 0 34 34"><path d="M6 18l8 8L28 9"/></svg>' : ''}</button>`).join('')}</div>
@@ -64,7 +67,9 @@ export function quest() {
     const g = e.target.closest('.dragon');
     if (g) { react(g); return; }
     const p = e.target.closest('[data-p]:not([disabled])')?.dataset.p, done = () => passed(p);
-    if (p === 'math') play(games.find(x => x.id === d.math.game), d.math.level, done);
+    if (p === 'math' && pre()) daily(done);
+    else if (p === 'write' && pre()) trace(done);
+    else if (p === 'math') play(games.find(x => x.id === d.math.game), d.math.level, done);
     else if (p === 'write') serialPage(done);
     else if (p) ({ joke, riddle, mission })[kind](done);
   };
@@ -75,12 +80,13 @@ function passed(p) {
   if (!d.done.includes(p)) { d.done.push(p); earn(STEP); }
   if (!complete()) { save(); fanfare(); quest(); return; }
   const extra = bonus(now());
-  earn(extra); save();
+  earn(extra); state.trips++; save();
+  const unnamed = !state.names[hero()];
   const ready = chestReady(), v = el('main', 'bedtime', `<h2>${t.d.finished}</h2>
     <div class="sleeper">${headSVG(state.worn)}<i>z z z</i></div>
     <p>${extra > 10 ? `<b>${t.d.weekend}</b> ` : ''}${t.d.plus(STEP * PARTS.length + extra)}</p><p>${t.d.sleep}</p>
-    <div class="btns"><button class="big" data-x="hoard">${ready ? t.d.open : t.d.hoard}</button><button class="round tall" data-x="home">${t.home}</button></div>`);
-  v.onclick = e => { const x = e.target.closest('[data-x]')?.dataset.x; if (x) { hush(); (x === 'hoard' ? hoard : home)(); } };
+    <div class="btns">${unnamed ? `<button class="big" data-x="name">${t.n.ask}</button>` : ''}<button class="${unnamed ? 'round tall' : 'big'}" data-x="hoard">${ready ? t.d.open : t.d.hoard}</button><button class="round tall" data-x="home">${t.home}</button></div>`);
+  v.onclick = e => { const x = e.target.closest('[data-x]')?.dataset.x; if (x) { hush(); ({ hoard, name: naming }[x] || home)(); } };
   show(v); fanfare(); speak(t.d.finished, t.d.sleep);
   setTimeout(() => { if (v.isConnected) burst(innerWidth / 2, innerHeight * .35, 26); }, 250);
 }

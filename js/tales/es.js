@@ -91,4 +91,7 @@ export default {
     "Está en la playa y dentro se oye el mar.",
     "Tiene un asa como una oreja, pero no oye. En ella se bebe té.",
   ],
+  // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
+  pics: { sun: 'sol', moon: 'lu-na', star: 'es-tre-lla', cloud: 'nu-be', tree: 'ár-bol|a', cup: 'ta-za', fire: 'fue-go', cake: 'tar-ta', house: 'ca-sa', boat: 'bar-co', fish: 'pez', ball: 'pe-lo-ta', owl: 'bú-ho', key: 'lla-ve|y', shell: 'con-cha', map: 'ma-pa', rainbow: 'ar-co-í-ris', mouse: 'ra-tón', gift: 're-ga-lo', beads: 'cuen-tas', chest: 'co-fre', cat: 'ga-to', dog: 'pe-rro', lemon: 'li-món', egg: 'hue-vo|w', flower: 'flor', car: 'co-che', bee: 'a-be-ja' },
+  names: { dragon: ["Chispa", "Fueguito", "Burbuja", "Rubí", "Humito", "Coco", "Pipo", "Draco"], unicorn: ["Arcoíris", "Estrella", "Luna", "Perla", "Nube", "Brillo", "Bella", "Copito"] },
 };

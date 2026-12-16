@@ -1,7 +1,7 @@
 // Písmena, slova, věty, dráčkovy knížky s vlastním rukopisem a vtipy.
 import { el } from './beads.js';
 import { state, save } from './store.js';
-import { t, langs } from './i18n/index.js';
+import { t, langId } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { headSVG, flyerSVG } from './dragon.js';
 import { react } from './antics.js';
@@ -12,7 +12,7 @@ import { layout, alphabet } from './glyphs.js';
 import { tales, SCENES, SERIAL, split, artSVG } from './tales/index.js';
 import { stage, landing, show, home, warmup, strokes, hooks } from './write.js';
 
-const lang = () => Object.keys(langs).find(k => langs[k] === t);
+const lang = () => langId;
 export const tale = () => tales[lang()];
 /** Ukrajinština má zatím jen tiskací písmo. */
 const style = () => lang() === 'uk' ? 0 : state.settings.script;
@@ -25,9 +25,9 @@ export function take(kind, list, n) {
 
 /* ---------- Písmo jako obrázek ---------- */
 const poly = (lines, cls) => lines.map(p => `<polyline class="${cls}" points="${p.map(q => q.map(v => Math.round(v * 10) / 10).join(',')).join(' ')}"/>`).join('');
-const glyphSVG = text => { const g = layout(text, style()); return `<svg class="glyph" viewBox="-8 -32 ${g.w + 16} 190" aria-hidden="true">${poly(g.strokes, '')}</svg>`; };
+export const glyphSVG = text => { const g = layout(text, style()); return `<svg class="glyph" viewBox="-8 -32 ${g.w + 16} 190" aria-hidden="true">${poly(g.strokes, '')}</svg>`; };
 /** Rukopis dítěte vložený do řádku textu (základní linka sedí na řádku). */
-function handSVG(lines, label) {
+export function handSVG(lines, label) {
   const xs = lines.flat().map(p => p[0]), a = Math.min(...xs), w = Math.max(...xs) - a;
   return `<svg class="own" viewBox="${a - 8} -34 ${w + 16} 190" role="img" aria-label="${label}">${poly(lines, '')}</svg>`;
 }
@@ -38,7 +38,7 @@ const GAP = '<span class="blank"></span>';
  * rounds: [{ text, guide, say, read, head }]; guide: true/false nebo 'own' (dítě si přepíná samo)
  * head(written) vrací HTML nad papírem, done(written) dostane rukopis v jednotkách písma.
  */
-function desk(rounds, done, again) {
+export function desk(rounds, done, again) {
   const start = state.fly, written = [];
   const s = stage(rounds.length, `<button class="round" data-x="clear">${t.w.clear}</button><button class="round" data-x="path"></button><button class="big" data-x="next" hidden>${t.next}</button>`);
   s.v.classList.add('slate');
@@ -137,7 +137,7 @@ function desk(rounds, done, again) {
   show(s.v); head(); setup(); demonstrate(); ro.observe(ink);
 }
 /** Čáry pro závěrečný ohňostroj. */
-const art = written => written.flat().filter(p => p.length > 4).sort((a, b) => b.length - a.length).slice(0, 8).map(p => p.map(([x, y]) => [x / 100, y / 100]));
+export const art = written => written.flat().filter(p => p.length > 4).sort((a, b) => b.length - a.length).slice(0, 8).map(p => p.map(([x, y]) => [x / 100, y / 100]));
 
 /* ---------- Rozcestníky ---------- */
 function hub(title, html, click) {
@@ -191,7 +191,7 @@ function sentence() {
 }
 
 /* ---------- Dráčkovy knížky ---------- */
-const scene = ([pic, sky]) => `<div class="scene ${sky}">${artSVG(pic)}<div class="hero-fly">${flyerSVG(state.worn)}</div></div>`;
+const scene = ([pic, sky]) => `<div class="scene ${sky}">${artSVG(pic)}<div class="hero-fly">${flyerSVG(state.worn, 'dragon')}</div></div>`;   // hrdinou knížek je vždy drak
 const key = id => id + lang();
 export function stories() {
   hub(t.w.levels[2], `<h3>${t.s.stories}</h3><div class="tiles books">${serial().n ? `<div class="tile"><button data-go="serial">${artSVG('beads')}<span>${tale().serial.title}</span></button></div>` : ''}${SCENES.map((b, i) => `
@@ -210,6 +210,9 @@ function writeStory(i) {
   });
 }
 /** Hotová knížka: text příběhu se slovy napsanými rukou dítěte. */
+/** Pohádky k poslechu pro nečtenáře. */
+export const listenTo = (i, after) => reader({ title: tale().stories[i][0], art: SCENES[i].cover, note: '', pages: tale().stories[i][1].map(split), scenes: SCENES[i].pages, hand: [] }, after);
+export function hubPage(...a) { hub(...a); }
 function read(i, after) {
   const b = SCENES[i];
   reader({ title: tale().stories[i][0], art: b.cover, note: after ? t.s.book : '', pages: tale().stories[i][1].map(split), scenes: b.pages, hand: state.books[key(b.id)] }, after || stories);

@@ -61,4 +61,16 @@ export default {
     monthHint: 'Cada diez cuentas descubren un trozo.', monthDone: '¡El dibujo está completo!', yearTotal: n => `Este año: ${n}`, stickers: 'Pegatinas de los cofres',
     yawn: 'El dragón bosteza. ¿Hacemos una pausa?', night: 'Buenas noches', bit: 'Un ratito más', pRest: 'Cuándo propone el dragón una pausa', never: 'Nunca', min: n => `${n} min`, pToday: n => `Hoy en el juego: ${n} min`,
   },
+  n: { ask: '¡Ponme un nombre!', pick: 'Elige un nombre o inventa uno.', hello: x => `¡Hola, soy ${x}!`, done: 'Me llamo', write: 'Escribe mi etiqueta.', rename: 'Cambiar el nombre', locked: 'Podréis elegir un nombre después de la primera aventura.' },
+  p: {
+    who: '¿Quién va a jugar?', little: 'Infantil', big: 'Colegio', friend: 'Mi amigo',
+    games: { sounds: 'Empieza igual', syll: 'Sílabas', build: 'Formo palabras', read: 'Leo y busco', trace: 'Letras', hand: 'Dibujo en el aire', tales: 'Cuentos', closet: 'Armario' },
+    sounds: '¿Qué empieza igual?', clap: 'Toca el tambor una vez por cada sílaba.', order: 'Ordena las sílabas.', build: 'Forma la palabra con las letras.', read: 'Lee la palabra y busca el dibujo.', trace: 'Repasa la letra con el dedo.',
+    again: 'Prueba otra vez.', listen: 'Escucha.', well: '¡Muy bien!', drum: 'Tambor', check: 'Listo',
+  },
+  uni: {
+    treasure: 'Tesoro', toDragon: 'Ver al unicornio',
+    w: { about: 'Suelta la mano y vuela con el unicornio.', wardrobe: 'Armario', praise: ['¡Qué vuelo!', 'Tu mano se mueve muy bien.', 'Al unicornio le encanta esa estela.', '¡Qué bien gira!'], got: x => `Un regalo para el unicornio: ${x}.`, paths: { circle: 'Vuela en círculos con el unicornio. No hace falta seguir bien la línea.' } },
+    d: { doneToday: 'Por hoy está todo. El unicornio duerme.', sleep: 'El unicornio se va a dormir. Mañana te espera otra aventura.', hoard: 'Tesoro', year: 'Mapa del año', yawn: 'El unicornio bosteza. ¿Hacemos una pausa?', parts: { math: 'Palabras', write: 'Letra' } },
+  },
 };

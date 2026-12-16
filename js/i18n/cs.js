@@ -65,4 +65,16 @@ export default {
     monthHint: 'Každých deset korálků odkryje kousek.', monthDone: 'Obrázek je celý!', yearTotal: n => `Letos: ${n}`, stickers: 'Samolepky z truhel',
     yawn: 'Drak zívá. Dáme si pauzu?', night: 'Dobrou noc', bit: 'Ještě chvilku', pRest: 'Kdy drak navrhne pauzu', never: 'Nikdy', min: n => `${n} min`, pToday: n => `Dnes ve hře: ${n} min`,
   },
+  n: { ask: 'Vymysli mi jméno!', pick: 'Vyber jméno, nebo si slož vlastní.', hello: x => `Ahoj, já jsem ${x}!`, done: 'Tak se jmenuji', write: 'Napiš mi jmenovku.', rename: 'Změnit jméno', locked: 'Jméno si vymyslíte po první výpravě.' },
+  p: {
+    who: 'Kdo si bude hrát?', little: 'Školka', big: 'Škola', friend: 'Můj kamarád',
+    games: { sounds: 'Začíná stejně', syll: 'Slabiky', build: 'Skládám slovo', read: 'Čtu a hledám', trace: 'Písmenka', hand: 'Kreslím ve vzduchu', tales: 'Pohádky', closet: 'Šatník' },
+    sounds: 'Co začíná stejně?', clap: 'Ťukni na buben za každou slabiku.', order: 'Poskládej slabiky.', build: 'Poskládej slovo z písmenek.', read: 'Přečti slovo a najdi obrázek.', trace: 'Projeď písmenko prstem.',
+    again: 'Zkus to ještě jednou.', listen: 'Poslouchej.', well: 'To se povedlo!', drum: 'Buben', check: 'Hotovo',
+  },
+  uni: {
+    treasure: 'Poklad', toDragon: 'Za jednorožcem',
+    w: { about: 'Rozhýbej ruku a leť s jednorožcem.', wardrobe: 'Šatník', praise: ['To byl let!', 'Ruka se krásně rozhýbala.', 'Jednorožec má z té stopy radost.', 'Krásně se to točí!'], got: x => `Jednorožec dostal dárek: ${x}!`, paths: { circle: 'Leť s jednorožcem dokola. Čáru trefit nemusíš.' } },
+    d: { doneToday: 'Dnes je hotovo, jednorožec spí.', sleep: 'Jednorožec jde spát. Zítra tě čeká nová výprava.', hoard: 'Poklad', year: 'Mapa roku', yawn: 'Jednorožec zívá. Dáme si pauzu?', parts: { math: 'Slova', write: 'Písmenko' } },
+  },
 };

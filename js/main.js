@@ -1,14 +1,17 @@
 import { games } from './games/index.js';
 import { makeRound, ROUND } from './tasks.js';
-import { state, save, reset, earn } from './store.js';
+import { state, save, reset, earn, pre } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
-import { dragonSVG, headSVG } from './dragon.js';
-import { t, langs, setLang, detect } from './i18n/index.js';
+import { dragonSVG, headSVG, flyerSVG, setHero, hero } from './dragon.js';
+import { t, langs, langId, setLang, detect } from './i18n/index.js';
 import { tone, fanfare, speak, hush, findVoice, trySound, trySpeech } from './audio.js';
 import { react, peek } from './antics.js';
 import { paper } from './ink.js';
 import { setup, wardrobe, metres, claim } from './write.js';
 import { loosen, letters, stories } from './book.js';
+import { artSVG } from './tales/index.js';
+import { tiles, preClick } from './pre.js';
+import { tag, fillTag, hello, naming } from './name.js';
 import { setupQuest, banner, questClick, asleep, rest } from './quest.js';
 
 const app = document.getElementById('app');
@@ -37,26 +40,46 @@ function setRange(id, i) {
 }
 
 /* ---------- Domů ---------- */
+/** Nastaví postavu i texty podle toho, kdo si hraje. */
+function enter() {
+  setHero(pre() ? state.settings.friend : 'dragon');
+  setLang(state.settings.lang || detect(), hero());
+}
+/** První spuštění: kdo si bude hrát? */
+function who() {
+  const v = el('main', 'who', `<h2>${t.p.who}</h2><div class="pair">${[['pre', 'unicorn', t.p.little], ['school', 'dragon', t.p.big]].map(([w, h, n]) => `<button data-world="${w}">${headSVG([], h)}<span>${n}</span></button>`).join('')}</div>`);
+  v.onclick = e => { const w = e.target.closest('[data-world]')?.dataset.world; if (w) { state.settings.world = w; save(); enter(); home(); } };
+  show(v);
+}
 function home() {
   hush();
+  if (!state.settings.world) { who(); return; }
   if (rest()) return;
-  const v = el('main', 'home', `
+  const little = pre();
+  const v = el('main', little ? 'home pre' : 'home', `
     <section class="hero ${asleep() ? 'asleep' : ''}"><h1>Korálkov</h1>
-      <label class="lang"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 100 26 13 13 0 000-26zM4 17h26M17 4c-9 8-9 18 0 26M17 4c9 8 9 18 0 26"/></svg><select aria-label="${t.language}">${Object.entries(langs).map(([id, l]) => `<option value="${id}" ${l === t ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>
-      <button class="parent">${t.parents}</button>${dragonSVG(spines(), t.dragonAria(spines().filter(Boolean).length), state.worn)}</section>
+      <div class="corner"><label class="lang"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 100 26 13 13 0 000-26zM4 17h26M17 4c-9 8-9 18 0 26M17 4c9 8 9 18 0 26"/></svg><select aria-label="${t.language}">${Object.entries(langs).map(([id, l]) => `<option value="${id}" ${id === langId ? 'selected' : ''}>${l.name}</option>`).join('')}</select></label>
+        <button class="world" data-world="${little ? 'school' : 'pre'}">${headSVG([], little ? 'dragon' : 'unicorn')}<span>${little ? t.p.big : t.p.little}</span></button>${tag()}</div>
+      <button class="parent">${t.parents}</button>${little
+        ? `<div class="meadow">${artSVG('rainbow')}${artSVG('cloud')}<div data-head>${flyerSVG(state.worn)}</div>${artSVG('flower')}</div>`
+        : dragonSVG(spines(), t.dragonAria(spines().filter(Boolean).length), state.worn)}</section>
     <section class="treasure">${banner()}<button class="hoard" data-q="hoard"><span>${t.treasure}</span><b>${state.gold}</b><span class="pile">${state.gold && state.gold < 300 ? goldHTML(state.gold) : ''}</span></button></section>
-    <section class="games">${games.map(g => `
+    ${little ? tiles() : `<section class="games">${games.map(g => `
       <div class="game" data-g="${g.id}"><h2>${t.games[g.id].name}</h2><p>${t.games[g.id].about}</p>${ranges(g)}<div class="levels">${t.games[g.id].levels.map((l, i) =>
         `<button data-l="${i + 1}">${l}${barHTML(spine(g, i + 1), state.done[g.id + (i + 1)] ? '' : 'ghost')}</button>`).join('')}</div></div>`).join('')}
       <div class="game" data-g="fly"><h2>${t.w.name}</h2><p>${t.w.about}</p>
         <div class="range"><span>${t.w.flown} ${metres(state.fly)}</span><div><button data-w="3">${t.w.closet}</button></div></div>
         <div class="levels">${t.w.levels.map((l, i) => `<button data-w="${i}">${l}</button>`).join('')}</div></div>
-    </section>`);
+    </section>`}`);
+  fillTag(v);
   v.onclick = e => {
-    if (questClick(e)) return;
+    const world = e.target.closest('[data-world]')?.dataset.world;
+    if (world) { state.settings.world = world; save(); enter(); home(); return; }
+    if (e.target.closest('[data-name]')) { if (!hello()) naming(); else react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v), 'hop'); return; }
+    if (preClick(e) || questClick(e)) return;
     const w = e.target.closest('[data-w]');
     if (w) { [loosen, letters, stories, wardrobe][+w.dataset.w](); return; }
-    if (e.target.closest('[data-head]')) { react($('.hero .dragon', v)); return; }
+    if (e.target.closest('[data-head]')) { react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v)); hello(); return; }
     const b = e.target.closest('[data-l]'), s = e.target.closest('[data-bar]'), r = e.target.closest('[data-r]');
     if (r) {
       setRange(r.closest('[data-g]').dataset.g, +r.dataset.r);
@@ -66,7 +89,7 @@ function home() {
     if (b) play(games.find(g => g.id === b.closest('[data-g]').dataset.g), +b.dataset.l);
     else if (s) { tone(+s.dataset.bar); speak(s.dataset.bar); }
   };
-  $('select', v).onchange = e => { state.settings.lang = e.target.value; save(); setLang(e.target.value); home(); };
+  $('select', v).onchange = e => { state.settings.lang = e.target.value; save(); enter(); home(); };
   const p = $('.parent', v);
   let timer;
   const stop = () => { clearTimeout(timer); p.classList.remove('hold'); };
@@ -261,6 +284,8 @@ function parents() {
     }).join('')}</tbody></table></section>
     <section><h3>${t.pWrong}</h3><div class="hard">${hard || `<span>${t.pNoWrong}</span>`}</div></section>
     <section><h3>${t.pTables}</h3><div class="pick">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-t="${n}" aria-pressed="${s.tables.includes(n)}">${n}</button>`).join('')}</div></section>
+    ${pre() ? `<section><h3>${t.p.friend}</h3><div class="pick faces">${['unicorn', 'dragon'].map(h => `<button data-friend="${h}" aria-pressed="${s.friend === h}">${headSVG([], h)}</button>`).join('')}</div></section>` : ''}
+    ${langId === 'uk' ? '' : `<section><h3>${t.s.script}</h3><div class="pick">${t.s.scripts.map((n, i) => `<button data-script="${i}" aria-pressed="${s.script === i}">${n}</button>`).join('')}</div></section>`}
     <section><h3>${t.d.pRest}</h3><div class="pick">${[10, 15, 20, 30, 0].map(n => `<button data-rest="${n}" aria-pressed="${s.rest === n}">${n ? t.d.min(n) : t.d.never}</button>`).join('')}</div><p style="margin-top:8px">${t.d.pToday(Math.round((state.day?.secs || 0) / 60))}</p></section>
     <section><h3>${t.a.title}</h3>${s.sound ? `<div class="btns left"><button class="round" data-x="tones">${t.a.tones}</button><button class="round" data-x="reading">${t.a.reading}</button></div>
       <p data-out role="status">${findVoice() ? `${t.a.voice}: ${findVoice().name} (${findVoice().lang})` : t.a.noVoice}</p>` : `<button class="round" data-x="unmute">${t.a.off}</button>`}</section>
@@ -279,6 +304,8 @@ function parents() {
       reset(); return parents();
     }
     if (b.dataset.rest) s.rest = +b.dataset.rest;
+    if (b.dataset.friend) { s.friend = b.dataset.friend; save(); enter(); return parents(); }
+    if (b.dataset.script) { s.script = +b.dataset.script; v.querySelectorAll('[data-script]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
     if (b.dataset.t) {
       const n = +b.dataset.t, rest = s.tables.filter(x => x !== n);
       if (rest.length === s.tables.length) rest.push(n);
@@ -291,7 +318,7 @@ function parents() {
   show(v);
 }
 
-setLang(state.settings.lang || detect());
+enter();
 setup(app, home);
 setupQuest(games, play);
 home();

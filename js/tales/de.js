@@ -91,4 +91,7 @@ export default {
     "Sie liegt am Strand und man hört das Meer darin.",
     "Sie hat einen Henkel wie ein Ohr, aber sie hört nichts. Man trinkt Tee daraus.",
   ],
+  // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
+  pics: { sun: 'Son-ne|z', moon: 'Mond', star: 'Stern|sch', cloud: 'Wol-ke', tree: 'Baum', cup: 'Tas-se', fire: 'Feu-er', cake: 'Tor-te', house: 'Haus', boat: 'Boot', fish: 'Fisch', ball: 'Ball', owl: 'Eu-le|oi', key: 'Schlüs-sel|sch', shell: 'Mu-schel', map: 'Kar-te', rainbow: 'Re-gen-bo-gen', mouse: 'Maus', gift: 'Ge-schenk', beads: 'Per-len', chest: 'Tru-he', cat: 'Kat-ze', dog: 'Hund', lemon: 'Zi-tro-ne|ts', egg: 'Ei|ai', flower: 'Blu-me', car: 'Au-to|au', bee: 'Bie-ne' },
+  names: { dragon: ["Funki", "Flämmchen", "Puffi", "Blubber", "Rubin", "Zacki", "Krümel", "Fauchi"], unicorn: ["Sternchen", "Luna", "Perle", "Wolke", "Funkel", "Bella", "Flocke", "Glitzer"] },
 };

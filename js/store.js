@@ -17,8 +17,11 @@ const fresh = () => ({
   log: {},     // korálky po dnech: { '2026-12-15': 30 }
   day: null,   // dnešní výprava
   chests: {},  // otevřené týdenní truhly: { pondělí: samolepka }
+  names: {},   // jména kamarádů: { dragon: { text, hand }, unicorn: … }
+  trips: 0,    // kolik výprav je hotových
+  pre: {},     // kola předškolních her: { sounds: 3 }
   serial: {},  // příběh na pokračování: { cs: { n, hand } }
-  settings: { rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
+  settings: { world: '', friend: 'unicorn', rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
 function load() {
   const f = fresh();
@@ -33,6 +36,9 @@ function load() {
   return f;
 }
 export const state = load();
+/** 'school' = drak a počítání, 'pre' = předškoláci. Dosavadní hráči jsou školáci. */
+if (!state.settings.world && (state.gold || state.fly)) state.settings.world = 'school';
+export const pre = () => state.settings.world === 'pre';
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* hraje se bez ukládání */ } };
 /** Připíše korálky do pokladu i do dnešního dne. */
 export function earn(n) {

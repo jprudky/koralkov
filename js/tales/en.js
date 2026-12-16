@@ -91,4 +91,7 @@ export default {
     "It lies on the beach and you can hear the sea in it.",
     "It has a handle like an ear but cannot hear. You drink tea from it.",
   ],
+  // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
+  pics: { sun: 'sun', moon: 'moon', star: 'star', cloud: 'cloud|k', tree: 'tree', cup: 'cup|k', snowman: 'snow-man', fire: 'fire', cake: 'cake|k', house: 'house', boat: 'boat', fish: 'fish', ball: 'ball', owl: 'owl|ow', key: 'key', shell: 'shell|sh', map: 'map', rainbow: 'rain-bow', mouse: 'mouse', gift: 'gift', beads: 'beads', chest: 'chest|ch', cat: 'cat|k', dog: 'dog', lemon: 'lem-on', egg: 'egg', flower: 'flow-er', car: 'car|k', bee: 'bee' },
+  names: { dragon: ["Beady", "Sparky", "Puff", "Bubbles", "Ruby", "Ziggy", "Pickle", "Ember"], unicorn: ["Rainbow", "Stella", "Luna", "Pearl", "Misty", "Sparkle", "Bella", "Snowdrop"] },
 };

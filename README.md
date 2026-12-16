@@ -14,6 +14,22 @@ Matematická hra pro děti od 6 let na iPad. Dítě nejdřív pracuje s korálky
 
 **Dráčkovy knížky:** čtyři příběhy po pěti stránkách. Dítě do každé stránky dopíše slovo a hotová knížka ho ukáže jeho vlastním rukopisem. **Dračí vtipy** jsou v nabídce i jako odměna po psaní. Texty všech jazyků jsou v `js/tales/`, slovo k dopsání je ve složených závorkách.
 
+## Školka: hlásky, slabiky a první slova
+
+Při prvním spuštění se hra zeptá, kdo si bude hrát. Školka a Škola se dají kdykoli přepnout nahoře na úvodní obrazovce. Ve školce provází jednorožec (nebo drak, volí se v části Pro rodiče) a všechny pokyny se říkají nahlas.
+
+| Hra | Co dítě dělá |
+|---|---|
+| Začíná stejně | hledá obrázek, který začíná stejnou hláskou |
+| Slabiky | vyťuká slabiky na buben a skládá z nich slovo |
+| Skládám slovo | pohyblivá abeceda, samohlásky modré, souhlásky červené |
+| Čtu a hledám | přečte slovo se slabikami ve dvou barvách a najde obrázek |
+| Písmenka | obtahuje písmeno prstem, u slova s obrázkem |
+
+Samostatné souhlásky hra nečte, protože je hlas zařízení vyslovuje jménem („em“), ne hláskou. Slova se dělí na slabiky v `js/tales/*.js` (`pics`), výběr úloh je v `js/words.js`. Poklad a čas jsou na zařízení společné pro školku i školu.
+
+**Jméno kamaráda** je odměna za první splněnou výpravu. Dítě ho vybere, nebo složí z písmen, a napíše jmenovku vlastní rukou. Zůstává jen v zařízení.
+
 ## Denní výprava a poklad
 
 Každý den čekají tři krátké části v libovolném pořadí: počítání (každý druhý den to, co minule nešlo), jedna stránka příběhu na pokračování a překvapení (mise bez tabletu, hádanka nebo vtip). Pak jde drak spát. Hrát dál se dá, bonus už ale nepřibude.

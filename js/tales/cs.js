@@ -91,4 +91,7 @@ export default {
     "Leží na pláži a uslyšíš v ní moře.",
     "Má ucho, ale neslyší. Pije se z něj čaj.",
   ],
+  // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
+  pics: { sun: 'slun-ce', moon: 'mě-síc', star: 'hvěz-da', cloud: 'mrak', tree: 'strom', cup: 'hr-nek', fire: 'o-heň', cake: 'dort', house: 'dům', boat: 'loď', fish: 'ry-ba', ball: 'míč', owl: 'so-va', key: 'klíč', shell: 'muš-le', map: 'ma-pa', rainbow: 'du-ha', mouse: 'myš', gift: 'dá-rek', beads: 'ko-rá-le', chest: 'truh-la', cat: 'koč-ka', dog: 'pes', lemon: 'ci-tron', egg: 'vej-ce', flower: 'kvě-ti-na', car: 'au-to', bee: 'vče-la' },
+  names: { dragon: ["Korálek", "Plamínek", "Šupinka", "Bublina", "Kouřík", "Rubín", "Fík", "Puntík"], unicorn: ["Duhenka", "Hvězdička", "Luna", "Perlička", "Mráček", "Jiskra", "Bella", "Vločka"] },
 };

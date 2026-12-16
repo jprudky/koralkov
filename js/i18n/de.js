@@ -61,4 +61,16 @@ export default {
     monthHint: 'Je zehn Perlen decken ein Stück auf.', monthDone: 'Das Bild ist fertig!', yearTotal: n => `Dieses Jahr: ${n}`, stickers: 'Sticker aus den Truhen',
     yawn: 'Der Drache gähnt. Machen wir eine Pause?', night: 'Gute Nacht', bit: 'Noch ein bisschen', pRest: 'Wann der Drache eine Pause vorschlägt', never: 'Nie', min: n => `${n} Min.`, pToday: n => `Heute im Spiel: ${n} Min.`,
   },
+  n: { ask: 'Gib mir einen Namen!', pick: 'Such einen Namen aus oder erfinde einen.', hello: x => `Hallo, ich bin ${x}!`, done: 'Ich heiße', write: 'Schreib mein Namensschild.', rename: 'Namen ändern', locked: 'Nach dem ersten Abenteuer dürft ihr einen Namen aussuchen.' },
+  p: {
+    who: 'Wer möchte spielen?', little: 'Kindergarten', big: 'Schule', friend: 'Mein Freund',
+    games: { sounds: 'Gleicher Anfang', syll: 'Silben', build: 'Wort bauen', read: 'Lesen und finden', trace: 'Buchstaben', hand: 'In die Luft malen', tales: 'Geschichten', closet: 'Garderobe' },
+    sounds: 'Was fängt gleich an?', clap: 'Tippe für jede Silbe einmal auf die Trommel.', order: 'Ordne die Silben.', build: 'Baue das Wort aus Buchstaben.', read: 'Lies das Wort und finde das Bild.', trace: 'Fahr den Buchstaben mit dem Finger nach.',
+    again: 'Versuch es noch einmal.', listen: 'Hör zu.', well: 'Gut gemacht!', drum: 'Trommel', check: 'Fertig',
+  },
+  uni: {
+    treasure: 'Schatz', toDragon: 'Zum Einhorn',
+    w: { about: 'Lockere deine Hand und flieg mit dem Einhorn.', wardrobe: 'Garderobe', praise: ['Was für ein Flug!', 'Deine Hand bewegt sich wunderbar.', 'Das Einhorn liebt diese Spur.', 'Das dreht sich toll!'], got: x => `Ein Geschenk für das Einhorn: ${x}!`, paths: { circle: 'Flieg mit dem Einhorn im Kreis. Du musst die Linie nicht treffen.' } },
+    d: { doneToday: 'Für heute fertig. Das Einhorn schläft.', sleep: 'Das Einhorn geht schlafen. Morgen wartet ein neues Abenteuer.', hoard: 'Schatz', year: 'Karte des Jahres', yawn: 'Das Einhorn gähnt. Machen wir eine Pause?', parts: { math: 'Wörter', write: 'Buchstabe' } },
+  },
 };

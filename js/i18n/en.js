@@ -60,4 +60,16 @@ export default {
     monthHint: 'Every ten beads uncover a piece.', monthDone: 'The picture is complete!', yearTotal: n => `This year: ${n}`, stickers: 'Stickers from the chests',
     yawn: 'The dragon is yawning. Shall we take a break?', night: 'Good night', bit: 'A little longer', pRest: 'When the dragon suggests a break', never: 'Never', min: n => `${n} min`, pToday: n => `Time in the game today: ${n} min`,
   },
+  n: { ask: 'Give me a name!', pick: 'Pick a name or make your own.', hello: x => `Hello, I am ${x}!`, done: 'My name is', write: 'Write my name tag.', rename: 'Change the name', locked: 'You can choose a name after the first quest.' },
+  p: {
+    who: 'Who is going to play?', little: 'Preschool', big: 'School', friend: 'My friend',
+    games: { sounds: 'Same start', syll: 'Syllables', build: 'Build a word', read: 'Read and find', trace: 'Letters', hand: 'Draw in the air', tales: 'Stories', closet: 'Wardrobe' },
+    sounds: 'What starts the same?', clap: 'Tap the drum once for each syllable.', order: 'Put the syllables in order.', build: 'Build the word from letters.', read: 'Read the word and find the picture.', trace: 'Trace the letter with your finger.',
+    again: 'Try once more.', listen: 'Listen.', well: 'Well done!', drum: 'Drum', check: 'Done',
+  },
+  uni: {
+    treasure: 'Treasure', toDragon: 'See the unicorn',
+    w: { about: 'Loosen your hand and fly with the unicorn.', wardrobe: 'Wardrobe', praise: ['What a flight!', 'Your hand is moving beautifully.', 'The unicorn loves that trail.', 'Lovely loops!'], got: x => `A present for the unicorn: ${x}!`, paths: { circle: 'Fly round and round with the unicorn. You don’t have to hit the line.' } },
+    d: { doneToday: 'All done today. The unicorn is asleep.', sleep: 'The unicorn is going to sleep. A new quest is waiting tomorrow.', hoard: 'Treasure', year: 'Map of the year', yawn: 'The unicorn is yawning. Shall we take a break?', parts: { math: 'Words', write: 'Letter' } },
+  },
 };

@@ -23,7 +23,7 @@ function wear(id, on) {
 }
 
 /** Vtip za odměnu doplní book.js. */
-export const hooks = { joke: null };
+export const hooks = { joke: null, name: null, rename: null };
 let app, goHome;
 export const home = () => goHome();
 export const setup = (root, home) => { app = root; goHome = home; };
@@ -241,7 +241,7 @@ export function wardrobe() {
   const v = el('main', 'wardrobe');
   const draw = () => {
     v.innerHTML = `<header><h2>${t.w.wardrobe}</h2><button class="round" data-x="home">${t.home}</button></header>
-      <div class="mirror">${headSVG(state.worn)}</div><p>${t.w.flown} <b>${metres(state.fly)}</b></p>
+      <div class="mirror">${headSVG(state.worn)}</div>${hooks.name?.() || ''}<p>${t.w.flown} <b>${metres(state.fly)}</b></p>
       <div class="gifts">${GIFTS.map(g => {
         const has = state.got.includes(g.id);
         return `<button data-id="${g.id}" aria-pressed="${state.worn.includes(g.id)}" ${has ? '' : 'disabled'}>${headSVG([g.id])}<span>${has ? t.w.items[g.id] : metres(g.at)}</span></button>`;
@@ -249,6 +249,7 @@ export function wardrobe() {
   };
   v.onclick = e => {
     const id = e.target.closest('[data-id]')?.dataset.id;
+    if (e.target.closest('[data-x=rename]')) { hooks.rename(); return; }
     if (e.target.closest('[data-x]')) goHome();
     else if (id) { wear(id, !state.worn.includes(id)); save(); draw(); react(v.querySelector('.mirror svg'), random(['hop', 'giggle'])); }
     else if (e.target.closest('.mirror')) react(v.querySelector('.mirror svg'));
