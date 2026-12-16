@@ -94,4 +94,17 @@ export default {
   // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
   pics: { sun: 'sol', moon: 'lu-na', star: 'es-tre-lla', cloud: 'nu-be', tree: 'ár-bol|a', cup: 'ta-za', fire: 'fue-go', cake: 'tar-ta', house: 'ca-sa', boat: 'bar-co', fish: 'pez', ball: 'pe-lo-ta', owl: 'bú-ho', key: 'lla-ve|y', shell: 'con-cha', map: 'ma-pa', rainbow: 'ar-co-í-ris', mouse: 'ra-tón', gift: 're-ga-lo', beads: 'cuen-tas', chest: 'co-fre', cat: 'ga-to', dog: 'pe-rro', lemon: 'li-món', egg: 'hue-vo|w', flower: 'flor', car: 'co-che', bee: 'a-be-ja' },
   names: { dragon: ["Chispa", "Fueguito", "Burbuja", "Rubí", "Humito", "Coco", "Pipo", "Draco"], unicorn: ["Arcoíris", "Estrella", "Luna", "Perla", "Nube", "Brillo", "Bella", "Copito"] },
+  // Vtipy, které vypráví jednorožec
+  unicornJokes: [
+    ["¿Por qué el gorro del unicornio tiene un agujero?", "Para que el cuerno pueda mirar fuera."],
+    ["¿Cómo come rosquillas un unicornio?", "Se las pone en el cuerno y se las come una a una."],
+    ["¿Qué hace el unicornio cuando llueve?", "Espera el arcoíris. Es su tobogán."],
+    ["¿Por qué el unicornio no juega con globos?", "Porque siempre hacen ¡pum!"],
+    ["¿Cómo sabes que el unicornio ha estado en la nevera?", "La mantequilla tiene purpurina."],
+    ["¿Qué hace el unicornio cuando estornuda?", "Pide perdón y barre la purpurina."],
+    ["¿Qué desayuna el unicornio?", "Un cruasán, porque también tiene cuernos."],
+    ["Maestra: Unicornio, ¿por qué llegas tarde?", "El arcoíris venía con retraso."],
+    ["Mamá: Unicornio, ¿te has peinado?", "Sí. Y ahora el peine es de colores."],
+    ["¿Por qué el unicornio nunca pierde la toalla?", "La cuelga en el cuerno."],
+  ],
 };

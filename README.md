@@ -40,7 +40,7 @@ Každý den čekají tři krátké části v libovolném pořadí: počítání 
 
 Vynechaný den nic nebere a příběh počká. Hra nepočítá dny v řadě. Po nastavené době (výchozích 20 minut, mění se v části Pro rodiče) drak nabídne pauzu.
 
-Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů v každém jazyce (`js/tales/`), potom se opakuje. Pravidla dne jsou v `js/day.js`.
+Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů (a dalších 10, které vypráví jednorožec) v každém jazyce (`js/tales/`), potom se opakuje. Pravidla dne jsou v `js/day.js`.
 
 ## Bezpečí
 

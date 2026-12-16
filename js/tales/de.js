@@ -94,4 +94,17 @@ export default {
   // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
   pics: { sun: 'Son-ne|z', moon: 'Mond', star: 'Stern|sch', cloud: 'Wol-ke', tree: 'Baum', cup: 'Tas-se', fire: 'Feu-er', cake: 'Tor-te', house: 'Haus', boat: 'Boot', fish: 'Fisch', ball: 'Ball', owl: 'Eu-le|oi', key: 'Schlüs-sel|sch', shell: 'Mu-schel', map: 'Kar-te', rainbow: 'Re-gen-bo-gen', mouse: 'Maus', gift: 'Ge-schenk', beads: 'Per-len', chest: 'Tru-he', cat: 'Kat-ze', dog: 'Hund', lemon: 'Zi-tro-ne|ts', egg: 'Ei|ai', flower: 'Blu-me', car: 'Au-to|au', bee: 'Bie-ne' },
   names: { dragon: ["Funki", "Flämmchen", "Puffi", "Blubber", "Rubin", "Zacki", "Krümel", "Fauchi"], unicorn: ["Sternchen", "Luna", "Perle", "Wolke", "Funkel", "Bella", "Flocke", "Glitzer"] },
+  // Vtipy, které vypráví jednorožec
+  unicornJokes: [
+    ["Warum hat die Mütze vom Einhorn ein Loch?", "Damit das Horn rausschauen kann."],
+    ["Wie isst ein Einhorn Donuts?", "Es steckt sie aufs Horn und isst einen nach dem anderen."],
+    ["Was macht das Einhorn, wenn es regnet?", "Es wartet auf den Regenbogen. Das ist seine Rutsche."],
+    ["Warum spielt das Einhorn nicht mit Luftballons?", "Weil es immer peng macht!"],
+    ["Woran merkst du, dass das Einhorn am Kühlschrank war?", "Die Butter glitzert."],
+    ["Was macht das Einhorn, wenn es niest?", "Es sagt Entschuldigung und fegt den Glitzer weg."],
+    ["Was isst das Einhorn am liebsten zum Frühstück?", "Hörnchen!"],
+    ["Lehrerin: Einhorn, warum kommst du zu spät?", "Der Regenbogen hatte Verspätung."],
+    ["Mama: Einhorn, hast du dich gekämmt?", "Ja. Und der Kamm ist jetzt bunt."],
+    ["Warum verliert das Einhorn nie sein Handtuch?", "Es hängt es ans Horn."],
+  ],
 };

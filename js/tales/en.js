@@ -94,4 +94,17 @@ export default {
   // Obrázek: slovo po slabikách; za | je první hláska, když neodpovídá prvnímu písmenu
   pics: { sun: 'sun', moon: 'moon', star: 'star', cloud: 'cloud|k', tree: 'tree', cup: 'cup|k', snowman: 'snow-man', fire: 'fire', cake: 'cake|k', house: 'house', boat: 'boat', fish: 'fish', ball: 'ball', owl: 'owl|ow', key: 'key', shell: 'shell|sh', map: 'map', rainbow: 'rain-bow', mouse: 'mouse', gift: 'gift', beads: 'beads', chest: 'chest|ch', cat: 'cat|k', dog: 'dog', lemon: 'lem-on', egg: 'egg', flower: 'flow-er', car: 'car|k', bee: 'bee' },
   names: { dragon: ["Beady", "Sparky", "Puff", "Bubbles", "Ruby", "Ziggy", "Pickle", "Ember"], unicorn: ["Rainbow", "Stella", "Luna", "Pearl", "Misty", "Sparkle", "Bella", "Snowdrop"] },
+  // Vtipy, které vypráví jednorožec
+  unicornJokes: [
+    ["Why does the unicorn’s hat have a hole?", "Because the horn wants to look out."],
+    ["How does a unicorn eat doughnuts?", "She puts them on her horn and eats them one by one."],
+    ["What does a unicorn do when it rains?", "She waits for the rainbow. It is her slide."],
+    ["Why doesn’t the unicorn play with balloons?", "They always go bang!"],
+    ["How do you know a unicorn was in the fridge?", "The butter is full of glitter."],
+    ["What does a unicorn do after a sneeze?", "She says sorry and sweeps up the glitter."],
+    ["What does a unicorn call her dad?", "Pop-corn!"],
+    ["Teacher: Unicorn, why are you late?", "The rainbow was late."],
+    ["Mum: Unicorn, did you comb your hair?", "Yes. And now the comb has rainbow colours."],
+    ["Why does the unicorn never lose her towel?", "She hangs it on her horn."],
+  ],
 };

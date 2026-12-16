@@ -6,7 +6,7 @@ import { tone, fanfare, speak, hush } from './audio.js';
 import { headSVG } from './dragon.js';
 import { react, burst } from './antics.js';
 import { show, home, landing, wardrobe, claim } from './write.js';
-import { tale, take, desk, art, glyphSVG, listenTo, hubPage, loosen } from './book.js';
+import { tale, take, desk, art, glyphSVG, listenTo, hubPage, loosen, joke } from './book.js';
 import { artSVG, SCENES } from './tales/index.js';
 import { parse, round, starters, isVowel, shuffle } from './words.js';
 
@@ -151,11 +151,11 @@ function game(kind, after) {
     state.pre[kind] = (state.pre[kind] || 0) + 1;
     const gift = claim().at(-1); save();
     const f = el('main', 'finish', `<h2>${gift ? t.w.got(t.w.items[gift.id]) : t.p.well}</h2><div class="prize" style="--b:40px">${'<span class="bead"></span>'.repeat(ROUND)}</div><div class="cheer">${headSVG(state.worn)}</div>
-      <div class="btns">${after ? `<button class="big arrow" data-x="after" aria-label="${t.next}">${NEXT}</button>` : `<button class="big" data-x="home">${t.toDragon}</button><button class="round tall" data-x="again">${t.again}</button>`}</div>`);
+      <div class="btns">${after ? `<button class="big arrow" data-x="after" aria-label="${t.next}">${NEXT}</button>` : `<button class="big" data-x="joke">${t.s.prize}</button><button class="round tall" data-x="home">${t.toDragon}</button><button class="round tall" data-x="again">${t.again}</button>`}</div>`);
     f.onclick = e => {
       const x = e.target.closest('[data-x]')?.dataset.x;
       if (e.target.closest('.dragon')) react(f.querySelector('.dragon'));
-      if (x) { hush(); if (x === 'after') after(); else if (x === 'home') home(); else game(kind); }
+      if (x) { hush(); if (x === 'after') after(); else if (x === 'joke') joke(); else if (x === 'home') home(); else game(kind); }
     };
     show(f); fanfare(); speak(t.p.well);
     setTimeout(() => { if (f.isConnected) react(f.querySelector('.dragon')); }, 700);

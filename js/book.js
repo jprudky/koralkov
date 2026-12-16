@@ -3,7 +3,7 @@ import { el } from './beads.js';
 import { state, save } from './store.js';
 import { t, langId } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
-import { headSVG, flyerSVG } from './dragon.js';
+import { headSVG, flyerSVG, hero } from './dragon.js';
 import { react } from './antics.js';
 import { surface, track } from './ink.js';
 import { along, length } from './shapes.js';
@@ -260,7 +260,7 @@ function readSerial() {
 
 /* ---------- Vtipy ---------- */
 export function joke(after) {
-  const all = tale().jokes, [ask, punch] = all[take('jokes', all, 1)[0]];
+  const uni = hero() === 'unicorn', all = uni ? tale().unicornJokes : tale().jokes, [ask, punch] = all[take(uni ? 'unijokes' : 'jokes', all, 1)[0]];
   const v = el('main', 'joke', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
     <p class="bubble ask">${ask}</p><p class="bubble punch" hidden>${punch}</p>
     <div class="teller">${headSVG(state.worn)}</div>
