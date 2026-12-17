@@ -6,10 +6,21 @@ import { tone, fx, tell, hush } from './audio.js';
 import { calm, react, burst } from './antics.js';
 import { artSVG } from './tales/index.js';
 import { nextJoke } from './book.js';
-import { FRIENDS } from './purse.js';
+import { FRIENDS, granted } from './purse.js';
 
 // Domky stojí v mezerách mezi místy na věci: [kresba domku, zleva, shora]
 const HOMES = { owl: ['nestbox', 66.5, 45], mouse: ['burrow', 32.5, 46], fish: ['pond', 49.8, 47], bee: ['hive', 83, 45] };
+// Druhý dar stojí u domku, třetí má kamarád na sobě (kresba přes jeho obrázek 120 × 120).
+const EXTRA = { owl: 'lantern', mouse: 'cake', fish: 'boat', bee: 'flower' };
+const WEAR = {
+  owl: '<path d="M27 70q33 18 66 0v13q-33 18-66 0z" fill="#e2382f"/><path d="M72 82h15l3 28H75z" fill="#c92d60"/>',
+  mouse: '<path d="M14 48a22 24 0 0146 0z" fill="#1d66ad"/><path d="M12 48h50" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="37" cy="22" r="8" fill="#e2382f"/>',
+  fish: '<path d="M36 37L50 2l20 32z" fill="#9b63c9"/><circle cx="50" cy="6" r="6" fill="#ffc629"/><circle cx="52" cy="26" r="4" fill="#ffc629"/>',
+  bee: '<path d="M40 44L18 32v26zM40 44l22-12v26z" fill="#c92d60"/><circle cx="40" cy="45" r="6" fill="#e2382f"/>',
+};
+/** Kamarád i s tím, co už dostal na sebe. */
+export const friendSVG = (f, given = state.given) => granted(given, f, 2) ? artSVG(f).replace('</svg>', WEAR[f] + '</svg>') : artSVG(f);
+export const giftSVG = (f, round) => artSVG(round ? EXTRA[f] : HOMES[f][0]);
 const MOVES = {
   hop: [[{ transform: 'none' }, { transform: 'translateY(-45%) scale(.95,1.06)', offset: .5 }, { transform: 'none' }], 520, 2],
   rock: [[{ transform: 'none' }, { transform: 'rotate(-14deg)', offset: .25 }, { transform: 'rotate(14deg)', offset: .75 }, { transform: 'none' }], 620, 3],
@@ -21,7 +32,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 let introduced = false;
 
 /** Domky kamarádů, kterým dítě pomohlo. */
-export const homes = () => FRIENDS.slice(0, state.given).map(f => `<div class="nook ${f}" style="left:${HOMES[f][1]}%;top:${HOMES[f][2]}%">${artSVG(HOMES[f][0])}</div>`).join('');
+export const homes = () => FRIENDS.slice(0, state.given).map(f => `<div class="nook ${f}" style="left:${HOMES[f][1]}%;top:${HOMES[f][2]}%">${artSVG(HOMES[f][0])}${granted(state.given, f, 1) ? `<span class="extra">${artSVG(EXTRA[f])}</span>` : ''}</div>`).join('');
 
 /** Oživí městečko. Vrací { stop, wake }: při stavění si kamarádi dají přestávku. */
 export function live(village, host) {
@@ -36,7 +47,7 @@ export function live(village, host) {
   const move = (f, m) => { if (!calm()) who[f].node.firstElementChild.animate(MOVES[m][0], { duration: MOVES[m][1], iterations: MOVES[m][2], easing: 'ease-in-out' }); return pause(MOVES[m][1] * MOVES[m][2]); };
   const walkers = () => here.filter(f => f !== 'fish');
   for (const f of here) {
-    const b = el('button', `friend ${f}`, `<span>${artSVG(f)}</span><i aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M20 2c11 0 18 6 18 13s-7 13-18 13l-9 5 2-7C6 24 2 20 2 15 2 8 9 2 20 2z" fill="#fff"/><path d="M12 14q8 11 16 0z" fill="#c92d60"/><circle cx="14" cy="9.500" r="2" fill="#2a1b4a"/><circle cx="26" cy="9.500" r="2" fill="#2a1b4a"/></svg></i>`);
+    const b = el('button', `friend ${f}`, `<span>${friendSVG(f)}</span><i aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M20 2c11 0 18 6 18 13s-7 13-18 13l-9 5 2-7C6 24 2 20 2 15 2 8 9 2 20 2z" fill="#fff"/><path d="M12 14q8 11 16 0z" fill="#c92d60"/><circle cx="14" cy="9.500" r="2" fill="#2a1b4a"/><circle cx="26" cy="9.500" r="2" fill="#2a1b4a"/></svg></i>`);
     b.dataset.friend = f; b.setAttribute('aria-label', t.m.tell);
     who[f] = { node: b, x: 50, y: 50 }; layer.append(b);
     at(f, HOMES[f][1] + (f === 'fish' ? 0 : 3), HOMES[f][2] + (f === 'fish' ? 0 : 2));

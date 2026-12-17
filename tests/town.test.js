@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SHOP, dreams, FRIENDS, scoop, settle, wait, buy, options } from '../js/purse.js';
+import { SHOP, dreams, FRIENDS, scoop, settle, wait, buy, options, wish, granted, closed, pour, ROUNDS } from '../js/purse.js';
 import { ART } from '../js/tales/index.js';
 import { langs, readable, setLang } from '../js/i18n/index.js';
 import { guides, TOPICS, topicName } from '../js/guide/index.js';
@@ -26,8 +26,16 @@ test('průvodce pro rodiče je úplný ve všech jazycích', () => {
       assert.ok(topicName(langs[id], k), `${id} ${k}`); assert.equal(guides[id][k].length, 2); guides[id][k].forEach(x => assert.ok(x.length > 40, `${id} ${k}`));
     }
     assert.deepEqual(Object.keys(guides[id]), Object.keys(guides.cs));
-    setLang(id); for (const f of FRIENDS) assert.ok(langs[id].m.needs[f]);
+    setLang(id); for (const f of FRIENDS) assert.equal(new Set(langs[id].m.needs[f]).size, ROUNDS);
     assert.doesNotMatch(readable(langs[id].m.deal(37, 12)), /\d/);
   }
   setLang('cs');
+});
+test('darování má konec a hrneček jde vysypat zpět', () => {
+  const seen = []; let n = 0;
+  for (let w; (w = wish(n)); n++) { assert.ok(!granted(n, w.friend, w.round)); assert.ok(granted(n + 1, w.friend, w.round)); seen.push(w.friend + w.round); }
+  assert.equal(n, 12); assert.equal(new Set(seen).size, 12); assert.equal(wish(40), null);
+  assert.ok(closed('give', { given: 12, town: [] })); assert.ok(!closed('give', { given: 11, town: [] })); assert.ok(!closed('spend', { given: 99, town: [] }));
+  assert.ok(!closed('save', { given: 0, town: [{ id: 'castle' }] })); assert.ok(closed('save', { given: 0, town: dreams().map(d => ({ id: d.id })) }));
+  const p = { fresh: 3, spend: 0, save: 20, give: 7, last: 5 }; pour(p, 'save'); pour(p, 'give'); assert.deepEqual(p, { fresh: 30, spend: 0, save: 0, give: 0, last: 5 });
 });

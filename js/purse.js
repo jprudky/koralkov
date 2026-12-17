@@ -27,3 +27,14 @@ export function options(right, rnd = Math.random) {
   const near = [right + 1, right + 2, right - 1, right + 10, right - 2].filter(n => n >= 0), a = near[Math.floor(rnd() * 3)], b = near.find(n => n !== a);
   return [right, a, b].sort((x, y) => x - y);
 }
+
+/** Každý kamarád má tři přání. Pak mají všichni, co potřebují, a darování skončí. */
+export const ROUNDS = 3;
+export const wish = given => given < ROUNDS * FRIENDS.length ? { friend: FRIENDS[given % FRIENDS.length], round: Math.floor(given / FRIENDS.length) } : null;
+export const granted = (given, friend, round) => given > round * FRIENDS.length + FRIENDS.indexOf(friend);
+/** Sen se plní jen jednou. */
+export const owned = (town, id) => town.some(x => x.id === id);
+/** Hrneček, do kterého už není proč dávat. */
+export const closed = (pot, { given, town }) => pot === 'give' ? !wish(given) : pot === 'save' && dreams().every(d => owned(town, d.id));
+/** Vysype hrneček zpátky na hromádku, aby šel rozdělit znovu. */
+export function pour(purse, pot) { purse.fresh += purse[pot]; purse[pot] = 0; }

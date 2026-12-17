@@ -67,7 +67,7 @@ export const trial = { on: false, days: 0 };
 let sandbox = {};
 /** Dnešní datum. Ve zkušebním režimu se dá posunout o den dál. */
 export const clock = () => { const d = new Date(); d.setDate(d.getDate() + trial.days); return d; };
-const BIG = { fresh: 60, spend: 100, save: 160, give: 100, last: 20 };
+const BIG = { fresh: 60, spend: 100, save: 160, give: 120, last: 20 };
 export function setTrial(on, gifts = []) {
   if (on === trial.on) return;
   if (on) save();

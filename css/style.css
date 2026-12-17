@@ -429,6 +429,13 @@ h1,h2,p{margin:0}
 .plot .hintbox{pointer-events:none;opacity:.93}
 @media(max-width:640px){.village .plot .hintbox{top:10px;bottom:auto;left:61%;width:72%}}
 @media(max-height:500px) and (min-width:600px){.town .trialbar{position:absolute;right:18px;top:6px;width:auto;padding:2px 8px;z-index:150}.trialbar b{display:none}.trialbar button{min-height:40px}.town:has(.trialbar){grid-template-rows:auto minmax(0,1fr) auto auto}}
+.nook .extra{position:absolute;bottom:-4%;left:-46%;width:66%}.nook.fish .extra{left:-2%;bottom:22%;width:46%}.nook.mouse .extra{left:-34%;width:54%}
+.pour{min-height:52px;font-size:18px;background:#ffffffb0}.jar.shut{opacity:.5}.jar.shut .glass{background:#dfe9ee}
+.crowd{display:flex;gap:16px;background:#fff;border-radius:30px;padding:16px 22px}.crowd .art{width:clamp(56px,15vw,130px)}
+.goods .came{width:34px;height:34px;fill:none;stroke:#2c9562;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.goods button:disabled{background:#e8f6ec;border-color:#e8f6ec}
+.shop .hint:empty{display:none}
+@media(max-height:600px) and (max-width:640px){.help .ware{width:84px;padding:8px;border-radius:22px}.help.money{gap:8px}.money .bubble{font-size:18px}}
+@media(max-height:500px) and (min-width:600px){.help .ware,.money.shop .have .row5{--b:12px}.help.money{gap:6px}.help .ware{width:70px}.crowd{padding:8px 16px}.crowd .art{width:80px}}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}

@@ -4,12 +4,12 @@ import { state, save, pre } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { flyerSVG } from './dragon.js';
-import { homes, live } from './folk.js';
+import { homes, live, friendSVG, giftSVG } from './folk.js';
 import { trialBar } from './trial.js';
 import { react, burst } from './antics.js';
 import { show, home } from './write.js';
 import { artSVG } from './tales/index.js';
-import { POTS, SHOP, dreams, isBig, GIVE, FRIENDS, scoop, settle, wait, buy, options } from './purse.js';
+import { POTS, SHOP, dreams, isBig, GIVE, scoop, settle, wait, buy, options, wish, owned, closed, pour } from './purse.js';
 
 const ICON = { spend: 'basket', save: 'treehouse', give: 'heart' };
 // Místa v městečku v procentech plochy: [zleva, shora (spodek věci)]
@@ -19,11 +19,19 @@ const price = n => `<b class="price"><span class="bead"></span>${n}</b>`;
 const purse = () => state.purse;
 const page = (cls, html, back = town) => {
   const v = el('main', `money ${cls}`, `<div class="top"><button class="round" data-x="back">${back === home ? t.home : t.m.title}</button></div>${html}`);
-  v.addEventListener('click', e => { if (e.target.closest('[data-x=back]')) { hush(); placing = null; back(); } });
+  v.addEventListener('click', e => {
+    const p = e.target.closest('[data-pour]')?.dataset.pour;
+    if (p) { pour(purse(), p); save(); hush(); tone(2, .2); share(); return; }
+    if (e.target.closest('[data-x=back]')) { hush(); placing = null; back(); }
+  });
   return v;
 };
+/** Korálky z hrnečku jdou kdykoli vysypat zpátky a rozdělit jinak. */
+const pourButton = p => `<button class="round pour" data-pour="${p}" ${purse()[p] ? '' : 'hidden'}>${t.m.pour}</button>`;
 /** Tlačítko na úvodní obrazovce. */
 export const townButton = () => `<button class="hoard townie" data-q="town">${artSVG('house')}<span>${t.m.title}</span>${purse().fresh ? `<b class="badge">${purse().fresh}</b>` : ''}</button>`;
+
+const TICK = '<svg class="came" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 18l8 8L28 9"/></svg>';
 
 /* ---------- Městečko ---------- */
 let placing = null;
@@ -35,7 +43,7 @@ export function town() {
     $('.plot').innerHTML = `<div class="lane"></div>${SPOTS.map(([x, y], i) => taken.has(i) || placing === null ? '' : `<button class="spot" data-spot="${i}" aria-label="${i + 1}" style="left:${x}%;top:${y}%"></button>`).join('')}
       ${items.map((it, k) => it.at === null ? '' : `<button class="thing ${isBig(it.id) ? 'large' : ''}" data-thing="${k}" style="left:${SPOTS[it.at][0]}%;top:${SPOTS[it.at][1]}%;z-index:${SPOTS[it.at][1]}">${artSVG(it.id)}</button>`).join('')}
       ${homes()}<div class="host">${flyerSVG(state.worn)}</div>
-      ${placing !== null || items.length ? '' : `<p class="hintbox">${t.m.empty}</p>`}${placing === null ? '' : `<p class="hintbox">${t.m.place}</p>`}`;
+      ${placing !== null || items.length || state.given ? '' : `<p class="hintbox">${t.m.empty}</p>`}${placing === null ? '' : `<p class="hintbox">${t.m.place}</p>`}`;
     $('.shed').innerHTML = stored.length && placing === null ? `<span>${t.m.shed}</span>${items.map((it, k) => it.at === null ? `<button data-thing="${k}">${artSVG(it.id)}</button>` : '').join('')}` : '';
     $('.potbar').innerHTML = (purse().fresh ? `<button class="big share" data-go="share">${t.m.share} <b>${purse().fresh}</b></button>` : '') +
       POTS.map(p => `<button class="pot ${p}" data-go="${p}">${artSVG(p === 'save' && state.dream ? state.dream : ICON[p])}<span>${{ spend: t.m.shop, save: t.m.dream, give: t.m.help }[p]}</span><b>${purse()[p]}</b></button>`).join('');
@@ -67,8 +75,9 @@ function own(id) {
 export function share() {
   if (!purse().fresh) { town(); return; }
   let draft = { spend: 0, save: 0, give: 0 };
+  const shut = p => closed(p, state), why = { give: t.m.allGiven, save: t.m.allDreams };
   const v = page('share', `<h2>${t.m.share}</h2><p>${t.m.how}</p><div class="tray"></div>
-    <div class="jars">${POTS.map(p => `<button class="jar ${p}" data-p="${p}"><span class="glass"></span>${artSVG(ICON[p])}<span>${t.m.pots[p]}</span><b></b></button>`).join('')}</div>
+    <div class="jars">${POTS.map(p => `<button class="jar ${p} ${shut(p) ? 'shut' : ''}" data-p="${p}"><span class="glass"></span>${artSVG(ICON[p])}<span>${t.m.pots[p]}</span><b></b></button>`).join('')}</div>
     <div class="btns"><button class="round tall" data-x="redo">${t.m.redo}</button><button class="big" data-x="ok" hidden>${t.m.done}</button></div>`);
   const $ = q => v.querySelector(q), left = () => purse().fresh - draft.spend - draft.save - draft.give;
   const draw = () => {
@@ -78,20 +87,21 @@ export function share() {
   };
   v.onclick = e => {
     const p = e.target.closest('[data-p]')?.dataset.p, x = e.target.closest('[data-x]')?.dataset.x;
-    if (p && left()) { draft[p] += scoop(left()); tone(POTS.indexOf(p) * 2 + 3, .14); draw(); if (!left()) { fanfare(); speak(t.m.split); } }
+    if (p && shut(p)) { $('.tray p').textContent = why[p]; tone(2); speak(why[p]); }
+    else if (p && left()) { draft[p] += scoop(left()); tone(POTS.indexOf(p) * 2 + 3, .14); draw(); if (!left()) { fanfare(); speak(t.m.split); } }
     else if (p) speak(t.m.say[p]);
     else if (x === 'redo') { draft = { spend: 0, save: 0, give: 0 }; tone(1); draw(); }
     else if (x === 'ok') { settle(purse(), draft); save(); hush(); town(); }
   };
   draw(); show(v);
-  speak(t.m.how, ...POTS.map(p => `${t.m.pots[p]}. ${t.m.say[p]}`));
+  speak(t.m.how, ...POTS.filter(p => !shut(p)).map(p => `${t.m.pots[p]}. ${t.m.say[p]}`));
 }
 
 /* ---------- Obchod ---------- */
 function shop() {
   const have = purse().spend;
-  const v = page('shop', `<h2>${t.m.shop}</h2><p class="have">${beads(Math.min(have, 30))} ${t.m.have(have)}</p>
-    <div class="goods">${SHOP.map((s, i) => `<button data-s="${i}" class="${have < s.price ? 'far' : ''}">${artSVG(s.id)}${price(s.price)}</button>`).join('')}</div><p class="hint" role="status"></p>`);
+  const v = page('shop', `<h2>${t.m.shop}</h2><p class="have">${beads(Math.min(have, 30))} ${t.m.have(have)} ${pourButton('spend')}</p>
+    <div class="goods">${SHOP.map((s, i) => `<button data-s="${i}" class="${have < s.price ? 'far' : ''}">${artSVG(s.id)}${price(s.price)}</button>`).join('')}</div><p class="hint" role="status">${state.town.filter(x => x.at !== null).length >= SPOTS.length ? t.m.full : ''}</p>`);
   v.onclick = e => {
     const b = e.target.closest('[data-s]');
     if (!b) return;
@@ -129,18 +139,20 @@ function deal(s) {
 
 /* ---------- Sen ---------- */
 function dream() {
-  const list = dreams(pre()), v = page('dream', `<h2>${t.m.dream}</h2><div class="goal"></div><p>${t.m.choose}</p><div class="goods four">${list.map(d => `<button data-d="${d.id}">${artSVG(d.id)}${price(d.price)}</button>`).join('')}</div>`);
+  const list = dreams(pre()), has = d => owned(state.town, d.id), all = list.every(has);
+  if (state.dream && owned(state.town, state.dream)) { state.dream = ''; save(); }
+  const v = page('dream', `<h2>${t.m.dream}</h2><div class="goal"></div><p>${all ? t.m.allDreams : t.m.choose}</p><div class="goods four">${list.map(d => `<button data-d="${d.id}" ${has(d) ? 'disabled' : ''}>${artSVG(d.id)}${has(d) ? TICK : price(d.price)}</button>`).join('')}</div>${pourButton('save')}`);
   const $ = q => v.querySelector(q);
   const draw = aloud => {
     const d = list.find(x => x.id === state.dream), have = purse().save;
     v.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === state.dream));
-    if (!d) { $('.goal').innerHTML = `<p class="have">${beads(Math.min(have, 30))} ${t.m.have(have)}</p>`; if (aloud) speak(t.m.choose); return; }
+    if (!d) { $('.goal').innerHTML = `<p class="have">${beads(Math.min(have, 30))} ${t.m.have(have)}</p>`; if (aloud) speak(all ? t.m.allDreams : t.m.choose); return; }
     const n = wait(purse(), d.price), steps = d.price / 10, say = have >= d.price ? [t.m.saved(d.price, d.price)] : [t.m.saved(have, d.price), ...(n ? [t.m.trips(n)] : [])];
     $('.goal').innerHTML = `${artSVG(d.id)}<div><div class="fill" role="img" aria-label="${say[0]}">${Array.from({ length: steps }, (_, i) => `<span class="bead ${have >= (i + 1) * 10 ? '' : 'todo'}"></span>`).join('')}</div><p>${say.join(' ')}</p>${have >= d.price ? `<button class="big" data-x="come">${t.m.come}</button>` : ''}</div>`;
     if (aloud) speak(...say);
   };
   v.onclick = e => {
-    const b = e.target.closest('[data-d]'), d = list.find(x => x.id === state.dream);
+    const b = e.target.closest('[data-d]:not([disabled])'), d = list.find(x => x.id === state.dream);
     if (b) { state.dream = b.dataset.d; save(); tone(5); draw(true); }
     else if (e.target.closest('[data-x=come]') && buy(purse(), 'save', d.price)) {
       state.dream = ''; fanfare(); fx('spin'); speak(t.m.yes); burst(innerWidth / 2, innerHeight * .35, 34); own(d.id);
@@ -151,15 +163,24 @@ function dream() {
 
 /* ---------- Pomoc kamarádům ---------- */
 function help() {
-  const f = FRIENDS[state.given % FRIENDS.length], have = purse().give;
-  const v = page('help', `<h2>${t.m.help}</h2><div class="ware">${artSVG(f)}</div><p class="bubble ask">${t.m.needs[f]}</p>
-    <div class="sum">${beads(Math.min(have, 30))}</div><p class="hint">${t.m.jar(have, GIVE)}</p><div class="btns"><button class="big" data-x="give" ${have < GIVE ? 'hidden' : ''}>${t.m.give(GIVE)}</button></div>`);
+  const w = wish(state.given), have = purse().give;
+  if (!w) {
+    const v = page('help', `<h2>${t.m.help}</h2><div class="crowd">${['owl', 'mouse', 'fish', 'bee'].map(f => friendSVG(f)).join('')}</div><p class="bubble ask">${t.m.allGiven}</p>${pourButton('give')}`);
+    show(v); fanfare(); speak(t.m.allGiven);
+    return;
+  }
+  const f = w.friend, need = t.m.needs[f][w.round];
+  const v = page('help', `<h2>${t.m.help}</h2><div class="ware">${friendSVG(f)}</div><p class="bubble ask">${need}</p>
+    <div class="sum">${beads(Math.min(have, 20))}</div><p class="hint">${t.m.jar(have, GIVE)}</p><div class="btns"><button class="big" data-x="give" ${have < GIVE ? 'hidden' : ''}>${t.m.give(GIVE)}</button>${pourButton('give')}</div>`);
+  const $ = q => v.querySelector(q);
   v.onclick = e => {
-    if (e.target.closest('[data-x=give]') && buy(purse(), 'give', GIVE)) {
-      state.given++; save(); fanfare();
-      v.querySelector('.ask').textContent = t.m.thanks; v.querySelector('.sum').innerHTML = artSVG('heart'); v.querySelector('.hint').textContent = ''; v.querySelector('[data-x=give]').hidden = true;
-      const r = v.querySelector('.ware').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 20); speak(t.m.thanks);
-    }
+    if (e.target.closest('[data-x=look]')) { hush(); town(); return; }
+    if (!e.target.closest('[data-x=give]') || !buy(purse(), 'give', GIVE)) return;
+    state.given++; save(); fanfare();
+    $('.ware').innerHTML = friendSVG(f); $('.ask').textContent = t.m.thanks; $('.hint').textContent = ''; $('[data-pour]').hidden = true;
+    $('.sum').innerHTML = w.round < 2 ? giftSVG(f, w.round) : artSVG('heart');
+    const b = $('[data-x=give]'); b.dataset.x = 'look'; b.textContent = t.m.look;
+    const r = $('.ware').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 20); speak(t.m.thanks);
   };
-  show(v); speak(t.m.needs[f], t.m.jar(have, GIVE));
+  show(v); speak(need, t.m.jar(have, GIVE));
 }

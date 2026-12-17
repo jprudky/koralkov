@@ -1,5 +1,5 @@
 // Offline režim: hned odpoví z paměti a na pozadí stáhne novější verzi pro příští spuštění.
-const CACHE = 'koralkov-15';
+const CACHE = 'koralkov-16';
 const FILES = ['./', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png',
   ...['main', 'beads', 'dragon', 'audio', 'antics', 'book', 'glyphs', 'tales/index', 'tales/cs', 'tales/en', 'tales/es', 'tales/de', 'tales/uk', 'day', 'digits', 'ink', 'judge', 'name', 'pre', 'words', 'purse', 'town', 'folk', 'trial', 'guide/index', 'guide/cs', 'guide/en', 'guide/es', 'guide/de', 'guide/uk', 'quest', 'shapes', 'write', 'i18n/index', 'i18n/cs', 'i18n/en', 'i18n/es', 'i18n/de', 'i18n/uk', 'store', 'tasks', 'games/index', 'games/add', 'games/sub', 'games/mul'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
