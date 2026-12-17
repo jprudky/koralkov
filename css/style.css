@@ -395,7 +395,7 @@ h1,h2,p{margin:0}
 .tray.many .bead:nth-child(20n+6){grid-column:7}.tray.many .bead:nth-child(20n+11){grid-column:13}.tray.many .bead:nth-child(20n+16){grid-column:19}
 .many .glass{--b:10px}.goods .art{max-width:84%}
 @media(max-height:760px) and (min-width:901px){.money.share{gap:8px}.glass{height:92px}}
-@media(max-width:900px){.treasure .pile{display:none}}
+@media(max-width:1000px){.treasure .pile{display:none}}
 @media(max-height:500px) and (min-width:600px){
   .money{padding:8px 18px 12px;gap:8px;font-size:17px}.money .top{position:absolute;left:14px;top:8px;width:auto;z-index:140}.money h2{font-size:24px;padding:0 120px}
   .village{min-height:0}.town{height:100svh}.town .top{position:static;width:100%}.pot,.potbar .big{min-height:48px;padding-top:0;padding-bottom:0;font-size:16px}.pot .art{width:34px}.town{gap:6px}.shed .art{width:30px}
@@ -412,6 +412,7 @@ h1,h2,p{margin:0}
 @media(max-height:500px) and (min-width:600px){.treasure .hoard .badge{font-size:14px;line-height:22px;min-width:22px;padding:0 5px;top:-9px;right:-8px}.money.dream{padding-top:14px;gap:12px}}
 @media(max-width:380px){.tray.many .row5{--b:12.500px}}
 @media(max-width:640px){.treasure .hoard{flex:1 1 auto}.treasure .hoard:not(.townie){gap:8px;padding:4px 12px;justify-content:center}.treasure .hoard:not(.townie) b{font-size:26px}.treasure .townie{justify-content:center}}
+@media(max-width:640px){.treasure .slept{width:100%;text-align:center;font-size:19px}.treasure .hoard{min-width:max-content}.treasure .hoard span{white-space:nowrap}.treasure{column-gap:12px}}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}
