@@ -411,6 +411,7 @@ h1,h2,p{margin:0}
 @media(max-width:640px) and (max-height:600px){.village{min-height:270px}.share .jar .art{display:none}.share .glass{height:80px}.tray{min-height:84px}}
 @media(max-height:500px) and (min-width:600px){.treasure .hoard .badge{font-size:14px;line-height:22px;min-width:22px;padding:0 5px;top:-9px;right:-8px}.money.dream{padding-top:14px;gap:12px}}
 @media(max-width:380px){.tray.many .row5{--b:12.500px}}
+@media(max-width:640px){.treasure .hoard{flex:1 1 auto}.treasure .hoard:not(.townie){gap:8px;padding:4px 12px;justify-content:center}.treasure .hoard:not(.townie) b{font-size:26px}.treasure .townie{justify-content:center}}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}

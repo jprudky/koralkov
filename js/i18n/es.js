@@ -13,7 +13,7 @@ export default {
     mul: { name: 'Multiplicación', about: 'Construye filas con barras iguales.', levels: ['Construir', 'Girar', 'De cabeza'] },
   },
   language: 'Idioma', upTo: 'Números hasta', tables: 'Tablas',
-  parents: 'Padres (mantener)', treasure: 'Tesoro del dragón', treasureEmpty: 'Cada ejercicio añade una cuenta dorada.',
+  parents: 'Padres (mantener)', treasure: 'Tesoro', treasureEmpty: 'Cada ejercicio añade una cuenta dorada.',
   dragonAria: n => `El dragón tiene ${n} de 9 púas de cuentas`,
   home: 'Inicio', soundOff: 'Quitar el sonido', soundOn: 'Activar el sonido', readAria: 'Leer la operación', del: 'Borrar', ok: 'Listo', next: 'Siguiente',
   stepAria: (i, n) => `Ejercicio ${i} de ${n}`,
@@ -69,7 +69,7 @@ export default {
     again: 'Prueba otra vez.', listen: 'Escucha.', well: '¡Muy bien!', drum: 'Tambor', check: 'Listo',
   },
   uni: {
-    treasure: 'Tesoro', toDragon: 'Ver al unicornio',
+    toDragon: 'Ver al unicornio',
     w: { about: 'Suelta la mano y vuela con el unicornio.', wardrobe: 'Armario', praise: ['¡Qué vuelo!', 'Tu mano se mueve muy bien.', 'Al unicornio le encanta esa estela.', '¡Qué bien gira!'], got: x => `Un regalo para el unicornio: ${x}.`, paths: { circle: 'Vuela en círculos con el unicornio. No hace falta seguir bien la línea.' } },
     d: { doneToday: 'Por hoy está todo. El unicornio duerme.', sleep: 'El unicornio se va a dormir. Mañana te espera otra aventura.', hoard: 'Tesoro', year: 'Mapa del año', yawn: 'El unicornio bosteza. ¿Hacemos una pausa?', parts: { math: 'Palabras', write: 'Letra' } },
   },

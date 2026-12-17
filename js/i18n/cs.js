@@ -16,7 +16,7 @@ export default {
     mul: { name: 'Násobení', about: 'Stav řady ze stejných tyčinek.', levels: ['Stavíme', 'Otáčíme', 'Z hlavy'] },
   },
   language: 'Jazyk', upTo: 'Čísla do', tables: 'Násobilky',
-  parents: 'Pro rodiče (podržte)', treasure: 'Dračí poklad', treasureEmpty: 'Za každou úlohu přibude jeden zlatý korálek.',
+  parents: 'Pro rodiče (podržte)', treasure: 'Poklad', treasureEmpty: 'Za každou úlohu přibude jeden zlatý korálek.',
   dragonAria: n => `Drak Korálek, má ${n} z 9 korálkových ostnů`,
   home: 'Domů', soundOff: 'Vypnout zvuk', soundOn: 'Zapnout zvuk', readAria: 'Přečíst příklad', del: 'Smazat', ok: 'Hotovo', next: 'Další',
   stepAria: (i, n) => `Úloha ${i} z ${n}`,
@@ -73,7 +73,7 @@ export default {
     again: 'Zkus to ještě jednou.', listen: 'Poslouchej.', well: 'To se povedlo!', drum: 'Buben', check: 'Hotovo',
   },
   uni: {
-    treasure: 'Poklad', toDragon: 'Za jednorožcem',
+    toDragon: 'Za jednorožcem',
     w: { about: 'Rozhýbej ruku a leť s jednorožcem.', wardrobe: 'Šatník', praise: ['To byl let!', 'Ruka se krásně rozhýbala.', 'Jednorožec má z té stopy radost.', 'Krásně se to točí!'], got: x => `Jednorožec dostal dárek: ${x}!`, paths: { circle: 'Leť s jednorožcem dokola. Čáru trefit nemusíš.' } },
     d: { doneToday: 'Dnes je hotovo, jednorožec spí.', sleep: 'Jednorožec jde spát. Zítra tě čeká nová výprava.', hoard: 'Poklad', year: 'Mapa roku', yawn: 'Jednorožec zívá. Dáme si pauzu?', parts: { math: 'Slova', write: 'Písmenko' } },
   },

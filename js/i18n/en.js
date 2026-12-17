@@ -12,7 +12,7 @@ export default {
     mul: { name: 'Multiplication', about: 'Build rows from equal bars.', levels: ['Build', 'Turn', 'In my head'] },
   },
   language: 'Language', upTo: 'Numbers to', tables: 'Times tables',
-  parents: 'Parents (hold)', treasure: 'Dragon treasure', treasureEmpty: 'Every answer adds one golden bead.',
+  parents: 'Parents (hold)', treasure: 'Treasure', treasureEmpty: 'Every answer adds one golden bead.',
   dragonAria: n => `The dragon has ${n} of 9 bead spikes`,
   home: 'Home', soundOff: 'Turn sound off', soundOn: 'Turn sound on', readAria: 'Read the problem aloud', del: 'Delete', ok: 'Done', next: 'Next',
   stepAria: (i, n) => `Problem ${i} of ${n}`,
@@ -68,7 +68,7 @@ export default {
     again: 'Try once more.', listen: 'Listen.', well: 'Well done!', drum: 'Drum', check: 'Done',
   },
   uni: {
-    treasure: 'Treasure', toDragon: 'See the unicorn',
+    toDragon: 'See the unicorn',
     w: { about: 'Loosen your hand and fly with the unicorn.', wardrobe: 'Wardrobe', praise: ['What a flight!', 'Your hand is moving beautifully.', 'The unicorn loves that trail.', 'Lovely loops!'], got: x => `A present for the unicorn: ${x}!`, paths: { circle: 'Fly round and round with the unicorn. You don’t have to hit the line.' } },
     d: { doneToday: 'All done today. The unicorn is asleep.', sleep: 'The unicorn is going to sleep. A new quest is waiting tomorrow.', hoard: 'Treasure', year: 'Map of the year', yawn: 'The unicorn is yawning. Shall we take a break?', parts: { math: 'Words', write: 'Letter' } },
   },

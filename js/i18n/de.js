@@ -13,7 +13,7 @@ export default {
     mul: { name: 'Malnehmen', about: 'Baue Reihen aus gleichen Stäbchen.', levels: ['Bauen', 'Drehen', 'Im Kopf'] },
   },
   language: 'Sprache', upTo: 'Zahlen bis', tables: 'Einmaleins',
-  parents: 'Für Eltern (halten)', treasure: 'Drachenschatz', treasureEmpty: 'Für jede Aufgabe kommt eine goldene Perle dazu.',
+  parents: 'Für Eltern (halten)', treasure: 'Schatz', treasureEmpty: 'Für jede Aufgabe kommt eine goldene Perle dazu.',
   dragonAria: n => `Der Drache hat ${n} von 9 Perlenstacheln`,
   home: 'Start', soundOff: 'Ton ausschalten', soundOn: 'Ton einschalten', readAria: 'Aufgabe vorlesen', del: 'Löschen', ok: 'Fertig', next: 'Weiter',
   stepAria: (i, n) => `Aufgabe ${i} von ${n}`,
@@ -69,7 +69,7 @@ export default {
     again: 'Versuch es noch einmal.', listen: 'Hör zu.', well: 'Gut gemacht!', drum: 'Trommel', check: 'Fertig',
   },
   uni: {
-    treasure: 'Schatz', toDragon: 'Zum Einhorn',
+    toDragon: 'Zum Einhorn',
     w: { about: 'Lockere deine Hand und flieg mit dem Einhorn.', wardrobe: 'Garderobe', praise: ['Was für ein Flug!', 'Deine Hand bewegt sich wunderbar.', 'Das Einhorn liebt diese Spur.', 'Das dreht sich toll!'], got: x => `Ein Geschenk für das Einhorn: ${x}!`, paths: { circle: 'Flieg mit dem Einhorn im Kreis. Du musst die Linie nicht treffen.' } },
     d: { doneToday: 'Für heute fertig. Das Einhorn schläft.', sleep: 'Das Einhorn geht schlafen. Morgen wartet ein neues Abenteuer.', hoard: 'Schatz', year: 'Karte des Jahres', yawn: 'Das Einhorn gähnt. Machen wir eine Pause?', parts: { math: 'Wörter', write: 'Buchstabe' } },
   },
