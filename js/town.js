@@ -4,6 +4,8 @@ import { state, save, pre } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { flyerSVG } from './dragon.js';
+import { homes, live } from './folk.js';
+import { trialBar } from './trial.js';
 import { react, burst } from './antics.js';
 import { show, home } from './write.js';
 import { artSVG } from './tales/index.js';
@@ -26,13 +28,13 @@ export const townButton = () => `<button class="hoard townie" data-q="town">${ar
 /* ---------- Městečko ---------- */
 let placing = null;
 export function town() {
-  const v = page('town', `<h2>${t.m.title}</h2><div class="village"></div><div class="shed"></div><div class="potbar"></div>`, home);
+  const v = page('town', `${trialBar()}<h2>${t.m.title}</h2><div class="village"><div class="plot"></div></div><div class="shed"></div><div class="potbar"></div>`, home);
   const $ = q => v.querySelector(q);
   const draw = () => {
     const items = state.town, taken = new Set(items.filter(x => x.at !== null).map(x => x.at)), stored = items.filter(x => x.at === null);
-    $('.village').innerHTML = `<div class="lane"></div>${SPOTS.map(([x, y], i) => taken.has(i) || placing === null ? '' : `<button class="spot" data-spot="${i}" aria-label="${i + 1}" style="left:${x}%;top:${y}%"></button>`).join('')}
+    $('.plot').innerHTML = `<div class="lane"></div>${SPOTS.map(([x, y], i) => taken.has(i) || placing === null ? '' : `<button class="spot" data-spot="${i}" aria-label="${i + 1}" style="left:${x}%;top:${y}%"></button>`).join('')}
       ${items.map((it, k) => it.at === null ? '' : `<button class="thing ${isBig(it.id) ? 'large' : ''}" data-thing="${k}" style="left:${SPOTS[it.at][0]}%;top:${SPOTS[it.at][1]}%;z-index:${SPOTS[it.at][1]}">${artSVG(it.id)}</button>`).join('')}
-      <div class="folk">${FRIENDS.slice(0, state.given).map(f => artSVG(f)).join('')}</div><div class="host">${flyerSVG(state.worn)}</div>
+      ${homes()}<div class="host">${flyerSVG(state.worn)}</div>
       ${placing !== null || items.length ? '' : `<p class="hintbox">${t.m.empty}</p>`}${placing === null ? '' : `<p class="hintbox">${t.m.place}</p>`}`;
     $('.shed').innerHTML = stored.length && placing === null ? `<span>${t.m.shed}</span>${items.map((it, k) => it.at === null ? `<button data-thing="${k}">${artSVG(it.id)}</button>` : '').join('')}` : '';
     $('.potbar').innerHTML = (purse().fresh ? `<button class="big share" data-go="share">${t.m.share} <b>${purse().fresh}</b></button>` : '') +
@@ -41,16 +43,18 @@ export function town() {
   v.onclick = e => {
     const spot = e.target.closest('[data-spot]'), thing = e.target.closest('[data-thing]'), go = e.target.closest('[data-go]')?.dataset.go;
     if (spot && placing !== null) {
-      state.town[placing].at = +spot.dataset.spot; placing = null; save(); tone(6, .2); draw();
+      state.town[placing].at = +spot.dataset.spot; placing = null; save(); tone(6, .2); draw(); folk.wake();
       const r = v.getBoundingClientRect(); burst(r.width * .5, 200, 8); react($('.host .dragon'), 'hop');
     } else if (thing && placing !== null) {                          // výměna: stará věc jde do skladu
       const old = state.town[+thing.dataset.thing];
-      state.town[placing].at = old.at; old.at = null; placing = null; save(); tone(6, .2); draw();
-    } else if (thing) { placing = +thing.dataset.thing; state.town[placing].at = null; tone(3, .1); draw(); speak(t.m.place); }
+      state.town[placing].at = old.at; old.at = null; placing = null; save(); tone(6, .2); draw(); folk.wake();
+    } else if (thing) { placing = +thing.dataset.thing; state.town[placing].at = null; tone(3, .1); folk.stop(); draw(); speak(t.m.place); }
     else if (go) { placing = null; hush(); ({ share, spend: shop, save: dream, give: help })[go](); }
     else if (e.target.closest('.host')) react($('.host .dragon'));
   };
   draw(); show(v);
+  const folk = live($('.village'), () => $('.host .dragon'));
+  if (placing !== null) folk.stop();
   speak(placing !== null ? t.m.place : state.town.length ? t.m.title : t.m.empty);
 }
 /** Nová věc jde rovnou do ruky, dítě ukáže, kam patří. */

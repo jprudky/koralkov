@@ -73,7 +73,9 @@ export default {
     w: { about: 'Lockere deine Hand und flieg mit dem Einhorn.', wardrobe: 'Garderobe', praise: ['Was für ein Flug!', 'Deine Hand bewegt sich wunderbar.', 'Das Einhorn liebt diese Spur.', 'Das dreht sich toll!'], got: x => `Ein Geschenk für das Einhorn: ${x}!`, paths: { circle: 'Flieg mit dem Einhorn im Kreis. Du musst die Linie nicht treffen.' } },
     d: { doneToday: 'Für heute fertig. Das Einhorn schläft.', sleep: 'Das Einhorn geht schlafen. Morgen wartet ein neues Abenteuer.', hoard: 'Schatz', year: 'Karte des Jahres', yawn: 'Das Einhorn gähnt. Machen wir eine Pause?', parts: { math: 'Wörter', write: 'Buchstabe' } },
   },
+  x: { stop: 'Beenden', title: 'Ohne Warten ausprobieren', text: 'Das Spiel gibt Ihnen volle Töpfe, die ganze Garderobe und jederzeit ein neues Abenteuer. Sie spielen auf einer Kopie, der Fortschritt Ihres Kindes ändert sich nicht. Nach dem Beenden oder Schließen ist alles wie vorher.', start: 'Ausprobieren starten', on: 'Probe', beads: '+100 Perlen', day: 'Nächster Tag', end: 'Probe beenden' },
   m: {
+    tell: 'Erzähl mir einen Witz', tap: 'Tippe einen Freund an. Er erzählt dir einen Witz.',
     title: 'Mein Dorf', share: 'Perlen aufteilen', how: 'Wie viele gibst du aus, sparst du und verschenkst du?', left: n => `Noch aufzuteilen: ${n}`, redo: 'Noch mal', done: 'Fertig',
     pots: { spend: 'Ausgeben', save: 'Sparen', give: 'Schenken' }, say: { spend: 'Für Dinge, die du gleich kaufst.', save: 'Für einen großen Traum.', give: 'Für Freunde, die etwas brauchen.' }, split: 'Aufgeteilt! Das hast du selbst entschieden.',
     shop: 'Laden', have: n => `Im Topf: ${n}`, missing: n => `Es fehlen noch ${n}.`, deal: (a, b) => `Du hast ${a}. Es kostet ${b}.`, rest: 'Wie viele bleiben übrig?', rests: n => `Dir bleiben ${n}.`, sure: 'Möchtest du es wirklich?', buy: 'Kaufen', later: 'Ich warte', good: 'Gut. Deine Perlen warten auf dich.', count: 'Zähle die Perlen, die nicht durchgestrichen sind.',

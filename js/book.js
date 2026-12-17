@@ -259,8 +259,13 @@ function readSerial() {
 }
 
 /* ---------- Vtipy ---------- */
+/** Další vtip v řadě: [otázka, pointa]. */
+export function nextJoke() {
+  const uni = hero() === 'unicorn', all = uni ? tale().unicornJokes : tale().jokes;
+  return all[take(uni ? 'unijokes' : 'jokes', all, 1)[0]];
+}
 export function joke(after) {
-  const uni = hero() === 'unicorn', all = uni ? tale().unicornJokes : tale().jokes, [ask, punch] = all[take(uni ? 'unijokes' : 'jokes', all, 1)[0]];
+  const [ask, punch] = nextJoke();
   const v = el('main', 'joke', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
     <p class="bubble ask">${ask}</p><p class="bubble punch" hidden>${punch}</p>
     <div class="teller">${headSVG(state.worn)}</div>

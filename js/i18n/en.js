@@ -72,7 +72,9 @@ export default {
     w: { about: 'Loosen your hand and fly with the unicorn.', wardrobe: 'Wardrobe', praise: ['What a flight!', 'Your hand is moving beautifully.', 'The unicorn loves that trail.', 'Lovely loops!'], got: x => `A present for the unicorn: ${x}!`, paths: { circle: 'Fly round and round with the unicorn. You don’t have to hit the line.' } },
     d: { doneToday: 'All done today. The unicorn is asleep.', sleep: 'The unicorn is going to sleep. A new quest is waiting tomorrow.', hoard: 'Treasure', year: 'Map of the year', yawn: 'The unicorn is yawning. Shall we take a break?', parts: { math: 'Words', write: 'Letter' } },
   },
+  x: { stop: 'End', title: 'Try it without waiting', text: 'The game gives you full pots, the whole wardrobe and a new quest whenever you like. You play on a copy, so your child’s progress does not change. When you end the trial or close the game, everything goes back.', start: 'Start the trial', on: 'Trial', beads: '+100 beads', day: 'Next day', end: 'End the trial' },
   m: {
+    tell: 'Tell me a joke', tap: 'Tap a friend to hear a joke.',
     title: 'Little town', share: 'Share out the beads', how: 'How many will you spend, save and give?', left: n => `Left to share: ${n}`, redo: 'Again', done: 'Done',
     pots: { spend: 'Spend', save: 'Save', give: 'Give' }, say: { spend: 'For things you buy now.', save: 'For a big dream.', give: 'For friends who need something.' }, split: 'All shared! It was your decision.',
     shop: 'Shop', have: n => `In the pot: ${n}`, missing: n => `${n} more needed.`, deal: (a, b) => `You have ${a}. It costs ${b}.`, rest: 'How many will be left?', rests: n => `You will have ${n} left.`, sure: 'Do you really want it?', buy: 'Buy', later: 'I will wait', good: 'Good. Your beads will wait for you.', count: 'Count the beads that are not crossed out.',

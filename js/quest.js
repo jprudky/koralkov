@@ -1,6 +1,6 @@
 // Denní výprava a dračí poklad (týden, měsíc, rok).
 import { el, barHTML } from './beads.js';
-import { state, save, earn, pre } from './store.js';
+import { state, save, earn, pre, clock, trial } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { headSVG, flyerSVG, hero } from './dragon.js';
@@ -15,7 +15,7 @@ import { today, weekKey, weekSum, lastWeek, monthSum, yearSum, revealed, surpris
 
 let games, play;
 const ids = () => games.map(g => g.id);
-const now = () => new Date();
+const now = clock;
 const day = () => today(state, now(), ids());
 const complete = () => day().done.length === PARTS.length;
 
@@ -44,7 +44,7 @@ export function questClick(e) {
 /** Po nastavené době drak jednou za den zívne. Nic nezakazuje, jen nabídne konec. */
 export function rest() {
   const d = day(), limit = state.settings.rest;
-  if (!limit || d.rested || d.secs < limit * 60) return false;
+  if (trial.on || !limit || d.rested || d.secs < limit * 60) return false;
   d.rested = true; save();
   const v = el('main', 'bedtime', `<div class="sleeper">${headSVG(state.worn)}<i>z z z</i></div><h2>${t.d.yawn}</h2>
     <div class="btns"><button class="big" data-x="night">${t.d.night}</button><button class="round tall" data-x="bit">${t.d.bit}</button></div>`);

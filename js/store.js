@@ -62,7 +62,30 @@ if (!read(APP)) {
 }
 const app = read(APP) || {};
 const slot = () => app.world === 'pre' ? PRE : KEY;
+/** Zkušební režim pro rodiče: hraje se na kopii v paměti, uložený postup dítěte se nezmění. */
+export const trial = { on: false, days: 0 };
+let sandbox = {};
+/** Dnešní datum. Ve zkušebním režimu se dá posunout o den dál. */
+export const clock = () => { const d = new Date(); d.setDate(d.getDate() + trial.days); return d; };
+const BIG = { fresh: 60, spend: 100, save: 160, give: 100, last: 20 };
+export function setTrial(on, gifts = []) {
+  if (on === trial.on) return;
+  if (on) save();
+  Object.assign(trial, { on, days: 0 }); sandbox = {}; trial.gifts = gifts;
+  if (!on) Object.assign(app, { world: undefined }, read(APP));
+  fill();
+}
 function load() {
+  if (trial.on && sandbox[slot()]) { const s = JSON.parse(sandbox[slot()]); Object.assign(s.settings, only(app, SHARED)); return s; }
+  const s = stored();
+  if (trial.on) Object.assign(s, { purse: { ...BIG }, got: trial.gifts.map(g => g.id), fly: Math.max(s.fly, ...trial.gifts.map(g => g.at)), day: null });
+  return s;
+}
+function fill() {
+  for (const k of Object.keys(state)) delete state[k];
+  Object.assign(state, load());
+}
+function stored() {
   const f = fresh(), s = read(slot()) || {};
   return { ...f, ...s, settings: { ...f.settings, ...s.settings, ...only(app, SHARED) } };
 }
@@ -72,18 +95,18 @@ export const pre = () => state.settings.world === 'pre';
 export function save() {
   if (!state.settings.world) return;                                 // ještě se neví, kdo hraje
   Object.assign(app, only(state.settings, SHARED));
+  if (trial.on) { sandbox[slot()] = JSON.stringify(state); return; }
   write(APP, app); write(slot(), state);
 }
 /** Přepne mezi školou a školkou: uloží jednu a načte druhou. */
 export function enterWorld(w) {
   save();
   Object.assign(app, only(state.settings, SHARED), { world: w });
-  for (const k of Object.keys(state)) delete state[k];
-  Object.assign(state, load()); save();
+  fill(); save();
 }
 /** Připíše korálky do pokladu i do dnešního dne. */
 export function earn(n) {
-  const k = dayKey(new Date());
+  const k = dayKey(clock());
   state.gold += n; state.purse.fresh += n; state.log[k] = (state.log[k] || 0) + n;
 }
 export function reset() {

@@ -152,6 +152,8 @@ function utter(text, mine, done, attempt = 0) {
 }
 /** Přečte text, nebo postupně několik textů s pauzou mezi nimi. Nové čtení přeruší předchozí. */
 export function speak(...texts) { return say(texts); }
+/** Přečte texty a zavolá done(true), až dořekne; done(false), když zařízení nemluví. */
+export const tell = (texts, done) => say(texts, done);
 function say(texts, done = () => {}) {
   const busy = hush();
   if (!state.settings.sound || !synth) { done(false); return; }

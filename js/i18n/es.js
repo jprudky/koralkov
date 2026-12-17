@@ -73,7 +73,9 @@ export default {
     w: { about: 'Suelta la mano y vuela con el unicornio.', wardrobe: 'Armario', praise: ['¡Qué vuelo!', 'Tu mano se mueve muy bien.', 'Al unicornio le encanta esa estela.', '¡Qué bien gira!'], got: x => `Un regalo para el unicornio: ${x}.`, paths: { circle: 'Vuela en círculos con el unicornio. No hace falta seguir bien la línea.' } },
     d: { doneToday: 'Por hoy está todo. El unicornio duerme.', sleep: 'El unicornio se va a dormir. Mañana te espera otra aventura.', hoard: 'Tesoro', year: 'Mapa del año', yawn: 'El unicornio bosteza. ¿Hacemos una pausa?', parts: { math: 'Palabras', write: 'Letra' } },
   },
+  x: { stop: 'Terminar', title: 'Probar sin esperar', text: 'El juego os da los tarros llenos, todo el armario y una aventura nueva cuando queráis. Se juega en una copia: el progreso del niño no cambia. Al terminar la prueba o cerrar el juego, todo vuelve a su sitio.', start: 'Empezar la prueba', on: 'Prueba', beads: '+100 cuentas', day: 'Día siguiente', end: 'Terminar la prueba' },
   m: {
+    tell: 'Cuéntame un chiste', tap: 'Toca a un amigo y te contará un chiste.',
     title: 'Mi pueblo', share: 'Repartir las cuentas', how: '¿Cuántas gastas, cuántas ahorras y cuántas regalas?', left: n => `Quedan por repartir: ${n}`, redo: 'Otra vez', done: 'Listo',
     pots: { spend: 'Gastar', save: 'Ahorrar', give: 'Regalar' }, say: { spend: 'Para cosas que compras ahora.', save: 'Para un gran sueño.', give: 'Para amigos que necesitan algo.' }, split: '¡Repartido! Lo has decidido tú.',
     shop: 'Tienda', have: n => `En el tarro: ${n}`, missing: n => `Todavía faltan ${n}.`, deal: (a, b) => `Tienes ${a}. Cuesta ${b}.`, rest: '¿Cuántas te quedarán?', rests: n => `Te quedarán ${n}.`, sure: '¿De verdad lo quieres?', buy: 'Comprar', later: 'Espero', good: 'Muy bien. Tus cuentas te esperan.', count: 'Cuenta las que no están tachadas.',

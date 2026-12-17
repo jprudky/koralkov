@@ -1,6 +1,6 @@
 import { games } from './games/index.js';
 import { makeRound, ROUND } from './tasks.js';
-import { state, save, reset, earn, pre, enterWorld } from './store.js';
+import { state, save, reset, earn, pre, enterWorld, trial, setTrial } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
 import { dragonSVG, headSVG, flyerSVG, setHero, hero } from './dragon.js';
 import { t, langs, langId, setLang, detect } from './i18n/index.js';
@@ -13,6 +13,8 @@ import { artSVG } from './tales/index.js';
 import { tiles, preClick } from './pre.js';
 import { tag, fillTag, hello, naming } from './name.js';
 import { setupQuest, banner, questClick, asleep, rest, townButton } from './quest.js';
+import { trialBar, trialClick, startTrial } from './trial.js';
+import { town } from './town.js';
 import { guides, TOPICS, topicName } from './guide/index.js';
 
 const app = document.getElementById('app');
@@ -64,7 +66,7 @@ function home() {
       <button class="parent">${t.parents}</button>${little
         ? `<div class="meadow">${artSVG('rainbow')}${artSVG('cloud')}<div data-head>${flyerSVG(state.worn)}</div>${artSVG('flower')}</div>`
         : dragonSVG(spines(), t.dragonAria(spines().filter(Boolean).length), state.worn)}</section>
-    <section class="treasure">${banner()}${townButton()}<button class="hoard" data-q="hoard"><span>${t.treasure}</span><b>${state.gold}</b><span class="pile">${state.gold && state.gold < 300 ? goldHTML(state.gold) : ''}</span></button></section>
+    ${trialBar()}<section class="treasure">${banner()}${townButton()}<button class="hoard" data-q="hoard"><span>${t.treasure}</span><b>${state.gold}</b><span class="pile">${state.gold && state.gold < 300 ? goldHTML(state.gold) : ''}</span></button></section>
     ${little ? tiles() : `<section class="games">${games.map(g => `
       <div class="game" data-g="${g.id}"><h2>${t.games[g.id].name}</h2><p>${t.games[g.id].about}</p>${ranges(g)}<div class="levels">${t.games[g.id].levels.map((l, i) =>
         `<button data-l="${i + 1}">${l}${barHTML(spine(g, i + 1), state.done[g.id + (i + 1)] ? '' : 'ghost')}</button>`).join('')}</div></div>`).join('')}
@@ -279,6 +281,7 @@ function parents() {
   }).join('');
   const v = el('main', 'parents', `
     <header><h2>${t.pTitle}: ${pre() ? t.p.little : t.p.big}</h2><button class="round" data-x="home">${t.pBack}</button></header>
+    <section class="try"><h3>${t.x.title}</h3><p>${t.x.text}</p><p style="margin-top:10px"><button class="round" data-x="${trial.on ? 'end' : 'trial'}">${trial.on ? t.x.end : t.x.start}</button></p></section>
     <section class="guide"><h3>${t.g.title}</h3><p>${t.g.intro}</p>${TOPICS[pre() ? 'pre' : 'school'].map(k => `<details><summary>${topicName(t, k)}</summary><h4>${t.g.idea}</h4><p>${guides[langId][k][0]}</p><h4>${t.g.home}</h4><p>${guides[langId][k][1]}</p></details>`).join('')}<p class="soft">${t.g.note}</p></section>
     <section><h3>${t.pHow}</h3><table><thead><tr><th>${t.pGame}</th><th>${t.pSolved}</th><th>${t.pFirst}</th></tr></thead><tbody>${games.map(g => {
       const x = state.stats[g.id];
@@ -297,6 +300,8 @@ function parents() {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.x === 'home') return home();
+    if (b.dataset.x === 'trial') { startTrial(); enter(); return town(); }
+    if (b.dataset.x === 'end') { setTrial(false); enter(); return parents(); }
     if (b.dataset.x === 'unmute') { s.sound = true; save(); return parents(); }
     const out = text => { const p = v.querySelector('[data-out]'); if (p) p.textContent = text; };
     if (b.dataset.x === 'tones') { out('…'); trySound().then(ok => out(ok ? t.a.tonesOk : t.a.tonesBad)); return; }
@@ -320,6 +325,10 @@ function parents() {
   show(v);
 }
 
+app.addEventListener('click', e => {
+  const inTown = e.target.closest('.town'), x = trialClick(e);
+  if (x) { enter(); if (inTown && x !== 'day') town(); else home(); }
+});
 enter();
 setup(app, home);
 setupQuest(games, play);

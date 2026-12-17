@@ -77,7 +77,9 @@ export default {
     w: { about: 'Rozhýbej ruku a leť s jednorožcem.', wardrobe: 'Šatník', praise: ['To byl let!', 'Ruka se krásně rozhýbala.', 'Jednorožec má z té stopy radost.', 'Krásně se to točí!'], got: x => `Jednorožec dostal dárek: ${x}!`, paths: { circle: 'Leť s jednorožcem dokola. Čáru trefit nemusíš.' } },
     d: { doneToday: 'Dnes je hotovo, jednorožec spí.', sleep: 'Jednorožec jde spát. Zítra tě čeká nová výprava.', hoard: 'Poklad', year: 'Mapa roku', yawn: 'Jednorožec zívá. Dáme si pauzu?', parts: { math: 'Slova', write: 'Písmenko' } },
   },
+  x: { stop: 'Ukončit', title: 'Vyzkoušet bez čekání', text: 'Hra vám dá plné hrnečky, celý šatník a novou výpravu, kdykoli chcete. Zkoušíte na kopii, postup dítěte se nezmění. Po ukončení nebo zavření hry se vše vrátí.', start: 'Spustit zkoušení', on: 'Zkoušíme', beads: '+100 korálků', day: 'Další den', end: 'Ukončit zkoušení' },
   m: {
+    tell: 'Pověz mi vtip', tap: 'Ťukni na kamaráda. Poví ti vtip.',
     title: 'Městečko', share: 'Rozdělit korálky', how: 'Kolik utratíš, kolik ušetříš a kolik daruješ?', left: n => `Zbývá rozdělit: ${n}`, redo: 'Znovu', done: 'Hotovo',
     pots: { spend: 'Utratit', save: 'Ušetřit', give: 'Darovat' }, say: { spend: 'Na věci, které si koupíš hned.', save: 'Na velký sen.', give: 'Pro kamarády, kteří něco potřebují.' }, split: 'Rozděleno! Je to tvoje rozhodnutí.',
     shop: 'Obchod', have: n => `V hrnečku: ${n}`, missing: n => `Ještě chybí ${n}.`, deal: (a, b) => `Máš ${a}. Stojí to ${b}.`, rest: 'Kolik ti zbude?', rests: n => `Zbude ti ${n}.`, sure: 'Opravdu to chceš?', buy: 'Koupit', later: 'Počkám', good: 'Dobře. Korálky na tebe počkají.', count: 'Spočítej korálky, které nejsou přeškrtnuté.',

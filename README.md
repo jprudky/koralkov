@@ -48,7 +48,8 @@ Nové korálky se kromě pokladu připíšou i do peněženky městečka (`js/pu
 
 - **Obchod**: před nákupem dítě vidí, co mu zbude (ve Škole to samo určí), a může počkat.
 - **Sen**: velká věc jen z ušetřených korálků, dá se kdykoli změnit.
-- **Pomáháme**: deset korálků pro kamaráda v nesnázích, který se pak přistěhuje.
+- **Pomáháme**: deset korálků pro kamaráda v nesnázích, který se pak přistěhuje. Kamarádi (`js/folk.js`) chodí po městečku, hrají si a na ťuknutí vyprávějí vtipy.
+- **Zkušební režim** v části pro rodiče (`js/trial.js`): plné hrnečky, další den na tlačítko. Hraje se na kopii v paměti, postup dítěte zůstává beze změny.
 - Žádné skutečné peníze, půjčky, náhodné balíčky ani mizející nabídky.
 
 Průvodce pro rodiče (proč která hra je a co zkusit doma) je v `js/guide/`, pro každý jazyk jeden soubor.
