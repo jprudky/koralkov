@@ -41,7 +41,7 @@ export function live(village, host) {
   village.append(layer);
   let busy = false, still = false, turn = 0, skip = null;
   const alive = () => village.isConnected && !still;
-  const at = (f, x, y, ms = 0) => { const b = who[f], far = x - b.x; if (Math.abs(far) > 1) b.node.classList.toggle('left', far < 0); Object.assign(b, { x, y }); b.node.style.cssText = `left:${x}%;top:${y}%;z-index:${Math.round(y) + 14};transition-duration:${ms}ms`; };
+  const at = (f, x, y, ms = 0) => { const b = who[f], far = x - b.x; if (Math.abs(far) > 1) b.node.classList.toggle('left', far < 0); Object.assign(b, { x, y }); b.node.style.cssText = `left:${x}%;top:${y}%;z-index:${100 + Math.round(y / 12)};transition-duration:${ms}ms`; };
   const go = async (f, x, y) => { const b = who[f], ms = 500 + Math.hypot(x - b.x, y - b.y) * 45; b.node.classList.add('walk'); at(f, x, y, ms); await pause(ms); b.node.classList.remove('walk'); };
   const homeward = f => go(f, HOMES[f][1] + (f === 'fish' ? 0 : 3), HOMES[f][2] + (f === 'fish' ? 0 : 2));
   const move = (f, m) => { if (!calm()) who[f].node.firstElementChild.animate(MOVES[m][0], { duration: MOVES[m][1], iterations: MOVES[m][2], easing: 'ease-in-out' }); return pause(MOVES[m][1] * MOVES[m][2]); };
