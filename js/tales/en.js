@@ -75,6 +75,10 @@ export default {
     "Ask at home which game they loved when they were little.",
     "Draw a letter with your finger on someone’s back. Can they guess it?",
     "Put five things back where they belong.",
+    "Start a family jar for a shared dream. What will you save for?",
+    "In the shop, find two similar yoghurts with a grown-up. Which one is cheaper?",
+    "Choose three things at home. Which do you need and which are just for fun?",
+    "Sort some coins by value with a grown-up.",
   ],
   // pořadí odpovědí je v RIDDLES (index.js)
   riddles: [

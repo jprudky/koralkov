@@ -75,6 +75,10 @@ export default {
     "Zeptej se doma, jakou hru měli rádi, když byli malí.",
     "Napiš někomu doma prstem písmenko na záda. Uhodne ho?",
     "Ukliď pět věcí na jejich místo.",
+    "Založte doma sklenici na společný sen. Na co budete šetřit?",
+    "V obchodě najdi s dospělým dva stejné jogurty s různou cenou. Který je levnější?",
+    "Vyber tři věci doma. Které potřebujete a které jsou jen pro radost?",
+    "Roztřiď s dospělým mince podle hodnoty.",
   ],
   // pořadí odpovědí je v RIDDLES (index.js)
   riddles: [

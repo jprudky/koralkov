@@ -73,4 +73,13 @@ export default {
     w: { about: 'Suelta la mano y vuela con el unicornio.', wardrobe: 'Armario', praise: ['¡Qué vuelo!', 'Tu mano se mueve muy bien.', 'Al unicornio le encanta esa estela.', '¡Qué bien gira!'], got: x => `Un regalo para el unicornio: ${x}.`, paths: { circle: 'Vuela en círculos con el unicornio. No hace falta seguir bien la línea.' } },
     d: { doneToday: 'Por hoy está todo. El unicornio duerme.', sleep: 'El unicornio se va a dormir. Mañana te espera otra aventura.', hoard: 'Tesoro', year: 'Mapa del año', yawn: 'El unicornio bosteza. ¿Hacemos una pausa?', parts: { math: 'Palabras', write: 'Letra' } },
   },
+  m: {
+    title: 'Mi pueblo', share: 'Repartir las cuentas', how: '¿Cuántas gastas, cuántas ahorras y cuántas regalas?', left: n => `Quedan por repartir: ${n}`, redo: 'Otra vez', done: 'Listo',
+    pots: { spend: 'Gastar', save: 'Ahorrar', give: 'Regalar' }, say: { spend: 'Para cosas que compras ahora.', save: 'Para un gran sueño.', give: 'Para amigos que necesitan algo.' }, split: '¡Repartido! Lo has decidido tú.',
+    shop: 'Tienda', have: n => `En el tarro: ${n}`, missing: n => `Todavía faltan ${n}.`, deal: (a, b) => `Tienes ${a}. Cuesta ${b}.`, rest: '¿Cuántas te quedarán?', rests: n => `Te quedarán ${n}.`, sure: '¿De verdad lo quieres?', buy: 'Comprar', later: 'Espero', good: 'Muy bien. Tus cuentas te esperan.', count: 'Cuenta las que no están tachadas.',
+    dream: 'Mi sueño', choose: '¿Para qué vas a ahorrar?', saved: (a, b) => `Ahorradas ${a} de ${b}.`, trips: n => `Si ahorras siempre como la última vez, faltan ${n} repartos.`, come: '¡Cumplir el sueño!', yes: '¡Sueño cumplido!',
+    help: 'Ayudamos', give: n => `Regalar ${n}`, needs: { owl: 'Al búho le entra viento en el nido. Necesita un techo nuevo.', mouse: 'El ratón no tiene manta para el invierno.', fish: 'El pez necesita un estanque limpio.', bee: 'La abeja necesita arreglar su colmena.' }, thanks: '¡Gracias! Me has ayudado mucho.', jar: (a, b) => `En el tarro hay ${a}, hacen falta ${b}.`,
+    place: 'Toca el sitio donde lo quieres poner.', empty: 'El pueblo todavía está vacío. Reparte tus cuentas y elige algo para él.', shed: 'En el almacén', move: 'Toca las cosas para moverlas.',
+  },
+  g: { title: 'Para qué sirven los juegos y qué probar en casa', intro: 'Cada juego tiene un motivo. Lo que más ayuda es que el niño lo pruebe también con cosas de verdad y con vosotros. Bastan cinco minutos, y parad antes de que deje de divertir.', idea: 'La idea', home: 'En casa, jugando', note: 'Son ideas, no sustituyen al colegio ni a un especialista. Si algo le cuesta durante mucho tiempo o lo pasa mal, hablad con su maestro.' },
 };

@@ -75,6 +75,10 @@ export default {
     "Frag zu Hause, welches Spiel sie als Kind mochten.",
     "Schreib jemandem zu Hause mit dem Finger einen Buchstaben auf den Rücken. Errät er ihn?",
     "Räume fünf Dinge an ihren Platz.",
+    "Stellt zu Hause ein Glas für einen gemeinsamen Traum auf. Worauf spart ihr?",
+    "Suche im Laden mit einem Erwachsenen zwei ähnliche Joghurts. Welcher ist billiger?",
+    "Wähle drei Dinge zu Hause. Was braucht ihr und was macht nur Freude?",
+    "Sortiere mit einem Erwachsenen Münzen nach ihrem Wert.",
   ],
   // pořadí odpovědí je v RIDDLES (index.js)
   riddles: [

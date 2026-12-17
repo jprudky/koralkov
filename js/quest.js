@@ -9,6 +9,7 @@ import { show, home } from './write.js';
 import { joke, serialPage, serialScene, take, tale } from './book.js';
 import { daily, trace } from './pre.js';
 import { naming } from './name.js';
+import { town, share, townButton } from './town.js';
 import { artSVG, ART, RIDDLES } from './tales/index.js';
 import { today, weekKey, weekSum, lastWeek, monthSum, yearSum, revealed, surprise, bonus, PARTS, STEP, WEEK_GOAL, TILES } from './day.js';
 
@@ -36,7 +37,7 @@ export function banner() {
 }
 export function questClick(e) {
   const q = e.target.closest('[data-q]')?.dataset.q;
-  if (q) (q === 'quest' ? quest : hoard)();
+  if (q) ({ quest, hoard, town })[q]();
   return !!q;
 }
 
@@ -85,8 +86,8 @@ function passed(p) {
   const ready = chestReady(), v = el('main', 'bedtime', `<h2>${t.d.finished}</h2>
     <div class="sleeper">${headSVG(state.worn)}<i>z z z</i></div>
     <p>${extra > 10 ? `<b>${t.d.weekend}</b> ` : ''}${t.d.plus(STEP * PARTS.length + extra)}</p><p>${t.d.sleep}</p>
-    <div class="btns">${unnamed ? `<button class="big" data-x="name">${t.n.ask}</button>` : ''}<button class="${unnamed ? 'round tall' : 'big'}" data-x="hoard">${ready ? t.d.open : t.d.hoard}</button><button class="round tall" data-x="home">${t.home}</button></div>`);
-  v.onclick = e => { const x = e.target.closest('[data-x]')?.dataset.x; if (x) { hush(); ({ hoard, name: naming }[x] || home)(); } };
+    <div class="btns">${unnamed ? `<button class="big" data-x="name">${t.n.ask}</button>` : `<button class="big" data-x="share">${t.m.share}</button>`}<button class="round tall" data-x="hoard">${ready ? t.d.open : t.d.hoard}</button><button class="round tall" data-x="home">${t.home}</button></div>`);
+  v.onclick = e => { const x = e.target.closest('[data-x]')?.dataset.x; if (x) { hush(); ({ hoard, share, name: naming }[x] || home)(); } };
   show(v); fanfare(); speak(t.d.finished, t.d.sleep);
   setTimeout(() => { if (v.isConnected) burst(innerWidth / 2, innerHeight * .35, 26); }, 250);
 }
@@ -177,3 +178,4 @@ export function hoard() {
   };
   draw(); show(v);
 }
+export { townButton };

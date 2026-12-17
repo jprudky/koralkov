@@ -42,6 +42,17 @@ Vynechaný den nic nebere a příběh počká. Hra nepočítá dny v řadě. Po 
 
 Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů (a dalších 10, které vypráví jednorožec) v každém jazyce (`js/tales/`), potom se opakuje. Pravidla dne jsou v `js/day.js`.
 
+## Městečko
+
+Nové korálky se kromě pokladu připíšou i do peněženky městečka (`js/purse.js`, obrazovky `js/town.js`). Dítě je rozdělí do tří hrnečků: utratit, ušetřit, darovat. Utrácení nikdy nezmenší poklad.
+
+- **Obchod**: před nákupem dítě vidí, co mu zbude (ve Škole to samo určí), a může počkat.
+- **Sen**: velká věc jen z ušetřených korálků, dá se kdykoli změnit.
+- **Pomáháme**: deset korálků pro kamaráda v nesnázích, který se pak přistěhuje.
+- Žádné skutečné peníze, půjčky, náhodné balíčky ani mizející nabídky.
+
+Průvodce pro rodiče (proč která hra je a co zkusit doma) je v `js/guide/`, pro každý jazyk jeden soubor.
+
 ## Bezpečí
 
 - Žádné fotky, jména, účty, chat, reklama, nákupy ani odkazy ven.

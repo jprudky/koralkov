@@ -77,4 +77,13 @@ export default {
     w: { about: 'Rozhýbej ruku a leť s jednorožcem.', wardrobe: 'Šatník', praise: ['To byl let!', 'Ruka se krásně rozhýbala.', 'Jednorožec má z té stopy radost.', 'Krásně se to točí!'], got: x => `Jednorožec dostal dárek: ${x}!`, paths: { circle: 'Leť s jednorožcem dokola. Čáru trefit nemusíš.' } },
     d: { doneToday: 'Dnes je hotovo, jednorožec spí.', sleep: 'Jednorožec jde spát. Zítra tě čeká nová výprava.', hoard: 'Poklad', year: 'Mapa roku', yawn: 'Jednorožec zívá. Dáme si pauzu?', parts: { math: 'Slova', write: 'Písmenko' } },
   },
+  m: {
+    title: 'Městečko', share: 'Rozdělit korálky', how: 'Kolik utratíš, kolik ušetříš a kolik daruješ?', left: n => `Zbývá rozdělit: ${n}`, redo: 'Znovu', done: 'Hotovo',
+    pots: { spend: 'Utratit', save: 'Ušetřit', give: 'Darovat' }, say: { spend: 'Na věci, které si koupíš hned.', save: 'Na velký sen.', give: 'Pro kamarády, kteří něco potřebují.' }, split: 'Rozděleno! Je to tvoje rozhodnutí.',
+    shop: 'Obchod', have: n => `V hrnečku: ${n}`, missing: n => `Ještě chybí ${n}.`, deal: (a, b) => `Máš ${a}. Stojí to ${b}.`, rest: 'Kolik ti zbude?', rests: n => `Zbude ti ${n}.`, sure: 'Opravdu to chceš?', buy: 'Koupit', later: 'Počkám', good: 'Dobře. Korálky na tebe počkají.', count: 'Spočítej korálky, které nejsou přeškrtnuté.',
+    dream: 'Můj sen', choose: 'Na co budeš šetřit?', saved: (a, b) => `Ušetřeno ${a} z ${b}.`, trips: n => `Když ušetříš pokaždé jako minule, zbývá rozdělit korálky ještě ${n}×.`, come: 'Splnit sen!', yes: 'Sen se splnil!',
+    help: 'Pomáháme', give: n => `Darovat ${n}`, needs: { owl: 'Sově foukalo do hnízda. Potřebuje novou střechu.', mouse: 'Myška nemá na zimu deku.', fish: 'Rybka potřebuje vyčistit rybník.', bee: 'Včelka potřebuje opravit úl.' }, thanks: 'Děkuju! To mi moc pomůže.', jar: (a, b) => `V hrnečku je ${a}, potřeba je ${b}.`,
+    place: 'Ťukni, kam to postavíš.', empty: 'Městečko je ještě prázdné. Rozděl korálky a něco si pro něj vyber.', shed: 'Ve skladu', move: 'Věci můžeš ťuknutím přesouvat.',
+  },
+  g: { title: 'K čemu jsou hry a co zkusit doma', intro: 'Každá hra má svůj důvod. Nejvíc pomůže, když si ji dítě vyzkouší i s opravdovými věcmi a s vámi. Stačí pět minut a konec dřív, než přestane bavit.', idea: 'Myšlenka', home: 'Doma jako hra', note: 'Jsou to nápady, ne náhrada školy ani odborníka. Když má dítě s něčím dlouhodobě potíže nebo se trápí, poraďte se s učitelem.' },
 };

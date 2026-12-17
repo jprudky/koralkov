@@ -72,4 +72,13 @@ export default {
     w: { about: 'Loosen your hand and fly with the unicorn.', wardrobe: 'Wardrobe', praise: ['What a flight!', 'Your hand is moving beautifully.', 'The unicorn loves that trail.', 'Lovely loops!'], got: x => `A present for the unicorn: ${x}!`, paths: { circle: 'Fly round and round with the unicorn. You don’t have to hit the line.' } },
     d: { doneToday: 'All done today. The unicorn is asleep.', sleep: 'The unicorn is going to sleep. A new quest is waiting tomorrow.', hoard: 'Treasure', year: 'Map of the year', yawn: 'The unicorn is yawning. Shall we take a break?', parts: { math: 'Words', write: 'Letter' } },
   },
+  m: {
+    title: 'Little town', share: 'Share out the beads', how: 'How many will you spend, save and give?', left: n => `Left to share: ${n}`, redo: 'Again', done: 'Done',
+    pots: { spend: 'Spend', save: 'Save', give: 'Give' }, say: { spend: 'For things you buy now.', save: 'For a big dream.', give: 'For friends who need something.' }, split: 'All shared! It was your decision.',
+    shop: 'Shop', have: n => `In the pot: ${n}`, missing: n => `${n} more needed.`, deal: (a, b) => `You have ${a}. It costs ${b}.`, rest: 'How many will be left?', rests: n => `You will have ${n} left.`, sure: 'Do you really want it?', buy: 'Buy', later: 'I will wait', good: 'Good. Your beads will wait for you.', count: 'Count the beads that are not crossed out.',
+    dream: 'My dream', choose: 'What will you save for?', saved: (a, b) => `Saved ${a} of ${b}.`, trips: n => `If you save as much as last time, you need to share out your beads ${n} more times.`, come: 'Make it come true!', yes: 'Your dream came true!',
+    help: 'Helping', give: n => `Give ${n}`, needs: { owl: 'The wind blew into the owl’s nest. It needs a new roof.', mouse: 'The mouse has no blanket for the winter.', fish: 'The fish needs a clean pond.', bee: 'The bee needs to mend her hive.' }, thanks: 'Thank you! You helped me a lot.', jar: (a, b) => `There are ${a} in the pot, ${b} are needed.`,
+    place: 'Tap where you want to put it.', empty: 'The town is still empty. Share out your beads and choose something for it.', shed: 'In the shed', move: 'Tap things to move them.',
+  },
+  g: { title: 'What the games are for and what to try at home', intro: 'Every game has a reason. It helps most when your child also tries it with real things and with you. Five minutes is enough, and stop before it stops being fun.', idea: 'The idea', home: 'At home as a game', note: 'These are ideas, not a replacement for school or a specialist. If your child struggles with something for a long time or is unhappy about it, talk to their teacher.' },
 };

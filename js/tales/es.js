@@ -75,6 +75,10 @@ export default {
     "Pregunta en casa a qué jugaban cuando eran pequeños.",
     "Escribe con el dedo una letra en la espalda de alguien de casa. ¿La adivina?",
     "Guarda cinco cosas en su sitio.",
+    "Empezad en casa un tarro para un sueño común. ¿Para qué vais a ahorrar?",
+    "En la tienda, busca con un adulto dos yogures parecidos. ¿Cuál es más barato?",
+    "Elige tres cosas de casa. ¿Cuáles necesitáis y cuáles son solo por gusto?",
+    "Ordena monedas según su valor con un adulto.",
   ],
   // pořadí odpovědí je v RIDDLES (index.js)
   riddles: [

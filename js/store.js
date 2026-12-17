@@ -21,6 +21,10 @@ const fresh = () => ({
   names: {},   // jména kamarádů: { dragon: { text, hand }, unicorn: … }
   trips: 0,    // kolik výprav je hotových
   pre: {},     // kola předškolních her: { sounds: 3 }
+  purse: { fresh: 10, spend: 0, save: 0, give: 0, last: 0 },   // korálky do městečka, 10 na začátek
+  town: [],    // věci v městečku: [{ id, at }], at = místo nebo null
+  dream: '',   // na co se šetří
+  given: 0,    // kolikrát dítě darovalo
   serial: {},  // příběh na pokračování: { cs: { n, hand } }
   settings: { world: '', friend: 'unicorn', rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
@@ -80,7 +84,7 @@ export function enterWorld(w) {
 /** Připíše korálky do pokladu i do dnešního dne. */
 export function earn(n) {
   const k = dayKey(new Date());
-  state.gold += n; state.log[k] = (state.log[k] || 0) + n;
+  state.gold += n; state.purse.fresh += n; state.log[k] = (state.log[k] || 0) + n;
 }
 export function reset() {
   const { settings } = state;

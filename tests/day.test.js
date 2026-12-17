@@ -35,7 +35,7 @@ test('počítání dne: střídá hry a vrací se k tomu, co nešlo', () => {
 test('denní obsah je ve všech jazycích úplný a dá se napsat', () => {
   assert.equal(SERIAL.length, 28); for (const a of [...SERIAL.map(s => s[0]), ...RIDDLES]) assert.ok(ART[a], a);
   for (const [id, x] of Object.entries(tales)) {
-    assert.equal(x.serial.pages.length, 28, id); assert.equal(x.serial.chapters.length, 4); assert.equal(x.missions.length, 20, id); assert.equal(x.riddles.length, RIDDLES.length, id);
+    assert.equal(x.serial.pages.length, 28, id); assert.equal(x.serial.chapters.length, 4); assert.equal(x.missions.length, 24, id); assert.equal(x.riddles.length, RIDDLES.length, id);
     for (const p of x.serial.pages) { assert.match(p, /^[^{}]*\{[^{} ]+\}[^{}]*$/, p); const w = split(p)[1]; assert.ok(supports(w), w); for (const s of [0, 1, 2]) assert.ok(layout(w, s).w > 0); }
   }
 });
