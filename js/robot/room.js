@@ -5,7 +5,10 @@ import { t, langId } from '../i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from '../audio.js';
 import { burst, calm } from '../antics.js';
 import { show, home, claim } from '../write.js';
-import { take, joke } from '../book.js';
+import { take, joke, hubPage } from '../book.js';
+import { artSVG } from '../tales/index.js';
+import { music } from '../music.js';
+import { art } from '../art.js';
 import { town } from '../town.js';
 import { games } from '../games/index.js';
 import { mix } from '../tasks.js';
@@ -20,11 +23,16 @@ const garage = () => IDS.filter(id => state.town.some(x => x.id === id)).length;
 const skill = () => state.built < 1 ? 0 : state.built < 3 ? 1 : 2;
 export const robotSVG = () => machineSVG('robot', DEMO.robot);
 
-/** Karta na úvodní obrazovce školy. */
-export const robotCard = () => `<div class="game wide" data-g="robot"><i>${robotSVG()}</i><div><h2>${shop().name}</h2><p>${shop().about}</p><p class="garage">${shop().garage}: ${garage()} / ${IDS.length}</p></div><div class="levels">${KINDS.map(k => `<button data-robot="${k}">${shop().kinds[k]}</button>`).join('')}</div></div>`;
-export function robotClick(e) {
-  const k = e.target.closest('[data-robot]')?.dataset.robot;
-  if (k) work(k);
+const ICON = () => ({ machine: machineSVG('racer', DEMO.racer), program: robotSVG(), order: artSVG('chest'), diary: artSVG('map') });
+/** Rozcestník dílny. */
+export function workshop() {
+  hubPage(shop().name, `<p>${shop().about} ${shop().garage}: ${garage()} / ${IDS.length}</p><div class="tiles">${KINDS.map(k => `<button data-go="${k}">${ICON()[k]}<span>${shop().kinds[k]}</span></button>`).join('')}</div>`, k => work(k), 'shopfloor');
+}
+/** Druhá řada na úvodní obrazovce školy: dílna, hudba, výtvarka. */
+export const rooms = () => `<nav class="rooms">${[['robot', robotSVG(), shop().name, shop().about], ['music', artSVG('note'), t.y.music, t.y.musicAbout], ['art', artSVG('palette'), t.y.art, t.y.artAbout]].map(([k, pic, name, about]) => `<button data-room="${k}">${pic}<span><b>${name}</b><small>${about}</small></span></button>`).join('')}</nav>`;
+export function roomClick(e) {
+  const k = e.target.closest('[data-room]')?.dataset.room;
+  if (k) ({ robot: workshop, music, art })[k]();
   return !!k;
 }
 /** Část denní výpravy: druhy práce se střídají. */

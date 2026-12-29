@@ -8,6 +8,8 @@ import { react, burst } from './antics.js';
 import { show, home, landing, wardrobe, claim } from './write.js';
 import { tale, take, desk, art, glyphSVG, listenTo, hubPage, loosen, joke } from './book.js';
 import { artSVG, SCENES } from './tales/index.js';
+import { music } from './music.js';
+import { art as paintRoom } from './art.js';
 import { parse, round, starters, isVowel, shuffle } from './words.js';
 
 const ROUND = 5;
@@ -18,11 +20,11 @@ const syllables = w => `<span class="sy">${w.parts.map((p, i) => `<button data-s
 const first = w => `<span class="fw"><em>${glyphSVG([...w.word][0])}</em>${[...w.word].length > 1 ? glyphSVG([...w.word].slice(1).join('')) : ''}</span>`;
 
 /* ---------- Domů ---------- */
-const TILES = [['sounds', 'bee'], ['syll', 'fish'], ['build', 'Aa'], ['read', 'owl'], ['trace', 'a'], ['hand', 'cloud'], ['tales', 'moon'], ['closet', 'head']];
-export const tiles = () => `<section class="pretiles">${TILES.map(([id, pic]) => `<button data-pre="${id}">${pic === 'head' ? `<i>${headSVG(state.worn)}</i>` : pic.length < 3 ? glyphSVG(pic) : artSVG(pic)}<span>${t.p.games[id]}</span></button>`).join('')}</section>`;
+const TILES = [['sounds', 'bee'], ['syll', 'fish'], ['build', 'Aa'], ['read', 'owl'], ['trace', 'a'], ['hand', 'cloud'], ['tales', 'moon'], ['music', 'note'], ['art', 'palette'], ['closet', 'head']];
+export const tiles = () => `<section class="pretiles">${TILES.map(([id, pic]) => `<button data-pre="${id}">${pic === 'head' ? `<i>${headSVG(state.worn)}</i>` : pic.length < 3 ? glyphSVG(pic) : artSVG(pic)}<span>${t.p.games[id] || t.y[id]}</span></button>`).join('')}</section>`;
 export function preClick(e) {
   const id = e.target.closest('[data-pre]')?.dataset.pre;
-  if (id) ({ trace: () => trace(), hand: loosen, tales: listening, closet: wardrobe }[id] || (() => game(id)))();
+  if (id) ({ trace: () => trace(), hand: loosen, tales: listening, closet: wardrobe, music, art: paintRoom }[id] || (() => game(id)))();
   return !!id;
 }
 function listening() {

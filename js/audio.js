@@ -106,6 +106,37 @@ export function fx(name) {
   try { if (awake()) FX[name](); } catch { /* bez zvuku se dá hrát dál */ }
 }
 
+/* ---------- Nástroje ---------- */
+let noise;
+const grit = () => { if (noise?.sampleRate !== ac.sampleRate) { noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return noise; };
+const C_MAJOR = [0, 2, 4, 5, 7, 9, 11, 12];
+/** Čas zvukového systému, nebo null, když nehraje. */
+export const beat = () => { try { return state.settings.sound && awake() ? ac.currentTime : null; } catch { return null; } };
+/** Zvonek 0–7 (c až c). at = čas podle beat(). */
+export function bell(i, at) {
+  const now = beat();
+  if (now === null) return;
+  const f = 523.25 * 2 ** (C_MAJOR[i] / 12), t0 = at ?? now;
+  for (const [k, vol, len] of [[1, .26, 1.1], [2.01, .07, .5], [3.9, .035, .22]]) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f * k;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .006); g.gain.exponentialRampToValueAtTime(.0001, t0 + len);
+    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + len + .02);
+  }
+}
+export function drum(kind, at) {
+  const now = beat();
+  if (now === null) return;
+  const t0 = at ?? now, g = ac.createGain(); g.connect(ac.destination);
+  if (kind === 'drum') {
+    const o = ac.createOscillator(); o.frequency.setValueAtTime(170, t0); o.frequency.exponentialRampToValueAtTime(58, t0 + .16);
+    g.gain.setValueAtTime(.5, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .3); o.connect(g); o.start(t0); o.stop(t0 + .32);
+  } else {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = grit(); f.type = 'highpass'; f.frequency.value = 5200;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.2, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .1); s.connect(f).connect(g); s.start(t0, 0, .14);
+  }
+}
+
 /* ---------- Předčítání ---------- */
 const GAP = 900;       // pauza mezi příkladem a pokynem
 const synth = window.speechSynthesis;

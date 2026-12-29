@@ -143,8 +143,8 @@ export function desk(rounds, done, again) {
 export const art = written => written.flat().filter(p => p.length > 4).sort((a, b) => b.length - a.length).slice(0, 8).map(p => p.map(([x, y]) => [x / 100, y / 100]));
 
 /* ---------- Rozcestníky ---------- */
-function hub(title, html, click) {
-  const v = el('main', 'hub', `<header><h2>${title}</h2><button class="round" data-x="home">${t.home}</button></header>${html}`);
+function hub(title, html, click, look = '') {
+  const v = el('main', `hub ${look}`, `<header><h2>${title}</h2><button class="round" data-x="home">${t.home}</button></header>${html}`);
   v.onclick = e => {
     if (e.target.closest('[data-x=home]')) { hush(); home(); return; }
     const d = e.target.closest('.dragon');

@@ -55,6 +55,15 @@ Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů (a dalších 10
 
 Čtení s porozuměním (`js/robot/`): **Stroj** se staví podle psaného návodu a pak patří do městečka, **Program** (kam robot dojede), **Zakázka** (slovní úlohy), **Deník** (krátké texty o strojích). Zadání skládá `plan.js`, texty jsou v souboru každého jazyka. Předčítání je pomoc za jeden korálek.
 
+## Hudba a výtvarka
+
+V obou světech, ve Školce jednodušší. Logika je v `js/arts.js`, obrazovky v `js/music.js` a `js/art.js`, odměna a závěr v `js/studio.js`.
+
+- **Hudba:** ozvěna, písničky (lidové a volné melodie; barvy → názvy tónů → jen noty), kam jde melodie, vlastní skladba. Všechny zvuky vznikají v zařízení.
+- **Výtvarka:** malování se zrcadlením, mandala, dokreslování, míchání barev po kapkách, galerie na 24 obrázků.
+- Obrázky se ukládají jako tahy jen do zařízení, zvlášť od postupu (`…-art`). Nic se nehodnotí.
+- Plná odměna je za každou činnost jednou denně, potom jeden korálek.
+
 ## Městečko
 
 Nové korálky se kromě pokladu připíšou i do peněženky městečka (`js/purse.js`, obrazovky `js/town.js`). Dítě je rozdělí do tří hrnečků: utratit, ušetřit, darovat. Utrácení nikdy nezmenší poklad.

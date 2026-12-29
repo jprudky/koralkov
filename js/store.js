@@ -29,6 +29,10 @@ const fresh = () => ({
   town: [],    // věci v městečku: [{ id, at }], at = místo nebo null
   dream: '',   // na co se šetří
   given: 0,    // kolikrát dítě darovalo
+  arts: { day: '', done: {} },   // co z hudby a výtvarky už dnes přineslo plnou odměnu
+  songs: {},   // kolikrát dítě zahrálo kterou písničku
+  tune: null,  // vlastní skladba: { cells: [řádek políček jako bity], fast }
+  paint: [],   // vlastní namíchané barvy
   serial: {},  // příběh na pokračování: { cs: { n, hand } }
   settings: { world: '', friend: 'unicorn', rest: 20, write: false, script: 0, path: true, max: { add: 20, sub: 20 }, tables: [2, 3, 4, 5, 10], sound: true, lang: '' },   // lang '' = podle zařízení
 });
@@ -122,7 +126,17 @@ export function earn(n) {
   const k = dayKey(clock());
   state.gold += n; state.purse.fresh += n; state.log[k] = (state.log[k] || 0) + n;
 }
+/* Obrázky jsou uložené zvlášť, aby je hra nepřepisovala při každém uložení postupu. */
+const ART = () => slot() + '-art';
+export const FULL = 24;
+export const pictures = () => { const v = trial.on ? sandbox[ART()] : read(ART()); return Array.isArray(v) ? v : []; };
+/** Uloží galerii. false = do zařízení se už nevejde. */
+export function hang(list) {
+  if (trial.on) { sandbox[ART()] = list; return true; }
+  try { localStorage.setItem(ART(), JSON.stringify(list)); return true; } catch { return false; }
+}
 export function reset() {
+  hang([]);
   const { settings } = state;
   Object.assign(state, fresh(), { settings });
   save();

@@ -15,7 +15,7 @@ import { tag, fillTag, hello, naming } from './name.js';
 import { setupQuest, banner, questClick, asleep, rest, townButton } from './quest.js';
 import { trialBar, trialClick, startTrial } from './trial.js';
 import { town } from './town.js';
-import { robotCard, robotClick } from './robot/room.js';
+import { rooms, roomClick } from './robot/room.js';
 import { guides, TOPICS, topicName } from './guide/index.js';
 
 const app = document.getElementById('app');
@@ -74,14 +74,13 @@ function home() {
       <div class="game" data-g="fly"><h2>${t.w.name}</h2><p>${t.w.about}</p>
         <div class="range"><span>${t.w.flown} ${metres(state.fly)}</span><div><button data-w="3">${t.w.closet}</button></div></div>
         <div class="levels">${t.w.levels.map((l, i) => `<button data-w="${i}">${l}</button>`).join('')}</div></div>
-      ${robotCard()}
-    </section>`}`);
+    </section>${rooms()}`}`);
   fillTag(v);
   v.onclick = e => {
     const world = e.target.closest('[data-world]')?.dataset.world;
     if (world) { enterWorld(world); enter(); home(); return; }
     if (e.target.closest('[data-name]')) { if (!hello()) naming(); else react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v), 'hop'); return; }
-    if (preClick(e) || questClick(e) || robotClick(e)) return;
+    if (preClick(e) || questClick(e) || roomClick(e)) return;
     const w = e.target.closest('[data-w]');
     if (w) { [loosen, letters, stories, wardrobe][+w.dataset.w](); return; }
     if (e.target.closest('[data-head]')) { react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v)); hello(); return; }

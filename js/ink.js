@@ -17,6 +17,8 @@ function sprite(color, r) {
     return c;
   })();
 }
+/** Korálek zvolené barvy. */
+export function stamp(g, color, x, y, r) { g.drawImage(sprite(color, r), x - r, y - r, r * 2, r * 2); }
 export function bead(g, x, y, i, r) { g.drawImage(sprite(COLORS[((i % 8) + 8) % 8], r), x - r, y - r, r * 2, r * 2); }
 
 /** Plátno v rozlišení displeje. */
