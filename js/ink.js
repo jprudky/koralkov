@@ -29,15 +29,20 @@ export function surface(canvas) {
 }
 
 let pen = false;   // jakmile se objeví tužka, dlaň a prsty už nekreslí
-/** Hlásí tahy: start(x, y), move(x, y, délka), end(body). Nakreslenou délku připisuje do naletěných metrů. */
-export function track(canvas, { start, move, end }) {
-  let id = null, pts = [];
-  const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+/**
+ * Hlásí tahy: start(x, y), move(x, y, délka) pro každý bod (jen kreslit na plátno), frame() jednou za svazek bodů, end(body).
+ * Tužka posílá až 240 bodů za vteřinu, proto se poloha plátna měří jen na začátku tahu.
+ * Nakreslenou délku připisuje do naletěných metrů. */
+export function track(canvas, { start, move, frame, end }) {
+  let id = null, pts = [], r;
+  const at = e => [e.clientX - r.left, e.clientY - r.top];
   canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
   canvas.addEventListener('pointerdown', e => {
     if (e.pointerType === 'pen') pen = true;
-    if (id !== null || (pen && e.pointerType === 'touch')) return;
-    id = e.pointerId;
+    if (pen && e.pointerType === 'touch') return;
+    if (id !== null) { if (e.pointerType !== 'pen') return; stop({ pointerId: id }); }   // tužka má přednost před dlaní, která se dotkla dřív
+    id = e.pointerId; r = canvas.getBoundingClientRect();
+    canvas.parentNode.classList.add('drawing');
     try { canvas.setPointerCapture(id); } catch { /* syntetická událost */ }
     pts = [at(e)];
     start?.(...pts[0]);
@@ -51,10 +56,12 @@ export function track(canvas, { start, move, end }) {
       pts.push(p); state.fly += d / PX_PER_M;
       move?.(p[0], p[1], d);
     }
+    frame?.();
   });
-  const stop = e => { if (e.pointerId !== id) return; id = null; end?.(pts); };
+  const stop = e => { if (e.pointerId !== id) return; id = null; canvas.parentNode.classList.remove('drawing'); end?.(pts); };
   canvas.addEventListener('pointerup', stop);
   canvas.addEventListener('pointercancel', stop);
+  canvas.addEventListener('lostpointercapture', stop);       // ztracené zvednutí nesmí kreslení zablokovat
 }
 
 /** Papír s okénky na číslice (stovky, desítky, jednotky). */

@@ -2,45 +2,49 @@
 import { state } from './store.js';
 import { readable, t } from './i18n/index.js';
 const Context = window.AudioContext || window.webkitAudioContext;
-let ac, stale = false, used = 0, clock = 0, clockAt = 0;
+let ac, stale = false, clock = 0, clockAt = 0, asked = 0, built = 0;
 
 // iPhone a iPad jinak ztlumí hru v tichém režimu (Safari 16.4+). Vypíná se tlačítkem ve hře.
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* starší systém */ }
 
 function open() {
-  if (!ac || ac.state === 'closed') {
-    ac = new Context();
-    ac.onstatechange = () => { if (ac.state === 'interrupted') stale = true; };
-    clockAt = 0;
-  }
-  if (ac.state !== 'running') ac.resume()?.catch?.(() => { stale = true; });
-  used = Date.now();
+  if (!ac || ac.state === 'closed') { ac = new Context(); built = asked = Date.now(); clockAt = 0; ac.resume()?.catch?.(() => {}); }
+  else if (ac.state !== 'running' && Date.now() - asked > 1000) { asked = Date.now(); ac.resume()?.catch?.(() => {}); }
   return ac;
 }
+/** Zvuk teď může hrát, nebo se k tomu právě probouzí. Do uspaného se nic neskládá, jinak by se pak spustilo naráz. */
+const awake = () => open().state === 'running' || Date.now() - asked < 700;
 /**
  * iOS zvukový systém po přerušení (předčítání, jiná aplikace, zamčení) často uspí, nebo hlásí „running“ a mlčí.
- * Obnovit ho jde jen při doteku, proto se při každém zkontroluje a podle potřeby založí nový.
+ * Nejdřív se jen probudí. Nový se zakládá, až když probuzení nepomůže, a jen při ťuknutí na tlačítko:
+ * na iPhonu a iPadu to na chvíli zastaví celou hru, takže nikdy ne při kreslení.
  */
-function wake() {
+function wake(drawing) {
   if (!state.settings.sound || !Context) return;
   try {
+    if (drawing) { if (ac && ac.state !== 'running') open(); return; }
     const now = Date.now();
-    if (ac) {
+    if (ac && now - built > 5000) {
       const frozen = ac.state === 'running' && clockAt && now - clockAt > 400 && ac.currentTime === clock;
-      if (stale || frozen || now - used > 25000) { const old = ac; ac = null; old.onstatechange = null; old.close?.()?.catch?.(() => {}); }
+      if (stale || frozen) { const old = ac; ac = null; old.close?.()?.catch?.(() => {}); }
     }
     stale = false;
+    const fresh = !ac || ac.state !== 'running';
     open();
     clock = ac.currentTime; clockAt = now;
-    const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start();
-    setTimeout(() => { if (ac && ac.state !== 'running') stale = true; }, 350);
+    if (fresh) {
+      const b = ac.createBufferSource(); b.buffer = ac.createBuffer(1, 1, 22050); b.connect(ac.destination); b.start();
+      setTimeout(() => { if (ac && ac.state !== 'running') stale = true; }, 1200);
+    }
   } catch { /* bez zvuku se dá hrát dál */ }
   unlockSpeech();
 }
-for (const e of ['pointerup', 'touchend', 'click', 'keydown']) {
-  let last = 0;
-  addEventListener(e, () => { if (Date.now() - last > 250) { last = Date.now(); wake(); } }, { capture: true, passive: true });
-}
+let lastWake = 0;
+for (const e of ['pointerup', 'touchend', 'click', 'keydown'])
+  addEventListener(e, ev => {
+    if (Date.now() - lastWake < 250 && ac?.state === 'running') return;
+    lastWake = Date.now(); wake(ev.target?.tagName === 'CANVAS');
+  }, { capture: true, passive: true });
 const back = () => {
   if (document.visibilityState !== 'visible') return;
   stale = true;
@@ -53,7 +57,7 @@ const scale = [0, 2, 4, 7, 9];
 export function tone(step = 0, len = .16) {
   if (!state.settings.sound) return;
   try {
-    open();
+    if (!awake()) return;
     const s = Math.max(0, Math.min(step, 19)), o = ac.createOscillator(), g = ac.createGain(), now = ac.currentTime;
     o.type = 'triangle';
     o.frequency.value = 330 * 2 ** ((scale[s % 5] + 12 * Math.floor(s / 5)) / 12);
@@ -99,7 +103,7 @@ const FX = {
 };
 export function fx(name) {
   if (!state.settings.sound) return;
-  try { open(); FX[name](); } catch { /* bez zvuku se dá hrát dál */ }
+  try { if (awake()) FX[name](); } catch { /* bez zvuku se dá hrát dál */ }
 }
 
 /* ---------- Předčítání ---------- */
@@ -109,11 +113,14 @@ const NOVELTY = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;   // robot
 let turn = 0, timer, unlocked = false;
 
 /** Hlas pro zvolený jazyk, nebo undefined. Safari nevypisuje všechny hlasy, které v zařízení jsou. */
+let voiceFor = '', voice0;
 export function findVoice() {
+  if (voice0 && voiceFor === t.locale) return voice0;
+  voiceFor = t.locale;
   const code = v => v.lang.replace('_', '-'), mine = (synth?.getVoices() || []).filter(v => code(v).slice(0, 2) === t.locale.slice(0, 2));
-  return mine.sort((a, b) => NOVELTY.test(a.name) - NOVELTY.test(b.name) || (code(b) === t.locale) - (code(a) === t.locale))[0];
+  return voice0 = mine.sort((a, b) => NOVELTY.test(a.name) - NOVELTY.test(b.name) || (code(b) === t.locale) - (code(a) === t.locale))[0];
 }
-synth?.addEventListener?.('voiceschanged', () => synth.getVoices());
+synth?.addEventListener?.('voiceschanged', () => { voice0 = undefined; });
 /** Safari dovolí mluvit, až když poprvé promluví při doteku. Stačí neslyšná mezera. */
 function unlockSpeech() {
   if (unlocked || !synth) return;

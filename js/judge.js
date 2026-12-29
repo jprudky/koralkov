@@ -1,8 +1,6 @@
 // Kdy je písmeno nebo slovo dopsané. Nehodnotí krásu, jen jestli nic nechybí. Bez DOM.
 const size = l => l.reduce((n, q, i) => i ? n + Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) : 0, 0);
 const total = ls => ls.reduce((n, l) => n + size(l), 0);
-const middle = l => { const [x, y, w, h] = box([l]); return [x + w / 2, y + h / 2]; };
-const gap = (a, b) => Math.hypot(middle(a)[0] - middle(b)[0], middle(a)[1] - middle(b)[1]);
 const samples = l => {
   const out = [l[0]];
   let need = 5;
@@ -15,10 +13,10 @@ const samples = l => {
   out.push(l.at(-1));
   return out;
 };
-const near = ([x, y], ink, r) => ink.some(l => l.some((b, i) => {
-  const a = l[i - 1] || b, dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy;
-  const u = n ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / n)) : 0;
-  return Math.hypot(a[0] + dx * u - x, a[1] + dy * u - y) <= r;
+const near = ([x, y], ink, r) => ink.some(({ line, x0, y0, x1, y1 }) => x > x0 - r && x < x1 + r && y > y0 - r && y < y1 + r && line.some((b, i) => {
+  const a = line[i - 1] || b, dx = b[0] - a[0], dy = b[1] - a[1], n = dx * dx + dy * dy;
+  const u = n ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / n)) : 0, p = a[0] + dx * u - x, q = a[1] + dy * u - y;
+  return p * p + q * q <= r * r;
 }));
 const box = ls => { const p = ls.flat(), x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)]; };
 
@@ -41,18 +39,20 @@ export function judge(model, ink, guided, reach = 15) {
   }
   // Část čar se jede dvakrát (nožička u a, d, u). Samotné pokrytí by ji přehlédlo, proto i délka.
   // Ke kterému tahu předlohy patří každý napsaný tah (podle místa a délky)
-  const owner = mine.map(m => model.reduce((a, l) => gap(m, l) + Math.abs(size(m) - size(l)) / 2 < gap(m, a) + Math.abs(size(m) - size(a)) / 2 ? l : a));
+  const facts = l => { const [x, y, w, h] = box([l]); return { line: l, len: size(l), mx: x + w / 2, my: y + h / 2, x0: x, y0: y, x1: x + w, y1: y + h }; };
+  const M = model.map(facts), I = mine.map(facts), gap = (a, b) => Math.hypot(a.mx - b.mx, a.my - b.my), far = (m, l) => gap(m, l) + Math.abs(m.len - l.len) / 2;
+  const owner = I.map(m => M.reduce((a, l) => far(m, l) < far(m, a) ? l : a));
   let hit = 0, all = 0, whole = total(mine) > total(model) * .83;
-  for (const l of model) {
-    const pts = samples(l);
-    if (size(l) < 40) {                                // tečka, háček, čárka: chce vlastní tah na svém místě
-      const ok = mine.some((m, j) => owner[j] === l && size(m) < 110 && gap(m, l) < (guided ? 28 : 36));
+  for (const l of M) {
+    const pts = samples(l.line);
+    if (l.len < 40) {                                // tečka, háček, čárka: chce vlastní tah na svém místě
+      const ok = I.some((m, j) => owner[j] === l && m.len < 110 && gap(m, l) < (guided ? 28 : 36));
       all += pts.length; if (ok) hit += pts.length; else whole = false;
       continue;
     }
-    const ok = pts.filter(p => near(p, mine, r)).length;
+    const ok = pts.filter(p => near(p, I, r)).length;
     hit += ok; all += pts.length;
-    if (ok / pts.length < (guided ? .93 : .88) || !pts.slice(-2).some(p => near(p, mine, r * 1.2))) whole = false;
+    if (ok / pts.length < (guided ? .93 : .88) || !pts.slice(-2).some(p => near(p, I, r * 1.2))) whole = false;
   }
   return { share: hit / all, whole };
 }

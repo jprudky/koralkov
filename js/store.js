@@ -96,11 +96,20 @@ function stored() {
 /** Postup právě zvoleného světa. */
 export const state = load();
 export const pre = () => state.settings.world === 'pre';
+let soon = 0;
 export function save() {
+  clearTimeout(soon); soon = 0;
   if (!state.settings.world) return;                                 // ještě se neví, kdo hraje
   Object.assign(app, only(state.settings, SHARED));
   if (trial.on) { sandbox[slot()] = JSON.stringify(state); return; }
   write(APP, app); write(slot(), state);
+}
+/** Uloží, až bude chvilka klid: zápis při kreslení by zdržoval ruku. */
+export function saveSoon() { clearTimeout(soon); soon = setTimeout(save, 1500); }
+if (typeof addEventListener === 'function') {
+  const flush = () => { if (soon) save(); };
+  addEventListener('pagehide', flush);
+  globalThis.document?.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 }
 /** Přepne mezi školou a školkou: uloží jednu a načte druhou. */
 export function enterWorld(w) {

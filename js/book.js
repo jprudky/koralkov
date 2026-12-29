@@ -1,6 +1,6 @@
 // Písmena, slova, věty, dráčkovy knížky s vlastním rukopisem a vtipy.
 import { el } from './beads.js';
-import { state, save, pre, clock } from './store.js';
+import { state, save, saveSoon, pre, clock } from './store.js';
 import { dayKey } from './day.js';
 import { t, langId } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
@@ -44,12 +44,12 @@ export function desk(rounds, done, again) {
   const s = stage(rounds.length, `<button class="round" data-x="clear">${t.w.clear}</button><button class="round" data-x="path"></button><button class="big" data-x="next" hidden>${t.next}</button>`);
   s.v.classList.add('slate');
   const ink = s.$('.ink'), next = s.$('[data-x=next]'), toggle = s.$('[data-x=path]'), flyer = s.flyer;
-  let i = 0, g, w, h, k = 1, ox = 0, oy = 0, lines = [], raw = [], total = 1, mine = [], quiet = 0, ready = false, demo = 0, last, width = 10, hue = 0;
+  let soon = 0, i = 0, g, w, h, k = 1, ox = 0, oy = 0, lines = [], raw = [], total = 1, mine = [], quiet = 0, ready = false, demo = 0, last, width = 10, hue = 0;
 
   const guided = () => rounds[i].guide === 'own' ? state.settings.path : rounds[i].guide;
   const perch = () => { flyer.classList.add('left', 'perch'); flyer.style.transform = `translate(${w - flyer.offsetWidth - 6}px,4px)`; };
   const setup = () => {
-    cancelAnimationFrame(demo);
+    cancelAnimationFrame(demo); s.measure();
     ({ g, w, h } = surface(ink));
     const G = surface(s.$('.guide')).g, m = layout(rounds[i].text, style()), top = Math.min(62, h * .16);
     k = Math.min((h - top - 8) / 186, (w - 36) / m.w, 3.4);
@@ -103,7 +103,7 @@ export function desk(rounds, done, again) {
     // Kdo píše po svém, nesmí uvíznout: po delší pauze se dá potichu pokračovat.
     quiet = setTimeout(() => { if (!s.gone() && !ready && verdict().share > .6) next.hidden = false; }, 7000);
   };
-  const hold = () => { clearTimeout(quiet); };
+  const hold = () => { clearTimeout(quiet); clearTimeout(soon); };
   track(ink, {
     start(x, y) { hold(); cancelAnimationFrame(demo); perch(); last = [x, y]; g.fillStyle = `hsl(${hue} 72% 42%)`; g.beginPath(); g.arc(x, y, width / 2, 0, 7); g.fill(); },
     move(x, y, d) {
@@ -115,14 +115,16 @@ export function desk(rounds, done, again) {
       const step = Math.max(1, Math.floor(pts.length * 6 * k / Math.max(length(pts), 1))), thin = pts.filter((_, j) => j % step === 0 || j === pts.length - 1);
       if (thin.length === 1) thin.push([thin[0][0] + 1, thin[0][1]]);     // tečka
       mine.push(thin.map(([x, y]) => [Math.round((x - ox) / k), Math.round((y - oy) / k)]));
-      raw.push(pts.map(([x, y]) => [(x - ox) / k, (y - oy) / k]));
-      tone(mine.length + 2, .08); save();
-      if (!ready) s.effort(Math.min(.9, verdict().share));
-      hold(); quiet = setTimeout(review, guided() ? 650 : 1200);      // další tah oslavu odloží
+      // Na posouzení stačí bod po 2,5 jednotky písma; tužka jich posílá mnohem víc.
+      let far = null;
+      raw.push(pts.map(([x, y]) => [(x - ox) / k, (y - oy) / k]).filter((p, j, a) => { if (j && j < a.length - 1 && Math.hypot(p[0] - far[0], p[1] - far[1]) < 2.5) return false; far = p; return true; }));
+      tone(mine.length + 2, .08); saveSoon();
+      hold(); if (!ready) soon = setTimeout(() => { if (!s.gone()) s.effort(Math.min(.9, verdict().share)); }, 160);
+      quiet = setTimeout(review, guided() ? 650 : 1200);      // další tah oslavu odloží
     },
   });
   const ro = new ResizeObserver(() => { if (!s.gone() && (ink.clientWidth !== w || ink.clientHeight !== h)) { setup(); demonstrate(false); } });
-  const quit = to => { hold(); cancelAnimationFrame(demo); ro.disconnect(); hush(); to(); };
+  const quit = to => { hold(); cancelAnimationFrame(demo); ro.disconnect(); save(); hush(); to(); };
   s.v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
     if (x === 'home') quit(home);

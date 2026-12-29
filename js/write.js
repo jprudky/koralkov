@@ -1,6 +1,6 @@
 // Dráček píše: rozcvička paže, plynulé tahy, ohňostroj z vlastních čar a šatník.
 import { el, barHTML } from './beads.js';
-import { state, save, earn } from './store.js';
+import { state, save, saveSoon, earn } from './store.js';
 import { t } from './i18n/index.js';
 import { tone, fanfare, fx, speak, hush } from './audio.js';
 import { GIFTS, headSVG, flyerSVG } from './dragon.js';
@@ -40,18 +40,27 @@ export function stage(steps, buttons) {
     <div class="air"><canvas class="guide"></canvas><canvas class="ink"></canvas><div class="flyer">${flyerSVG(state.worn)}</div><div class="effort"></div></div>
     <div class="btns">${buttons}</div>`);
   v.dataset.g = 'fly';
-  const $ = s => v.querySelector(s), flyer = $('.flyer');
+  const $ = s => v.querySelector(s), flyer = $('.flyer'), gauge = $('.effort');
+  let size = null, lit = -1;                                  // rozměry a ukazatel se mění málokdy, tak se při kreslení neměří ani nepřekreslují
   return {
     v, $, flyer, air: $('.air'),
     say: text => { $('.say').textContent = text; speak(text); },
     step: (i, n) => { $('.steps').innerHTML = Array.from({ length: n }, (_, j) => `<span class="bead ${j < i ? '' : 'todo'}"></span>`).join(''); $('.steps').setAttribute('aria-label', t.stepAria(i + 1, n)); },
-    effort: share => { $('.effort').innerHTML = barHTML(10); $('.effort').querySelectorAll('.bead').forEach((b, i) => b.classList.toggle('todo', i >= Math.floor(share * 10 + .001))); },
+    effort: share => {
+      const n = Math.floor(share * 10 + .001);
+      if (n === lit) return;
+      if (lit < 0) gauge.innerHTML = barHTML(10);
+      lit = n; gauge.querySelectorAll('.bead').forEach((b, i) => b.classList.toggle('todo', i >= n));
+    },
+    /** Nové rozměry plochy. */
+    measure: () => { size = null; },
     /** Drak letí k bodu; natočí se podle směru. */
     fly(x, y, dx = 1) {
-      const w = flyer.offsetWidth, W = flyer.parentNode.clientWidth;
+      size ||= { w: flyer.offsetWidth, h: flyer.offsetHeight, W: flyer.parentNode.clientWidth };
+      const { w, W } = size;
       if (Math.abs(dx) > .6) flyer.classList.toggle('left', dx < 0);
       const X = Math.max(-w * .1, Math.min(W - w * .9, x + (flyer.classList.contains('left') ? -w * .12 : -w * .88)));
-      flyer.style.transform = `translate(${X}px,${y - flyer.offsetHeight * 1.02}px)`;
+      flyer.style.transform = `translate(${X}px,${y - size.h * 1.02}px)`;
     },
     gone: () => !v.isConnected,
   };
@@ -67,7 +76,7 @@ export function warmup() {
     cancelAnimationFrame(raf);
     const [shape, share, ms] = WARM[i], { g, w, h } = surface(s.$('.ink')), [path] = place(shape, w, h, share), L = length(path);
     const open = shape === 'waves' || shape === 'loops';
-    s.step(i, WARM.length); s.effort(0); s.say(t.w.arms[i]);
+    s.measure(); s.step(i, WARM.length); s.effort(0); s.say(t.w.arms[i]);
     let t0 = 0, lap = 0, at = 0, n = 0;
     const frame = now => {
       if (s.gone()) return;
@@ -108,10 +117,10 @@ export function strokes(small) {
   const s = stage(plan.length, `<button class="round" data-x="clear">${t.w.clear}</button><button class="big" data-x="next" hidden>${t.next}</button>`);
   const ink = s.$('.ink'), next = s.$('[data-x=next]');
   let i = 0, g, w, h, lines = [], goal = 1, done = 0, left = new Set(), points = [], demo = 0, ready = false, keep = [];
-  let spot, gap = 0, n = 0, since = 0, lastMove = 0, lastNote = 0;
+  let spot, back = [0, 0], cheer = 0, gap = 0, n = 0, since = 0, lastMove = 0, lastNote = 0;
 
   const setup = () => {
-    cancelAnimationFrame(demo);
+    cancelAnimationFrame(demo); clearTimeout(cheer); s.measure();
     ({ g, w, h } = surface(ink));
     const G = surface(s.$('.guide')).g, name = plan[i];
     lines = name === 'free' ? [] : place(name, w, h, .82);
@@ -147,10 +156,15 @@ export function strokes(small) {
     // Nejde o přesnost: stačí zhruba projet tvar, nebo se prostě dost nahýbat.
     const share = Math.max(Math.min(done / goal, seen / .75), done / goal / 2);
     s.effort(Math.min(1, share));
-    if (share >= 1 && !ready && lifted) { ready = true; next.hidden = false; fanfare(); react(s.flyer.firstChild); s.say(random(t.w.praise)); }
+    if (share >= 1 && !ready && lifted) {
+      ready = true; next.hidden = false;
+      // Oslava počká na klid. Kdo kreslí dál, toho nevyruší.
+      cheer = setTimeout(party, 500);
+    }
   };
+  const party = () => { cheer = 0; if (s.gone()) return; fanfare(); react(s.flyer.firstChild); s.say(random(t.w.praise)); };
   track(ink, {
-    start(x, y) { cancelAnimationFrame(demo); spot = [x, y]; gap = 0; since = lastMove = performance.now(); s.fly(x, y, 0); bead(g, x, y, 7, R); },
+    start(x, y) { cancelAnimationFrame(demo); if (cheer) { clearTimeout(cheer); cheer = null; } spot = back = [x, y]; gap = 0; since = lastMove = performance.now(); s.fly(x, y, 0); bead(g, x, y, 7, R); },
     move(x, y, d) {
       const now = performance.now();
       if (now - lastMove > 320) since = now;
@@ -160,15 +174,17 @@ export function strokes(small) {
       for (gap += d; gap >= R * 1.8; gap -= R * 1.8) { const k = 1 - (gap - R * 1.8) / d; bead(g, px + (x - px) * k, py + (y - py) * k, flow ? Math.floor(n++ / 4) : 7, R); }
       if (flow && now - lastNote > 130) { lastNote = now; tone(Math.round((1 - y / h) * 12) + 2, .1); }
       for (const j of left) if (Math.hypot(points[j][0] - x, points[j][1] - y) < (small ? 42 : 72)) left.delete(j);
-      s.fly(x, y, x - px); spot = [x, y]; done += d; progress();
+      spot = [x, y]; done += d;
     },
-    end(pts) { if (pts.length > 4) keep.push(pts.filter((_, j) => j % Math.ceil(pts.length / 70) === 0).map(([x, y]) => [x / w, y / w])); save(); progress(true); },
+    frame() { s.fly(spot[0], spot[1], spot[0] - back[0]); back = spot; progress(); },
+    end(pts) { if (pts.length > 4) keep.push(pts.filter((_, j) => j % Math.ceil(pts.length / 70) === 0).map(([x, y]) => [x / w, y / w])); saveSoon(); progress(true); if (ready && cheer === null) cheer = setTimeout(party, 500); },
   });
   const ro = new ResizeObserver(() => { if (!s.gone() && (ink.clientWidth !== w || ink.clientHeight !== h)) { setup(); demonstrate(); } });
   s.v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
     if (!x) return;
-    if (x === 'home') { cancelAnimationFrame(demo); ro.disconnect(); hush(); goHome(); }
+    clearTimeout(cheer); cheer = 0;
+    if (x === 'home') { cancelAnimationFrame(demo); ro.disconnect(); save(); hush(); goHome(); }
     else if (x === 'again') demonstrate();
     else if (x === 'clear') g.clearRect(0, 0, w, h);
     else {
