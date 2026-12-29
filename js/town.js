@@ -9,6 +9,7 @@ import { trialBar } from './trial.js';
 import { react, burst } from './antics.js';
 import { show, home } from './write.js';
 import { artSVG } from './tales/index.js';
+import { machineSVG } from './robot/machines.js';
 import { POTS, SHOP, dreams, isBig, GIVE, scoop, settle, wait, buy, options, wish, owned, closed, pour } from './purse.js';
 
 const ICON = { spend: 'basket', save: 'treehouse', give: 'heart' };
@@ -35,16 +36,19 @@ const TICK = '<svg class="came" viewBox="0 0 34 34" aria-hidden="true"><path d="
 
 /* ---------- Městečko ---------- */
 let placing = null;
-export function town() {
+/** Věc z obchodu, nebo stroj z dílny v barvách, které mu dítě dalo. */
+const thing = it => it.c ? machineSVG(it.id, it.c) : artSVG(it.id);
+export function town(hold) {
+  if (Number.isInteger(hold)) placing = hold;
   const v = page('town', `${trialBar()}<h2>${t.m.title}</h2><div class="village"><div class="plot"></div></div><div class="shed"></div><div class="potbar"></div>`, home);
   const $ = q => v.querySelector(q);
   const draw = () => {
     const items = state.town, taken = new Set(items.filter(x => x.at !== null).map(x => x.at)), stored = items.filter(x => x.at === null);
     $('.plot').innerHTML = `<div class="lane"></div>${SPOTS.map(([x, y], i) => taken.has(i) || placing === null ? '' : `<button class="spot" data-spot="${i}" aria-label="${i + 1}" style="left:${x}%;top:${y}%"></button>`).join('')}
-      ${items.map((it, k) => it.at === null ? '' : `<button class="thing ${isBig(it.id) ? 'large' : ''}" data-thing="${k}" style="left:${SPOTS[it.at][0]}%;top:${SPOTS[it.at][1]}%;z-index:${SPOTS[it.at][1]}">${artSVG(it.id)}</button>`).join('')}
+      ${items.map((it, k) => it.at === null ? '' : `<button class="thing ${isBig(it.id) ? 'large' : ''}" data-thing="${k}" style="left:${SPOTS[it.at][0]}%;top:${SPOTS[it.at][1]}%;z-index:${SPOTS[it.at][1]}">${thing(it)}</button>`).join('')}
       ${homes()}<div class="host">${flyerSVG(state.worn)}</div>
       ${placing !== null || items.length || state.given ? '' : `<p class="hintbox">${t.m.empty}</p>`}${placing === null ? '' : `<p class="hintbox">${t.m.place}</p>`}`;
-    $('.shed').innerHTML = stored.length && placing === null ? `<span>${t.m.shed}</span>${items.map((it, k) => it.at === null ? `<button data-thing="${k}">${artSVG(it.id)}</button>` : '').join('')}` : '';
+    $('.shed').innerHTML = stored.length && placing === null ? `<span>${t.m.shed}</span>${items.map((it, k) => it.at === null ? `<button data-thing="${k}">${thing(it)}</button>` : '').join('')}` : '';
     $('.potbar').innerHTML = (purse().fresh ? `<button class="big share" data-go="share">${t.m.share} <b>${purse().fresh}</b></button>` : '') +
       POTS.map(p => `<button class="pot ${p}" data-go="${p}">${artSVG(p === 'save' && state.dream ? state.dream : ICON[p])}<span>${{ spend: t.m.shop, save: t.m.dream, give: t.m.help }[p]}</span><b>${purse()[p]}</b></button>`).join('');
   };

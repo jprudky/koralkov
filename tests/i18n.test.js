@@ -24,7 +24,7 @@ test('předčítaný text nemá číslice ani díry', () => {
   for (const id in langs) {
     setLang(id);
     for (let a = 1; a <= 10; a++) for (let b = 1; b <= 10; b++)
-      for (const x of [t.correct(t.spoken.mul(a, b), a * b), t.spoken.add(a, b) + '.', t.spoken.sub(a, b) + '.', t.mulStart(a, b), t.turned(a, b)]) {
+      for (const x of [t.correct(t.spoken.mul(a, b), a * b), t.spoken.add(a, b) + '.', t.spoken.sub(a, b) + '.', t.k.step(t.k.is(t.spoken.mul(a, b), a * b), t.spoken.mul(a, b)), t.k.stake(a % 3)]) {
         const s = readable(Array.isArray(x) ? x[1] : x);
         assert.doesNotMatch(s, /\d|undefined|NaN/, s);
       }

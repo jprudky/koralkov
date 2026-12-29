@@ -436,6 +436,45 @@ h1,h2,p{margin:0}
 .shop .hint:empty{display:none}
 @media(max-height:600px) and (max-width:640px){.help .ware{width:84px;padding:8px;border-radius:22px}.help.money{gap:8px}.money .bubble{font-size:18px}}
 @media(max-height:500px) and (min-width:600px){.help .ware,.money.shop .have .row5{--b:12px}.help.money{gap:6px}.help .ware{width:70px}.crowd{padding:8px 16px}.crowd .art{width:80px}}
+/* ---------- Stavění podle příkladu ---------- */
+.bench{display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;min-height:0;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 10px;background:#2a1b4a12;--b:11px}
+.tools button{background:#fff;color:var(--ink);border-radius:18px;min-height:52px;padding:4px 14px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tools .bead:only-of-type{--b:20px}.tools .fin{background:var(--gold)}.tools .stick{padding:4px 12px}
+.four button{font-size:clamp(22px,3vw,30px);padding:4px 20px}.four .yes{background:#bfeccb}.four button:disabled:not(.yes){opacity:.35}
+.pile2.lay{min-width:calc(var(--b)*4);min-height:calc(var(--b)*4);border:3px dashed #2a1b4a38;border-radius:16px;padding:4px;justify-content:center}
+.eater{background:none}button.row{background:none;padding:0;color:inherit}
+.play .stake{grid-area:mat;place-self:start end;margin:12px;z-index:4;pointer-events:none}
+.stake{display:flex;gap:4px;--b:22px;background:#fff;border-radius:16px;padding:5px 9px}.stake .bead.todo{opacity:.35}
+.building .pad{opacity:.3;pointer-events:none}
+.think p{font-size:24px;line-height:1.35;font-weight:700;max-width:22em}.think p:empty{display:none}.think .round{background:#fff}
+@media (orientation:portrait),(max-width:760px){.building .pad{display:none}}
+.jokebook{display:grid;gap:12px}.jokebook button{background:#fff;color:var(--ink);border-radius:22px;padding:14px 20px;text-align:left;display:grid;gap:8px;font-size:21px;line-height:1.35}.jokebook span{color:#a82052;font-weight:700}
+/* ---------- Robotova dílna ---------- */
+.game.wide{grid-column:1/-1;grid-row:auto;grid-template-rows:none;--field:#34495e;--on:#fff;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.game.wide i .art{width:84px;display:block}.game.wide>div:nth-child(2){flex:1 1 220px}.game.wide p{font-size:17px;line-height:1.3}
+.game.wide .levels{flex:3 1 420px;grid-template-columns:repeat(4,minmax(0,1fr))}.game.wide .levels button{justify-content:center;text-align:center;padding:6px 8px}
+.robot{background:#34495e;color:#fff;min-height:100svh;padding:14px max(16px,calc(50vw - 480px)) 20px;display:grid;gap:14px;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.robot .top,.robot .btns{grid-area:auto}.robot .btns{min-height:64px}
+.sheet{background:#fdf8e4;color:var(--ink);border-radius:8px 26px 26px 26px;padding:16px 24px;font-size:clamp(22px,3.200vw,30px);line-height:1.4;font-weight:600;min-height:3.2em;display:grid;align-content:center;gap:6px}
+.sheet ol{margin:0;padding-left:1.4em}.sheet li.now{background:var(--gold);border-radius:8px}
+.robot .hint{min-height:1.4em;font-size:20px;text-align:center}
+.floor{display:grid;place-items:center;min-height:0}
+.robot.machine .floor{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+.stand{position:relative;width:min(100%,46svh);aspect-ratio:1;background:#8fdcea;border-radius:28px}.stand>.art,.shade,.shade .art{position:absolute;inset:0;width:100%;height:100%}.shade{filter:brightness(0);opacity:.09}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,46svh)}.pieces button{background:#fff;border-radius:22px;padding:8px;aspect-ratio:1}.pieces .art{width:100%;height:100%}.pieces button:disabled{opacity:.25}
+.grid{position:relative;display:grid;grid-template-columns:repeat(var(--w),1fr);width:min(100%,56svh);aspect-ratio:var(--w)/var(--h);background:#22313f;border-radius:14px;padding:0}
+.grid button{border:2px solid #22313f;background:#cfdbe4;border-radius:12px;min-width:0}.grid button:nth-of-type(even){background:#dfe8ee}.grid .goal{background:var(--gold)!important}
+.rover{position:absolute;width:20%;height:20%;transition:left .38s,top .38s;pointer-events:none;padding:2px}.rover .art{width:100%;height:100%}
+.robot .nums{flex-wrap:wrap}.robot .nums button,.lines button{color:var(--ink)}.robot .yes{background:var(--gold)}
+.lines{display:grid;gap:12px;width:100%;max-width:640px}.lines button{background:#fff;border-radius:20px;min-height:64px;padding:8px 20px;font-size:23px;font-weight:700}
+.pause .floor{opacity:.35;pointer-events:none}.cheer.machine .art{width:min(56vw,30svh);background:#8fdcea;border-radius:28px}
+@media(max-width:640px){.game.wide .levels{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}.robot{gap:10px;padding:10px 12px 14px}.sheet{padding:12px 16px;font-size:21px}
+.robot.machine .floor{grid-template-columns:minmax(0,1fr);gap:10px;grid-template-rows:minmax(0,1.2fr) auto}.stand{width:min(62vw,28svh)}.pieces{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px}.pieces button{border-radius:16px;padding:5px}
+.robot .stake{--b:16px}.robot .hint{font-size:18px}.grid{width:min(100%,44svh)}.tools button{min-height:48px;font-size:17px;padding:4px 10px}.tools{gap:6px;padding:6px;--b:9px}.think p{font-size:20px}.play .stake{--b:17px;margin:8px}}
+@media(max-height:500px) and (min-width:600px){.robot{padding-top:8px;gap:8px}.sheet{padding:8px 18px;font-size:20px;min-height:0}.robot .btns{min-height:52px}.stand{width:42svh}.pieces{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.grid{width:54svh}.robot.program{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto}.robot.program .top{grid-column:1/-1}.robot.program .floor{grid-row:2/5;grid-column:2;width:54svh}.lines{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}}
+@media(min-width:900px){.robot.program{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px 22px}.robot.program .top{grid-column:1/-1}.robot.program .floor{grid-row:2/5;grid-column:2;width:min(46vw,74svh)}.robot.program .grid{width:100%}}
+@media(max-width:640px) and (max-height:600px){.grid{width:33svh}.program .sheet{font-size:17px;padding:8px 14px}.robot.diary .sheet{font-size:18px}.lines{gap:8px}.lines button{min-height:52px;font-size:19px}.robot{gap:8px}.robot .btns{min-height:0}.stand{width:24svh}}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}
@@ -463,7 +502,8 @@ h1,h2,p{margin:0}
 @media (orientation:landscape) and (max-height:760px) and (min-width:761px){
   .game{padding-top:12px;gap:7px}.game h2{font-size:25px}.game>p{font-size:16px}.levels{gap:6px}.levels button{min-height:46px}
   .treasure{min-height:48px;padding:6px 24px 8px;--b:4.6px;flex-wrap:nowrap}.treasure .go,.treasure .hoard{min-height:50px}
-  .hero{min-height:210px}
+  .hero{min-height:186px}
+  .game{padding-bottom:12px}.game.wide{padding-top:8px;padding-bottom:8px}.game.wide i .art{width:58px}.game.wide>div:nth-child(2) p:not(.garage){display:none}
 }
 
 /* iPad na výšku a telefon: klávesnice dole */

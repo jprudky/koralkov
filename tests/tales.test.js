@@ -7,9 +7,9 @@ import { layout, supports, alphabet } from '../js/glyphs.js';
 test('každý jazyk má stejně slov, vět, knížek a vtipů', () => {
   assert.deepEqual(Object.keys(tales), Object.keys(langs));
   for (const [id, x] of Object.entries(tales)) {
-    assert.equal(x.words.length, 16, id); assert.equal(x.sentences.length, 8, id); assert.equal(x.jokes.length, 10, id); assert.equal(x.stories.length, SCENES.length, id);
+    assert.equal(x.words.length, 16, id); assert.equal(x.sentences.length, 8, id); assert.equal(x.jokes.length, 25, id); assert.equal(x.stories.length, SCENES.length, id);
     x.jokes.forEach(j => assert.equal(j.length, 2));
-    assert.equal(x.unicornJokes.length, 10, id); x.unicornJokes.forEach(j => { assert.equal(j.length, 2); assert.doesNotMatch(j.join(' '), /dra[kč]|dragon|drach|дракон/i); });
+    assert.equal(x.unicornJokes.length, 16, id); x.unicornJokes.forEach(j => { assert.equal(j.length, 2); assert.doesNotMatch(j.join(' '), /dra[kč]|dragon|drach|дракон/i); });
     x.stories.forEach(([name, pages]) => { assert.ok(name); assert.equal(pages.length, 5); pages.forEach(p => assert.match(p, /^[^{}]*\{[^{} ]+\}[^{}]*$/, p)); });
   }
   for (const s of SCENES) for (const [pic] of s.pages) assert.ok(ART[pic], pic);

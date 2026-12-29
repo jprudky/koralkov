@@ -5,7 +5,7 @@ import { t } from './i18n/index.js';
 import { tone, fx, tell, hush } from './audio.js';
 import { calm, react, burst } from './antics.js';
 import { artSVG } from './tales/index.js';
-import { nextJoke } from './book.js';
+import { folkJoke } from './book.js';
 import { FRIENDS, granted } from './purse.js';
 
 // Domky stojí v mezerách mezi místy na věci: [kresba domku, zleva, shora]
@@ -92,7 +92,7 @@ export function live(village, host) {
   async function joke(f) {
     if (busy === 'joke' || still) return;
     busy = 'joke';
-    const [ask, punch] = nextJoke(), friend = who[f].node;
+    const [ask, punch] = folkJoke(), friend = who[f].node;
     const part = (text, cls) => new Promise(done => {
       const least = 1500 + text.length * 55, from = Date.now(); let over = false;
       const end = () => { if (!over) { over = true; skip = null; done(); } };

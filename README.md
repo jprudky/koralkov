@@ -42,6 +42,19 @@ Vynechaný den nic nebere a příběh počká. Hra nepočítá dny v řadě. Po 
 
 Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů (a dalších 10, které vypráví jednorožec) v každém jazyce (`js/tales/`), potom se opakuje. Pravidla dne jsou v `js/day.js`.
 
+## Počítání a chyby
+
+- Dítě staví úlohu podle příkladu samo (počet, tyčinku i to, kdy je hotovo). Bez přečtení příkladu se dál nedostane.
+- Druhá úroveň násobení: jeden obdélník a jeho dva příklady.
+- Bez pomoci jsou za úlohu dva korálky, s radou nebo po chybě jeden, po společném počítání žádný.
+- Chyba výsledek neprozradí: nový pokus → první krok (`firstStep`) → korálky → počítání bez posledního čísla. Úloha se vrátí na konec kola.
+- Tři úlohy za sebou bez pomoci ukončí kolo dřív a zbytek se připíše. Čistá kola zvedají obtížnost (`state.sharp`).
+- Nový vtip je odměna za dokončenou věc, slyšené vtipy jsou v Knize vtipů.
+
+## Robotova dílna
+
+Čtení s porozuměním (`js/robot/`): **Stroj** se staví podle psaného návodu a pak patří do městečka, **Program** (kam robot dojede), **Zakázka** (slovní úlohy), **Deník** (krátké texty o strojích). Zadání skládá `plan.js`, texty jsou v souboru každého jazyka. Předčítání je pomoc za jeden korálek.
+
 ## Městečko
 
 Nové korálky se kromě pokladu připíšou i do peněženky městečka (`js/purse.js`, obrazovky `js/town.js`). Dítě je rozdělí do tří hrnečků: utratit, ušetřit, darovat. Utrácení nikdy nezmenší poklad.

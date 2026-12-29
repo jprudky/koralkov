@@ -7,6 +7,10 @@ const fresh = () => ({
   gold: 0,     // zlaté korálky v pokladu
   stats: {},   // { sub: { n, first } }
   misses: {},  // { "sub:34:8": počet chyb }
+  sharp: {},   // { sub2: kolik kol po sobě bez pomoci }
+  told: {},    // kolik vtipů z řady už zaznělo: { jokescs: 4 }
+  folk: '',    // den, kdy kamarádi v městečku řekli nový vtip
+  built: 0,    // kolik strojů je z robotovy dílny
   retry: {},   // { "sub2": [[34, 8]] } – úlohy, které se mají vrátit
   fly: 0,      // kolik metrů ruka nakreslila
   got: [],     // dárky pro draka

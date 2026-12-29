@@ -1,5 +1,5 @@
 import { games } from './games/index.js';
-import { makeRound, ROUND } from './tasks.js';
+import { makeRound, firstStep } from './tasks.js';
 import { state, save, reset, earn, pre, enterWorld, trial, setTrial } from './store.js';
 import { el, barHTML, goldHTML, digitsHTML } from './beads.js';
 import { dragonSVG, headSVG, flyerSVG, setHero, hero } from './dragon.js';
@@ -8,13 +8,14 @@ import { tone, fanfare, speak, hush, findVoice, trySound, trySpeech } from './au
 import { react, peek } from './antics.js';
 import { paper } from './ink.js';
 import { setup, wardrobe, metres, claim } from './write.js';
-import { loosen, letters, stories } from './book.js';
+import { loosen, letters, stories, joke } from './book.js';
 import { artSVG } from './tales/index.js';
 import { tiles, preClick } from './pre.js';
 import { tag, fillTag, hello, naming } from './name.js';
 import { setupQuest, banner, questClick, asleep, rest, townButton } from './quest.js';
 import { trialBar, trialClick, startTrial } from './trial.js';
 import { town } from './town.js';
+import { robotCard, robotClick } from './robot/room.js';
 import { guides, TOPICS, topicName } from './guide/index.js';
 
 const app = document.getElementById('app');
@@ -73,13 +74,14 @@ function home() {
       <div class="game" data-g="fly"><h2>${t.w.name}</h2><p>${t.w.about}</p>
         <div class="range"><span>${t.w.flown} ${metres(state.fly)}</span><div><button data-w="3">${t.w.closet}</button></div></div>
         <div class="levels">${t.w.levels.map((l, i) => `<button data-w="${i}">${l}</button>`).join('')}</div></div>
+      ${robotCard()}
     </section>`}`);
   fillTag(v);
   v.onclick = e => {
     const world = e.target.closest('[data-world]')?.dataset.world;
     if (world) { enterWorld(world); enter(); home(); return; }
     if (e.target.closest('[data-name]')) { if (!hello()) naming(); else react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v), 'hop'); return; }
-    if (preClick(e) || questClick(e)) return;
+    if (preClick(e) || questClick(e) || robotClick(e)) return;
     const w = e.target.closest('[data-w]');
     if (w) { [loosen, letters, stories, wardrobe][+w.dataset.w](); return; }
     if (e.target.closest('[data-head]')) { react(v.querySelector('[data-head] .dragon') || $('.hero > .dragon', v)); hello(); return; }
@@ -106,13 +108,15 @@ function home() {
 /* ---------- Kolo pěti úloh ---------- */
 function play(game, level, after) {
   const key = game.id + level;
-  const round = makeRound(game, level, { ...state.settings, max: state.settings.max[game.id] }, state.retry[key]);
-  let i = 0, typed = '', first = true, busy = false, open = false, solved = false, turned = false, rig = null, a, b;
+  const round = makeRound(game, level, { ...state.settings, max: state.settings.max[game.id] }, state.retry[key], Math.random, state.sharp[key]);
+  const back = new Set();                                    // úlohy, které se po společném počítání vracejí na konec kola
+  let i = 0, typed = '', first = true, busy = false, open = false, solved = false, turned = false, veiled = false, rig = null, a, b;
+  let stake = 2, tries = 0, counted = 0, run = 0, gained = 0, clean = true, fast = false;   // stake = korálky, které teď úloha vynese
 
   const v = el('main', 'play', `
     <div class="top"><button class="round" data-home>${t.home}</button><div class="steps" role="img"></div><button class="round icon" data-write></button><button class="round icon" data-sound></button></div>
     <div class="eqrow"><button class="eq" aria-label="${t.readAria}"></button><p class="say" aria-live="polite"></p></div>
-    <div class="mat"></div>
+    <div class="mat"></div><div class="stake" role="img"></div>
     <div class="pad"><div class="paper"></div>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join('')}<button class="zero" data-d="0">0</button>
       <button class="del" aria-label="${t.del}"><svg viewBox="0 0 34 34"><path d="M11 7h17a2 2 0 012 2v16a2 2 0 01-2 2H11L3 17zM15 13l8 8M23 13l-8 8"/></svg></button>
       <button class="ok" aria-label="${t.ok}"><svg viewBox="0 0 34 34"><path d="M6 18l8 8L28 9"/></svg></button><button class="next">${t.next}</button></div>`);
@@ -129,12 +133,14 @@ function play(game, level, after) {
   };
   const shown = () => pair(game, a, b, turned);
   const problem = () => t.spoken[game.id](...shown());
-  const drawEq = () => { const [x, y] = shown(); eq.innerHTML = `${digitsHTML(x)} ${t.sign[game.id]} ${digitsHTML(y)} = <span class="ans">${typed ? digitsHTML(typed) : '?'}</span>`; };
+  const drawEq = () => { const [x, y] = veiled ? '??' : shown().map(digitsHTML); eq.innerHTML = `${x} ${t.sign[game.id]} ${y} = <span class="ans">${typed ? digitsHTML(typed) : '?'}</span>`; };
   const drawSteps = () => {
     const s = $('.steps', v);
-    s.innerHTML = Array.from({ length: ROUND }, (_, j) => `<span class="bead ${j < i + (solved ? 1 : 0) ? '' : 'todo'}"></span>`).join('');
-    s.setAttribute('aria-label', t.stepAria(i + 1, ROUND));
+    s.innerHTML = Array.from({ length: round.length }, (_, j) => `<span class="bead ${j < i + (solved ? 1 : 0) ? '' : 'todo'}"></span>`).join('');
+    s.setAttribute('aria-label', t.stepAria(i + 1, round.length));
   };
+  const setStake = n => { stake = n; const s = $('.stake', v); s.innerHTML = [0, 1].map(j => `<span class="bead ${j < n ? '' : 'todo'}"></span>`).join(''); s.setAttribute('aria-label', t.k.stake(n)); };
+  const slip = () => { if (stake > 1) setStake(1); };
   const drawSound = () => {
     const s = $('[data-sound]', v), on = state.settings.sound;
     s.innerHTML = `<svg viewBox="0 0 34 34"><path fill="currentColor" d="M4 13h6l8-7v22l-8-7H4z"/><path d="${on ? 'M23 12q4 5 0 10M27 8q7 9 0 18' : 'M23 13l8 8M31 13l-8 8'}"/></svg>`;
@@ -154,25 +160,36 @@ function play(game, level, after) {
     b.setAttribute('aria-label', on ? t.w.keys : t.w.write);
     boxes.reset();
   };
-  const setOpen = on => { open = on; pad.classList.toggle('off', !on); };
+  const setOpen = on => { open = on; v.classList.toggle('building', !on); };
   const clearMat = () => { rig?.off?.(); rig = null; mat.replaceChildren(); };
   const beads = () => {
     clearMat(); setOpen(false);
-    rig = game.mount({ mat, a, b, level, say, tone, turn: on => { turned = on; drawEq(); return shown(); }, ready: () => { if (!solved) setOpen(true); } });
+    rig = game.mount({ mat, a, b, level, say, tone, slip, write: (x, y) => pair(game, x, y).join(` ${t.sign[game.id]} `),
+      veil: on => { veiled = on; drawEq(); }, turn: on => { turned = on; drawEq(); }, ready: () => { if (!solved) setOpen(true); } });
   };
 
   function next() {
     [a, b] = round[i];
-    typed = ''; first = true; solved = turned = false; busy = false; boxes.clear();
+    typed = ''; first = true; solved = turned = veiled = false; busy = false; tries = counted = 0; boxes.clear(); setStake(back.has(i) ? 1 : 2);
     pad.classList.remove('done');
     drawEq(); drawSteps();
-    if (level < 3) { quiet = true; beads(); quiet = false; speak(problem(), spokenMsg); return; }
+    if (level < 3) { quiet = true; beads(); quiet = false; speak(...(veiled ? [] : [problem()]), spokenMsg); return; }
     clearMat(); setOpen(true);
-    say(t.headStart, false);
+    say(t.k.head, false);
     speak(problem());
-    const box = el('div', 'center', `<button class="big">${t.takeBeads}</button>`);
-    box.firstChild.onclick = beads;
+    const box = el('div', 'center think', `<p></p><button class="round tall">${t.k.hint}</button>`);
+    // Rada je první krok postupu. Korálky přijdou na řadu až po ní.
+    box.lastChild.onclick = () => { if (busy || solved) return; slip(); if (box.classList.contains('told')) { beads(); return; } advise(); };
     mat.append(box);
+  }
+  /** Napoví první krok, ne výsledek. */
+  function advise() {
+    const { p, m, r } = firstStep(game.id, a, b), id = game.id, x = id === 'mul';
+    const eqn = x ? pair(game, p, b) : [a, p], more = x ? pair(game, r, b) : null;
+    const text = t.k.step(`${eqn.join(` ${t.sign[id]} `)} = ${m}`, more ? more.join(` ${t.sign[id]} `) : `${t.sign[id]} ${r}`);
+    say([text, t.k.step(t.k.is(t.spoken[id](...eqn), m), more ? t.spoken[id](...more) : `${t.k.word[id]} ${r}`)]);
+    const box = $('.think', mat);
+    if (box) { box.classList.add('told'); box.firstChild.textContent = text; box.lastChild.textContent = t.takeBeads; }
   }
 
   async function check() {
@@ -187,7 +204,8 @@ function play(game, level, after) {
       state.retry[key] = q.slice(-12);
     }
     if (right) {
-      solved = true; earn(1);
+      solved = true; earn(stake); gained += stake;
+      if (stake === 2) run++; else { run = 0; clean = false; }
       if (state.settings.write) boxes.learn();
       save(); peek(mat);
       drawSteps(); fanfare();
@@ -195,26 +213,30 @@ function play(game, level, after) {
       pad.classList.add('done');
       return;
     }
-    first = false; save();
+    // Chyba nikdy neprozradí výsledek: nejdřív další pokus, pak rada, pak korálky a společné počítání bez posledního čísla.
+    first = false; tries++; slip(); save();
     tone(0, .25);
-    typed = ''; boxes.clear();
-    if (!rig) {
-      turned = false; quiet = true; beads(); quiet = false;
-      speak(t.notYetBeads, spokenMsg);
-      msg.textContent = `${t.notYetBeads} ${msg.textContent}`; drawEq(); return;
-    }
+    typed = ''; boxes.clear(); drawEq();
     busy = true; pad.classList.add('off');
-    say(t.notYetCount);
+    const free = () => { busy = false; pad.classList.remove('off'); };
+    if (tries < 3) {
+      if (tries === 1) say(t.k.retry); else advise();
+      await new Promise(r => setTimeout(r, tries * 1300));    // chvilka na přemýšlení, zběsilé hádání se nevyplatí
+      if (v.isConnected) free();
+      return;
+    }
+    if (!rig) { free(); beads(); return; }
+    counted++; setStake(0); say(t.k.together);
+    if (!back.has(i)) { round.push([a, b]); back.add(i).add(round.length - 1); drawSteps(); }
     const c = el('div', 'counter');
     await new Promise(r => setTimeout(r, 1500));
     if (!v.isConnected) return;
     mat.append(c);
     let step = 0;
-    await rig.count(n => { if (v.isConnected) { c.textContent = n; tone(step++ + 2); } });
+    await rig.count((n, last) => { if (v.isConnected) { c.textContent = last && counted < 2 ? '?' : n; tone(step++ + 2); } });
     if (!v.isConnected) return;
     await new Promise(r => setTimeout(r, 900));
-    c.remove(); busy = false; pad.classList.remove('off');
-    drawEq(); say(t.typeCount);
+    c.remove(); free(); say(t.k.last);
   }
 
   const type = d => {
@@ -223,7 +245,11 @@ function play(game, level, after) {
     tone(3, .05); drawEq();
   };
   const del = () => { if (!busy && !solved) { typed = state.settings.write ? '' : typed.slice(0, -1); boxes.clear(); drawEq(); } };
-  const forward = () => { if (!solved) return; if (++i < ROUND) next(); else leave(() => finish(game, level, after)); };
+  const forward = () => { if (!solved) return; 
+    if (run >= 3 && !back.size && i < round.length - 1) {       // kdo to umí, nemusí se nudit: zbytek kola dostane připsaný
+      const rest = 2 * (round.length - 1 - i); earn(rest); gained += rest; fast = true; i = round.length;
+    }
+    if (++i < round.length) next(); else leave(() => finish(game, level, after, { gained, clean, fast })); };
   const keys = e => {
     if (/^\d$/.test(e.key)) type(e.key);
     else if (e.key === 'Backspace') del();
@@ -240,7 +266,7 @@ function play(game, level, after) {
     else if (t.classList.contains('ok')) check();
     else forward();
   };
-  eq.onclick = () => speak(problem());
+  eq.onclick = () => { if (!veiled) speak(problem()); };
   $('[data-home]', v).onclick = () => leave(home);
   $('[data-sound]', v).onclick = () => { state.settings.sound = !state.settings.sound; save(); hush(); drawSound(); if (state.settings.sound) tone(5); };
   $('[data-write]', v).onclick = () => { state.settings.write = !state.settings.write; save(); if (!solved) typed = ''; drawWrite(); drawEq(); };
@@ -251,23 +277,24 @@ function play(game, level, after) {
 }
 
 /* ---------- Konec kola ---------- */
-function finish(game, level, after) {
+function finish(game, level, after, { gained, clean, fast }) {
   const key = game.id + level, isNew = !state.done[key], n = spine(game, level);
   state.done[key] = (state.done[key] || 0) + 1;
-  const gift = claim().at(-1);
+  state.sharp[key] = clean ? (state.sharp[key] || 0) + 1 : 0;
+  const gift = claim().at(-1); save();
   const full = spines().every(Boolean);
-  const tens = Math.floor(state.gold / 10) > Math.floor((state.gold - ROUND) / 10);
+  const tens = Math.floor(state.gold / 10) > Math.floor((state.gold - gained) / 10);
   const title = !isNew ? t.grew : full ? t.allSpines : t.newSpine;
-  const v = el('main', 'finish', `<h2>${title}</h2><div class="prize">${isNew ? barHTML(n) : goldHTML(ROUND)}</div>
+  const v = el('main', 'finish', `<h2>${title}</h2><div class="prize">${isNew ? barHTML(n) : goldHTML(gained)}</div>${fast ? `<p>${t.k.fast}</p>` : ''}
     <div class="sum"><span class="pile">${goldHTML(state.gold)}</span><span>${t.goldTotal(state.gold)}${tens ? `<br>${t.swapped}` : ''}</span></div>
     ${gift ? `<div class="gift">${headSVG(state.worn)}</div><p>${t.w.got(t.w.items[gift.id])}</p>` : ''}
-    <div class="btns">${after ? `<button class="big" data-x="after">${t.next}</button>` : `<button class="big" data-x="home">${t.toDragon}</button><button class="round" style="min-height:64px;border-radius:32px" data-x="again">${t.again}</button>`}</div>`);
+    <div class="btns">${after ? `<button class="big" data-x="after">${t.next}</button>` : `<button class="big" data-x="joke">${t.s.prize}</button><button class="round tall" data-x="home">${t.toDragon}</button><button class="round tall" data-x="again">${t.again}</button>`}</div>`);
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x;
-    if (x === 'after') after(); else if (x === 'home') home(); else if (x) play(game, level);
+    if (x === 'after') after(); else if (x === 'home') home(); else if (x === 'joke') joke(); else if (x) play(game, level);
   };
   show(v);
-  fanfare(); speak(title);
+  fanfare(); speak(title, ...(fast ? [t.k.fast] : []));
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
     v.querySelectorAll('.prize .bead').forEach((b, j) => b.animate([{ transform: 'translateY(-60vh)' }, { transform: 'translateY(0)' }], { duration: 520, delay: j * 90, easing: 'cubic-bezier(.3,1.35,.5,1)', fill: 'backwards' }));
 }

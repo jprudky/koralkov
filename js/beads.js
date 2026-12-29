@@ -30,7 +30,7 @@ export function fit(box, cols, rows, taken = () => 0) {
     const b = Math.min((box.clientWidth - 24) / c, (box.clientHeight - 24 - taken()) / r, 48);
     box.style.setProperty('--b', Math.max(7, b).toFixed(1) + 'px');
   };
-  apply();
+  apply(); box.refit = apply;
   const ro = new ResizeObserver(apply);
   ro.observe(box);
   return () => ro.disconnect();

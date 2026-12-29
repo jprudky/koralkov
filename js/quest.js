@@ -10,6 +10,7 @@ import { joke, serialPage, serialScene, take, tale } from './book.js';
 import { daily, trace } from './pre.js';
 import { naming } from './name.js';
 import { town, share, townButton } from './town.js';
+import { robotDaily, robotSVG } from './robot/room.js';
 import { artSVG, ART, RIDDLES } from './tales/index.js';
 import { today, weekKey, weekSum, lastWeek, monthSum, yearSum, revealed, surprise, bonus, PARTS, STEP, WEEK_GOAL, TILES } from './day.js';
 
@@ -57,7 +58,7 @@ export function rest() {
 export function quest() {
   const d = day();
   if (complete()) { home(); return; }
-  const kind = surprise(now()), icon = { math: `<span class="stairs">${[3, 5, 7].map(n => barHTML(n)).join('')}</span>`, write: artSVG(serialScene()[0]), extra: artSVG('gift') };
+  const kind = surprise(now(), !pre()), icon = { math: `<span class="stairs">${[3, 5, 7].map(n => barHTML(n)).join('')}</span>`, write: artSVG(serialScene()[0]), extra: kind === 'robot' ? robotSVG() : artSVG('gift') };
   if (pre()) Object.assign(icon, { math: artSVG('fish'), write: artSVG('flower') });
   const v = el('main', 'quest', `<div class="top"><button class="round" data-x="home">${t.home}</button></div>
     <h2>${t.d.quest}</h2><p>${t.d.pick}</p>
@@ -72,7 +73,7 @@ export function quest() {
     else if (p === 'write' && pre()) trace(done);
     else if (p === 'math') play(games.find(x => x.id === d.math.game), d.math.level, done);
     else if (p === 'write') serialPage(done);
-    else if (p) ({ joke, riddle, mission })[kind](done);
+    else if (p) ({ joke, riddle, mission, robot: robotDaily })[kind](done);
   };
   show(v); speak(t.d.quest, t.d.pick);
 }
@@ -103,7 +104,7 @@ function mission(done) {
     if (x === 'home') { hush(); home(); } else if (x === 'listen') speak(text); else if (x === 'did') { hush(); done(); }
     else if (e.target.closest('.dragon')) react(v.querySelector('.dragon'));
   };
-  show(v); fx('hop'); speak(t.d.mission, text);
+  show(v); fx('hop'); speak(t.d.mission, ...(pre() ? [text] : []));
 }
 function riddle(done) {
   const i = take('riddles', RIDDLES, 1)[0], n = RIDDLES.length, text = tale().riddles[i];
@@ -121,7 +122,7 @@ function riddle(done) {
       else { b.classList.add('wrong'); hint.textContent = t.d.tryAgain; tone(1); speak(t.d.tryAgain); }
     }
   };
-  show(v); speak(t.d.riddle, text);
+  show(v); speak(t.d.riddle, ...(pre() ? [text] : []));   // ve škole si zadání čte dítě samo
 }
 
 /* ---------- Dračí poklad ---------- */

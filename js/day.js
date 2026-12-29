@@ -20,8 +20,8 @@ export const yearSum = (log, y) => starts(log, `${y}-`);
 /** Které dílky obrázku jsou odkryté. Pořadí je rozházené, ale vždy stejné. */
 export const revealed = sum => new Set(Array.from({ length: Math.min(TILES, Math.floor(sum / PER_TILE)) }, (_, i) => i * 7 % TILES));
 
-/** Překvapení podle dne v týdnu (0 = neděle). */
-export const surprise = d => ['riddle', 'mission', 'riddle', 'mission', 'riddle', 'joke', 'mission'][d.getDay()];
+/** Překvapení podle dne v týdnu (0 = neděle). Kdo už čte, chodí třikrát týdně do robotovy dílny. */
+export const surprise = (d, reader = false) => (reader ? ['riddle', 'robot', 'mission', 'robot', 'riddle', 'robot', 'mission'] : ['riddle', 'mission', 'riddle', 'mission', 'riddle', 'joke', 'mission'])[d.getDay()];
 
 /**
  * Početní část dne: každý druhý den to, co minule nešlo, jinak se střídají hry.
