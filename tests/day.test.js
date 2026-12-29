@@ -30,7 +30,7 @@ test('počítání dne: střídá hry a vrací se k tomu, co nešlo', () => {
   const all = Object.fromEntries(ids.flatMap(g => [1, 2, 3].map(l => [g + l, 1])));
   for (let i = 1; i < 60; i++) { const m = pickMath({ retry: {}, done: all }, D(2026, 1, i), ids); assert.ok(m.level >= 1 && m.level <= 3); }
   assert.equal(bonus(D(2026, 12, 19)), 20); assert.equal(bonus(D(2026, 12, 18)), 10);
-  for (let i = 1; i < 8; i++) assert.ok(['riddle', 'mission', 'joke'].includes(surprise(D(2026, 12, i))) && ['riddle', 'mission', 'robot'].includes(surprise(D(2026, 12, i), true)));
+  for (let i = 1; i < 8; i++) assert.ok(['riddle', 'mission', 'joke', 'sleuth'].includes(surprise(D(2026, 12, i))) && ['riddle', 'mission', 'robot', 'sleuth'].includes(surprise(D(2026, 12, i), true)));
 });
 test('denní obsah je ve všech jazycích úplný a dá se napsat', () => {
   assert.equal(SERIAL.length, 28); for (const a of [...SERIAL.map(s => s[0]), ...RIDDLES]) assert.ok(ART[a], a);

@@ -74,6 +74,43 @@ export default {
     mix: 'Mix the same colour.', goal: 'We want this colour', bowl: 'Your colour', compare: 'Compare', pigments: { y: 'yellow', r: 'red', b: 'blue', w: 'white' }, little: c => `Not quite. It needs more ${c}.`, tooMany: 'The bowl is full. Tap a drop to take it out.', yes: 'That’s it!', born: { ry: 'Red and yellow make orange.', by: 'Blue and yellow make green.', br: 'Blue and red make purple.' }, mixed: 'All mixed! You will find the colours when you paint.',
     prompts: ["The two wheels belong to a strange machine. What can it do?", "The circle is a planet. Who lives there?", "The triangle is a roof. Draw a house for the dragon.", "Something is hiding under the wave. What is it?", "The zigzag is somebody’s teeth. Whose are they?", "The spiral is a spring. What invention does it power?", "The square is a robot’s head. Draw its body and tools.", "The arch is a bridge. What goes over it and what is below?"],
   },
+  z: {
+    name: 'Find the mistake', about: 'Is it right or not? Check it.', yes: 'It’s right', no: 'Something is wrong', think: 'Is it true? Think it over.', where: 'Really? Show me where the mistake is.', mend: 'And how should it be?', sits: 'Yes, it’s right!', thanks: 'You are right, now it works!', chain: 'You are right! One mistake spoils everything after it.',
+    count: n => `I counted ${n}. Is that right?`, beads: 'I made this row from memory. Does it always go on the same way?', row: 'This row has a rule. Does every number follow it?', worked: 'Here is how I worked it out. Will you check it?', done: 'Everything is checked!', explain: 'Tell someone how you could spot the mistake.',
+    tips: { worked: 'Work out each line on its own. About how much should it be?', row: 'How much does the number change each time? Compare the neighbours.', say: 'Imagine it or draw it. Is it really so?', beads: 'Say the row aloud from the beginning.', count: 'Point to every picture and count.', tale: 'Close your eyes and imagine it. Is it so?' },
+    // [začátek, chybné slovo, konec, správné, jiné špatné]
+    lies: [
+      ["You get ice when you freeze ", "sand", ".", "water", "air"],
+      ["In Europe the shortest days are in ", "July", ".", "December", "May"],
+      ["A spider has ", "six", " legs.", "eight", "ten"],
+      ["The film starts at eight and lasts two hours. It ends at ", "nine", ".", "ten", "eleven"],
+      ["There are 12 of us and everyone gets two pencils. We need ", "14", " pencils.", "24", "10"],
+      ["If today is Friday, the day after tomorrow is ", "Saturday", ".", "Sunday", "Monday"],
+      ["Half a pizza is ", "smaller", " than a quarter of the same pizza.", "bigger", "lighter"],
+      ["The Moon is ", "bigger", " than the Earth.", "smaller", "warmer"],
+      ["When the sun is behind you, your shadow is ", "behind you", ".", "in front of you", "above you"],
+      ["A whale is not a fish. It breathes with ", "gills", " and has live babies.", "lungs", "its skin"],
+    ],
+    truths: [
+      "A kilo of feathers weighs the same as a kilo of stones.",
+      "A bat flies, but it is not a bird.",
+      "A penguin is a bird even though it can’t fly.",
+      "Eva is taller than Peter and Peter is taller than Jane. So Eva is taller than Jane.",
+      "If you add two odd numbers, you get an even number.",
+      "An empty glass is not quite empty. There is air in it.",
+    ],
+    // [pravda, nesmysl, správný obrázek, chybný, jiný]
+    little: [
+      ["A bee makes honey.", "A mouse makes honey.", "bee", "mouse", "fish"],
+      ["A fish lives in water.", "A cat lives in water.", "fish", "cat", "owl"],
+      ["The moon shines at night.", "The sun shines at night.", "moon", "sun", "flower"],
+      ["A key opens the door.", "A lemon opens the door.", "key", "lemon", "ball"],
+      ["A lemon is sour.", "A cake is sour.", "lemon", "cake", "egg"],
+      ["A car drives on the road.", "A boat drives on the road.", "car", "boat", "cloud"],
+      ["A dog barks.", "A fish barks.", "dog", "fish", "owl"],
+      ["Rain falls from a cloud.", "Rain falls from a house.", "cloud", "house", "flower"],
+    ],
+  },
   k: {
     addStart: 'Read the sum and build what you need to add.', wrongNum: 'That is not what we add. Look at the sum.', nine: 'Ten ones make one ten.', joined: 'Joined. Can you swap anything for a ten?', swapFirst: 'You have at least ten ones. Tap them to swap.',
     subStart: 'Read the sum and feed the dragon. Watch how many he should eat.', yum: 'Yum!', giveBack: 'Take one back', hungry: 'I am still hungry. Look how many I wanted.', tooFull: 'Too much! Tap me and I will give some back.', breakTen: 'Break a ten',

@@ -9,6 +9,7 @@ import { take, joke, hubPage } from '../book.js';
 import { artSVG } from '../tales/index.js';
 import { music } from '../music.js';
 import { art } from '../art.js';
+import { sleuth } from '../sleuth.js';
 import { town } from '../town.js';
 import { games } from '../games/index.js';
 import { mix } from '../tasks.js';
@@ -28,11 +29,11 @@ const ICON = () => ({ machine: machineSVG('racer', DEMO.racer), program: robotSV
 export function workshop() {
   hubPage(shop().name, `<p>${shop().about} ${shop().garage}: ${garage()} / ${IDS.length}</p><div class="tiles">${KINDS.map(k => `<button data-go="${k}">${ICON()[k]}<span>${shop().kinds[k]}</span></button>`).join('')}</div>`, k => work(k), 'shopfloor');
 }
-/** Druhá řada na úvodní obrazovce školy: dílna, hudba, výtvarka. */
-export const rooms = () => `<nav class="rooms">${[['robot', robotSVG(), shop().name, shop().about], ['music', artSVG('note'), t.y.music, t.y.musicAbout], ['art', artSVG('palette'), t.y.art, t.y.artAbout]].map(([k, pic, name, about]) => `<button data-room="${k}">${pic}<span><b>${name}</b><small>${about}</small></span></button>`).join('')}</nav>`;
+/** Druhá řada na úvodní obrazovce školy: dílna, hledání chyb, hudba, výtvarka. */
+export const rooms = () => `<nav class="rooms">${[['robot', robotSVG(), shop().name, shop().about], ['sleuth', artSVG('lens'), t.z.name, t.z.about], ['music', artSVG('note'), t.y.music, t.y.musicAbout], ['art', artSVG('palette'), t.y.art, t.y.artAbout]].map(([k, pic, name, about]) => `<button data-room="${k}">${pic}<span><b>${name}</b><small>${about}</small></span></button>`).join('')}</nav>`;
 export function roomClick(e) {
   const k = e.target.closest('[data-room]')?.dataset.room;
-  if (k) ({ robot: workshop, music, art })[k]();
+  if (k) ({ robot: workshop, sleuth: () => sleuth(), music, art })[k]();
   return !!k;
 }
 /** Část denní výpravy: druhy práce se střídají. */

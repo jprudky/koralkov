@@ -78,6 +78,43 @@ export default {
     mix: 'Namíchej stejnou barvu.', goal: 'Tuhle barvu chceme', bowl: 'Tvoje barva', compare: 'Porovnat', pigments: { y: 'žlutá', r: 'červená', b: 'modrá', w: 'bílá' }, little: c => `Ještě to není ono. Chybí tomu víc: ${c}.`, tooMany: 'Miska je plná. Ťukni na kapku a vyndej ji.', yes: 'Přesně ono!', born: { ry: 'Červená a žlutá je oranžová.', by: 'Modrá a žlutá je zelená.', br: 'Modrá a červená je fialová.' }, mixed: 'Barvy jsou namíchané! Najdeš je v malování.',
     prompts: ["Dvě kola patří zvláštnímu stroji. Co umí?", "Kruh je planeta. Kdo na ní bydlí?", "Trojúhelník je střecha. Nakresli dům pro draka.", "Pod vlnou se něco schovává. Co to je?", "Cikcak jsou něčí zuby. Komu patří?", "Spirála je pružina. Jaký vynález pohání?", "Čtverec je hlava robota. Dokresli mu tělo a nástroje.", "Oblouk je most. Co po něm jede a co je pod ním?"],
   },
+  z: {
+    name: 'Najdi chybu', about: 'Sedí to, nebo ne? Zkontroluj to.', yes: 'Sedí to', no: 'Něco tu nesedí', think: 'Je to pravda? Rozmysli si to.', where: 'Opravdu? Ukaž mi, kde je chyba.', mend: 'A jak to má být správně?', sits: 'Ano, sedí to!', thanks: 'Máš pravdu, teď to sedí!', chain: 'Máš pravdu! Jedna chyba a pokazí se všechno, co je po ní.',
+    count: n => `Napočítáno: ${n}. Sedí to?`, beads: 'Tuhle řadu mám z hlavy. Pokračuje pořád stejně?', row: 'Tahle řada má pravidlo. Dodržuje ho každé číslo?', worked: 'Tady je můj postup. Zkontroluješ mi ho?', done: 'Kontrola je hotová!', explain: 'Pověz někomu, jak se ta chyba dala poznat.',
+    tips: { worked: 'Spočítej každý řádek zvlášť. Kolik by to asi mělo vyjít?', row: 'O kolik se číslo pokaždé změní? Porovnej sousedy.', say: 'Představ si to, nebo si to nakresli. Platí to opravdu?', beads: 'Říkej si řadu nahlas od začátku.', count: 'Ukazuj na každý obrázek a počítej.', tale: 'Zavři oči a představ si to. Je to tak?' },
+    // [začátek, chybné slovo, konec, správné, jiné špatné]
+    lies: [
+      ["Led vznikne, když zmrzne ", "písek", ".", "voda", "vzduch"],
+      ["Nejkratší dny u nás jsou v ", "červenci", ".", "prosinci", "květnu"],
+      ["Pavouk má ", "šest", " nohou.", "osm", "deset"],
+      ["Film začne v osm a trvá dvě hodiny. Skončí v ", "devět", ".", "deset", "jedenáct"],
+      ["Je nás 12 a každý dostane dvě tužky. Potřebujeme ", "14", " tužek.", "24", "10"],
+      ["Když je dnes pátek, pozítří bude ", "sobota", ".", "neděle", "pondělí"],
+      ["Půlka pizzy je ", "menší", " než čtvrtka té samé pizzy.", "větší", "lehčí"],
+      ["Měsíc je ", "větší", " než Země.", "menší", "teplejší"],
+      ["Když stojíš zády ke slunci, máš stín ", "za sebou", ".", "před sebou", "nad sebou"],
+      ["Velryba není ryba. Dýchá ", "žábrami", " a rodí živá mláďata.", "plícemi", "kůží"],
+    ],
+    truths: [
+      "Kilo peří váží stejně jako kilo kamení.",
+      "Netopýr létá, ale není to pták.",
+      "Tučňák je pták, i když nelétá.",
+      "Eva je větší než Petr a Petr je větší než Jana. Proto je Eva větší než Jana.",
+      "Když přidáš dvě lichá čísla, vyjde sudé číslo.",
+      "Prázdná sklenice není úplně prázdná. Je v ní vzduch.",
+    ],
+    // [pravda, nesmysl, správný obrázek, chybný, jiný]
+    little: [
+      ["Med dělá včela.", "Med dělá myška.", "bee", "mouse", "fish"],
+      ["Ve vodě bydlí ryba.", "Ve vodě bydlí kočka.", "fish", "cat", "owl"],
+      ["V noci svítí měsíc.", "V noci svítí sluníčko.", "moon", "sun", "flower"],
+      ["Dveře odemkne klíč.", "Dveře odemkne citron.", "key", "lemon", "ball"],
+      ["Kyselý je citron.", "Kyselý je dort.", "lemon", "cake", "egg"],
+      ["Po silnici jede auto.", "Po silnici jede loďka.", "car", "boat", "cloud"],
+      ["Štěká pes.", "Štěká ryba.", "dog", "fish", "owl"],
+      ["Déšť padá z mraku.", "Déšť padá z domečku.", "cloud", "house", "flower"],
+    ],
+  },
   k: {
     addStart: 'Přečti si příklad a postav, co máš přidat.', wrongNum: 'Tolik přidat nemáme. Podívej se na příklad.', nine: 'Deset jednotek už je jedna desítka.', joined: 'Spojeno. Nejde něco vyměnit za desítku?', swapFirst: 'Máš aspoň deset jednotek. Ťukni na ně a vyměň je.',
     subStart: 'Nakrm draka podle příkladu. Hlídej, kolik má sníst.', yum: 'Mňam!', giveBack: 'Vzít kousek zpátky', hungry: 'Mám ještě hlad. Podívej se, kolik jsem chtěl.', tooFull: 'To je moc! Ťukni na mě a kousek vrátím.', breakTen: 'Rozměnit desítku',

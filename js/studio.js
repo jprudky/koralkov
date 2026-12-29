@@ -23,14 +23,14 @@ export function room(cls, back, tools, html) {
   v.addEventListener('click', e => { if (e.target.closest('[data-x=back]')) { hush(); v.dispatchEvent(new Event('leave')); back(); } });
   return v;
 }
-/** more: rozcestník sekce, again: totéž znovu, art: HTML obrázku místo draka. */
-export function bravo(title, n, { more, again, art, note }) {
+/** after: pokračování denní výpravy, more: rozcestník sekce, again: totéž znovu, art: HTML obrázku místo draka. */
+export function bravo(title, n, { more, again, art, note, after }) {
   const v = el('main', 'finish', `<h2>${title}</h2>${art || `<div class="cheer">${flyerSVG(state.worn)}</div>`}${note ? `<p class="note">${note}</p>` : ''}<div class="prize">${n ? goldHTML(n) : ''}</div>
-    <div class="btns"><button class="big" data-x="more">${t.y.more}</button><button class="round tall" data-x="again">${t.again}</button><button class="round tall" data-x="joke">${t.s.prize}</button><button class="round tall" data-x="home">${t.home}</button></div>`);
+    <div class="btns">${after ? `<button class="big" data-x="after">${t.next}</button>` : `${more ? `<button class="big" data-x="more">${t.y.more}</button>` : `<button class="big" data-x="joke">${t.s.prize}</button>`}<button class="round tall" data-x="again">${t.again}</button>${more ? `<button class="round tall" data-x="joke">${t.s.prize}</button>` : ''}<button class="round tall" data-x="home">${t.home}</button>`}</div>`);
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x, d = e.target.closest('.dragon');
     if (d) react(d);
-    if (x) { hush(); ({ more, again, joke: () => joke(), home })[x](); }
+    if (x) { hush(); ({ after, more, again, joke: () => joke(), home })[x](); }
   };
   show(v); fanfare(); speak(title, ...(note ? [note] : []));
   const d = v.querySelector('.cheer .dragon');

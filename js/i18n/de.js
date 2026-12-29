@@ -75,6 +75,43 @@ export default {
     mix: 'Mische dieselbe Farbe.', goal: 'Diese Farbe wollen wir', bowl: 'Deine Farbe', compare: 'Vergleichen', pigments: { y: 'Gelb', r: 'Rot', b: 'Blau', w: 'Weiß' }, little: c => `Noch nicht ganz. Es fehlt noch ${c}.`, tooMany: 'Die Schale ist voll. Tippe einen Tropfen an und nimm ihn heraus.', yes: 'Genau die ist es!', born: { ry: 'Rot und Gelb ergibt Orange.', by: 'Blau und Gelb ergibt Grün.', br: 'Blau und Rot ergibt Lila.' }, mixed: 'Alle Farben gemischt! Du findest sie beim Malen.',
     prompts: ["Die zwei Räder gehören zu einer seltsamen Maschine. Was kann sie?", "Der Kreis ist ein Planet. Wer wohnt dort?", "Das Dreieck ist ein Dach. Male ein Haus für den Drachen.", "Unter der Welle versteckt sich etwas. Was ist es?", "Das Zickzack sind Zähne. Wem gehören sie?", "Die Spirale ist eine Feder. Welche Erfindung treibt sie an?", "Das Quadrat ist ein Roboterkopf. Male Körper und Werkzeuge dazu.", "Der Bogen ist eine Brücke. Was fährt darüber und was ist darunter?"],
   },
+  z: {
+    name: 'Finde den Fehler', about: 'Stimmt das oder nicht? Prüfe es.', yes: 'Das stimmt', no: 'Da stimmt was nicht', think: 'Ist das wahr? Denk darüber nach.', where: 'Wirklich? Zeig mir, wo der Fehler ist.', mend: 'Und wie ist es richtig?', sits: 'Ja, das stimmt!', thanks: 'Du hast recht, jetzt stimmt es!', chain: 'Du hast recht! Ein Fehler verdirbt alles, was danach kommt.',
+    count: n => `Ich habe ${n} gezählt. Stimmt das?`, beads: 'Diese Reihe habe ich aus dem Kopf gelegt. Geht sie immer gleich weiter?', row: 'Diese Reihe hat eine Regel. Hält sich jede Zahl daran?', worked: 'So habe ich gerechnet. Prüfst du das für mich?', done: 'Alles geprüft!', explain: 'Erzähl jemandem, woran man den Fehler erkennen konnte.',
+    tips: { worked: 'Rechne jede Zeile einzeln. Wie viel müsste ungefähr herauskommen?', row: 'Um wie viel ändert sich die Zahl jedes Mal? Vergleiche die Nachbarn.', say: 'Stell es dir vor oder male es. Ist das wirklich so?', beads: 'Sag die Reihe von Anfang an laut auf.', count: 'Zeig auf jedes Bild und zähle.', tale: 'Mach die Augen zu und stell es dir vor. Ist das so?' },
+    // [začátek, chybné slovo, konec, správné, jiné špatné]
+    lies: [
+      ["Eis entsteht, wenn ", "Sand", " gefriert.", "Wasser", "Luft"],
+      ["Bei uns sind die kürzesten Tage im ", "Juli", ".", "Dezember", "Mai"],
+      ["Eine Spinne hat ", "sechs", " Beine.", "acht", "zehn"],
+      ["Der Film beginnt um acht und dauert zwei Stunden. Er endet um ", "neun", ".", "zehn", "elf"],
+      ["Wir sind 12 und jeder bekommt zwei Stifte. Wir brauchen ", "14", " Stifte.", "24", "10"],
+      ["Wenn heute Freitag ist, ist übermorgen ", "Samstag", ".", "Sonntag", "Montag"],
+      ["Eine halbe Pizza ist ", "kleiner", " als ein Viertel derselben Pizza.", "größer", "leichter"],
+      ["Der Mond ist ", "größer", " als die Erde.", "kleiner", "wärmer"],
+      ["Wenn die Sonne hinter dir steht, ist dein Schatten ", "hinter dir", ".", "vor dir", "über dir"],
+      ["Der Wal ist kein Fisch. Er atmet mit ", "Kiemen", " und bekommt lebende Junge.", "Lungen", "der Haut"],
+    ],
+    truths: [
+      "Ein Kilo Federn wiegt genauso viel wie ein Kilo Steine.",
+      "Die Fledermaus fliegt, ist aber kein Vogel.",
+      "Der Pinguin ist ein Vogel, obwohl er nicht fliegt.",
+      "Eva ist größer als Peter und Peter ist größer als Jana. Deshalb ist Eva größer als Jana.",
+      "Wenn du zwei ungerade Zahlen addierst, kommt eine gerade Zahl heraus.",
+      "Ein leeres Glas ist nicht ganz leer. Es ist Luft darin.",
+    ],
+    // [pravda, nesmysl, správný obrázek, chybný, jiný]
+    little: [
+      ["Die Biene macht Honig.", "Die Maus macht Honig.", "bee", "mouse", "fish"],
+      ["Der Fisch wohnt im Wasser.", "Die Katze wohnt im Wasser.", "fish", "cat", "owl"],
+      ["Nachts scheint der Mond.", "Nachts scheint die Sonne.", "moon", "sun", "flower"],
+      ["Der Schlüssel öffnet die Tür.", "Die Zitrone öffnet die Tür.", "key", "lemon", "ball"],
+      ["Die Zitrone ist sauer.", "Der Kuchen ist sauer.", "lemon", "cake", "egg"],
+      ["Das Auto fährt auf der Straße.", "Das Boot fährt auf der Straße.", "car", "boat", "cloud"],
+      ["Der Hund bellt.", "Der Fisch bellt.", "dog", "fish", "owl"],
+      ["Der Regen fällt aus der Wolke.", "Der Regen fällt aus dem Haus.", "cloud", "house", "flower"],
+    ],
+  },
   k: {
     addStart: 'Lies die Aufgabe und baue, was dazukommt.', wrongNum: 'So viel kommt nicht dazu. Schau auf die Aufgabe.', nine: 'Zehn Einer sind schon ein Zehner.', joined: 'Zusammengelegt. Kannst du etwas gegen einen Zehner tauschen?', swapFirst: 'Du hast mindestens zehn Einer. Tippe sie an und tausche.',
     subStart: 'Lies die Aufgabe und füttere den Drachen. Achte darauf, wie viel er möchte.', yum: 'Lecker!', giveBack: 'Etwas zurücknehmen', hungry: 'Ich habe noch Hunger. Schau, wie viel ich wollte.', tooFull: 'Das ist zu viel! Tippe mich an, dann gebe ich etwas zurück.', breakTen: 'Zehner wechseln',

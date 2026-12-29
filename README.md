@@ -55,6 +55,10 @@ Obsah: 28 stránek příběhu, 20 misí, 12 hádanek a 10 vtipů (a dalších 10
 
 Čtení s porozuměním (`js/robot/`): **Stroj** se staví podle psaného návodu a pak patří do městečka, **Program** (kam robot dojede), **Zakázka** (slovní úlohy), **Deník** (krátké texty o strojích). Zadání skládá `plan.js`, texty jsou v souboru každého jazyka. Předčítání je pomoc za jeden korálek.
 
+## Najdi chybu
+
+Kamarád ukáže postup výpočtu, řadu nebo tvrzení (ve Školce obrázky) a dítě posoudí, jestli to sedí. Chybu samo ukáže a opraví. Logika je v `js/doubt.js`, obrazovka v `js/sleuth.js`, tvrzení v textech `t.z`. V každém kole je něco správně i špatně, omyl jen poradí, jak si to ověřit.
+
 ## Hudba a výtvarka
 
 V obou světech, ve Školce jednodušší. Logika je v `js/arts.js`, obrazovky v `js/music.js` a `js/art.js`, odměna a závěr v `js/studio.js`.

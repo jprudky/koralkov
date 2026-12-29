@@ -75,6 +75,43 @@ export default {
     mix: 'Mezcla el mismo color.', goal: 'Queremos este color', bowl: 'Tu color', compare: 'Comparar', pigments: { y: 'amarillo', r: 'rojo', b: 'azul', w: 'blanco' }, little: c => `Todavía no. Le falta más ${c}.`, tooMany: 'El cuenco está lleno. Toca una gota para sacarla.', yes: '¡Eso es!', born: { ry: 'Rojo y amarillo dan naranja.', by: 'Azul y amarillo dan verde.', br: 'Azul y rojo dan morado.' }, mixed: '¡Colores mezclados! Los encontrarás al pintar.',
     prompts: ["Las dos ruedas son de una máquina rara. ¿Qué sabe hacer?", "El círculo es un planeta. ¿Quién vive en él?", "El triángulo es un tejado. Dibuja una casa para el dragón.", "Algo se esconde debajo de la ola. ¿Qué es?", "El zigzag son los dientes de alguien. ¿De quién?", "La espiral es un muelle. ¿Qué invento mueve?", "El cuadrado es la cabeza de un robot. Dibuja su cuerpo y sus herramientas.", "El arco es un puente. ¿Qué pasa por encima y qué hay debajo?"],
   },
+  z: {
+    name: 'Busca el error', about: '¿Está bien o no? Compruébalo.', yes: 'Está bien', no: 'Algo no encaja', think: '¿Es verdad? Piénsalo.', where: '¿De verdad? Enséñame dónde está el error.', mend: '¿Y cómo tiene que ser?', sits: '¡Sí, está bien!', thanks: '¡Tienes razón, ahora encaja!', chain: '¡Tienes razón! Un error estropea todo lo que viene después.',
+    count: n => `He contado ${n}. ¿Está bien?`, beads: 'He hecho esta fila de memoria. ¿Sigue siempre igual?', row: 'Esta fila tiene una regla. ¿La cumplen todos los números?', worked: 'Así lo he calculado. ¿Me lo compruebas?', done: '¡Todo comprobado!', explain: 'Cuéntale a alguien cómo se podía notar el error.',
+    tips: { worked: 'Calcula cada línea por separado. ¿Cuánto debería dar más o menos?', row: '¿Cuánto cambia el número cada vez? Compara los vecinos.', say: 'Imagínatelo o dibújalo. ¿Es así de verdad?', beads: 'Di la fila en voz alta desde el principio.', count: 'Señala cada dibujo y cuenta.', tale: 'Cierra los ojos e imagínatelo. ¿Es así?' },
+    // [začátek, chybné slovo, konec, správné, jiné špatné]
+    lies: [
+      ["El hielo se forma cuando se congela ", "la arena", ".", "el agua", "el aire"],
+      ["En Europa los días más cortos son en ", "julio", ".", "diciembre", "mayo"],
+      ["Una araña tiene ", "seis", " patas.", "ocho", "diez"],
+      ["La película empieza a las ocho y dura dos horas. Termina a las ", "nueve", ".", "diez", "once"],
+      ["Somos 12 y cada uno recibe dos lápices. Necesitamos ", "14", " lápices.", "24", "10"],
+      ["Si hoy es viernes, pasado mañana es ", "sábado", ".", "domingo", "lunes"],
+      ["Media pizza es ", "más pequeña", " que un cuarto de la misma pizza.", "más grande", "más ligera"],
+      ["La Luna es ", "más grande", " que la Tierra.", "más pequeña", "más caliente"],
+      ["Si tienes el sol detrás, tu sombra está ", "detrás de ti", ".", "delante de ti", "encima de ti"],
+      ["La ballena no es un pez. Respira por ", "branquias", " y tiene crías vivas.", "pulmones", "la piel"],
+    ],
+    truths: [
+      "Un kilo de plumas pesa lo mismo que un kilo de piedras.",
+      "El murciélago vuela, pero no es un pájaro.",
+      "El pingüino es un ave aunque no vuele.",
+      "Eva es más alta que Pedro y Pedro es más alto que Ana. Por eso Eva es más alta que Ana.",
+      "Si sumas dos números impares, sale un número par.",
+      "Un vaso vacío no está vacío del todo. Tiene aire.",
+    ],
+    // [pravda, nesmysl, správný obrázek, chybný, jiný]
+    little: [
+      ["La abeja hace miel.", "El ratón hace miel.", "bee", "mouse", "fish"],
+      ["El pez vive en el agua.", "El gato vive en el agua.", "fish", "cat", "owl"],
+      ["De noche brilla la luna.", "De noche brilla el sol.", "moon", "sun", "flower"],
+      ["La llave abre la puerta.", "El limón abre la puerta.", "key", "lemon", "ball"],
+      ["El limón es ácido.", "La tarta es ácida.", "lemon", "cake", "egg"],
+      ["El coche va por la carretera.", "El barco va por la carretera.", "car", "boat", "cloud"],
+      ["El perro ladra.", "El pez ladra.", "dog", "fish", "owl"],
+      ["La lluvia cae de la nube.", "La lluvia cae de la casa.", "cloud", "house", "flower"],
+    ],
+  },
   k: {
     addStart: 'Lee la suma y construye lo que hay que añadir.', wrongNum: 'Eso no es lo que añadimos. Mira la suma.', nine: 'Diez unidades ya son una decena.', joined: 'Juntas. ¿Se puede cambiar algo por una decena?', swapFirst: 'Tienes al menos diez unidades. Tócalas y cámbialas.',
     subStart: 'Lee la resta y da de comer al dragón. Fíjate en cuánto quiere.', yum: '¡Ñam!', giveBack: 'Recuperar una', hungry: 'Todavía tengo hambre. Mira cuántas quería.', tooFull: '¡Es demasiado! Tócame y te devuelvo algo.', breakTen: 'Deshacer una decena',
