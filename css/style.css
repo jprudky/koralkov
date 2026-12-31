@@ -321,11 +321,9 @@ h1,h2,p{margin:0}
 .drum:active{transform:scale(.93)}
 .drumrow svg,.arrow svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;display:block}
 .slots,.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.slots span{min-width:clamp(46px,11vw,82px);height:clamp(58px,12vw,92px);border-radius:18px;background:#ffffff30;border:3px dashed #ffffff90;display:grid;place-items:center;padding:0 10px;font-size:clamp(34px,8vw,60px);line-height:1;font-weight:800;color:#2a1b4a}
 .slots .full{background:#fff;border:3px solid #fff}
 .chips button{min-width:clamp(50px,12vw,84px);min-height:clamp(60px,12vw,90px);padding:0 14px;border-radius:20px;background:#fff;color:var(--ink);font-size:clamp(34px,8vw,60px);line-height:1;font-weight:800;box-shadow:0 5px 0 #4d2f8c}
 .chips button:disabled{opacity:.18}.vowel,.slots .vowel{color:#1d58c9!important}.consonant,.slots .consonant{color:#d12f28!important}
-.pregame .call{box-shadow:0 0 0 7px var(--gold)}
 .helper{position:absolute;right:14px;bottom:8px;width:clamp(84px,13vw,150px);cursor:pointer}.helper svg{display:block;transform:scaleX(-1)}
 .cheer{width:clamp(150px,30svh,260px);cursor:pointer}
 .model.pic{display:flex;align-items:center;justify-content:center;gap:18px;font-size:34px}.model.pic .art{height:66px;background:#e7dbff;border-radius:16px;padding:4px}
@@ -342,7 +340,7 @@ h1,h2,p{margin:0}
 .sy{display:inline-flex}.sy .glyph{display:block;height:clamp(84px,19vw,150px);max-width:none}
 .word{padding:4px 22px}.beats .sy .glyph{height:clamp(74px,15vw,120px)}
 .chips .glyph,.slots .glyph{display:block;margin:0 auto;height:clamp(66px,13vw,96px)}.pregame .glyph polyline{stroke-width:11}
-.chips button{padding:0 10px}.slots span{height:auto;min-height:clamp(70px,13.500vw,100px)}
+.chips button{padding:0 10px}
 .fw{display:inline-flex}.fw .glyph{height:clamp(38px,6vw,52px)}.pregame .fw .glyph polyline,.model.pic .glyph polyline{stroke-width:8.5}.fw em .glyph{display:block}
 .model.pic .fw .glyph{height:66px}
 /* ---------- Městečko ---------- */
@@ -548,6 +546,24 @@ h1,h2,p{margin:0}
 @media(max-height:500px) and (min-width:600px){.talk{max-width:none}.sleuth .bubble{min-height:0;font-size:18px;padding:8px 14px}.pal{width:58px}.sleuth{grid-template-rows:auto auto minmax(0,1fr) auto}.ask{min-height:60px}.verdict button,.opts button{min-height:54px;padding:4px 18px;font-size:20px}.claim .lines button{min-height:40px;font-size:24px;padding:2px 20px;border-width:3px}.sumup{font-size:28px}.claim{gap:6px}.claim .lines{gap:5px}.line button{min-height:56px;min-width:64px}.line .art{width:54px}.heap .art{width:48px}.heap.one .art{width:80px}.sleuth .btns{grid-row:4}.opts .art{width:44px}}
 .claim .lines{grid-template-columns:minmax(0,1fr)!important}.opts button:has(.art){background:#fff;border:5px solid var(--gold)}
 @media(max-width:640px){.line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:5px}.line button{min-width:0;border-width:3px;padding:2px;display:grid;place-items:center}.line .art{width:100%}}
+/* Školka: vybrat, rozmyslet si, potvrdit */
+.pause .task{opacity:.55;pointer-events:none}
+.pregame .top .steps{margin:auto}.pregame .stake{--b:20px}
+.steps .wait{--c:#ffd9a0}.steps .rest{--c:#cdb8f2}
+.task .answers.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:800px}
+.task .answers .picked{border-color:var(--gold);box-shadow:0 0 0 6px var(--gold)}
+.slots button{min-width:clamp(46px,11vw,82px);min-height:clamp(70px,13.500vw,100px);border-radius:18px;background:#ffffff30;border:3px dashed #ffffff90;display:grid;place-items:center;padding:0 10px;color:var(--ink)}
+.slots .full{background:#fff;border:3px solid #fff}
+.beats .bead{padding:0;border:0}
+@media(orientation:portrait){.task .answers.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(100%,46svh)}}
+@media(max-height:600px) and (orientation:portrait){.pregame{gap:6px}.pregame .main{height:104px;padding:8px}.task{gap:10px}.task .answers.four{max-width:38svh}.pregame .btns{min-height:64px}.pregame .slots button{min-height:64px}.pregame .chips .glyph,.pregame .slots .glyph{height:58px}}
+@media(max-height:480px) and (orientation:landscape){
+  .pregame{gap:4px;padding:8px 14px;grid-template-rows:auto minmax(0,1fr)}.pregame .btns{position:absolute;right:16px;top:50%;transform:translateY(-50%);min-height:0;z-index:3}.pregame .btns .big{min-width:0;padding:12px 18px}
+  .pregame .task{padding-right:104px;gap:8px 14px}.pregame .main{height:min(30svh,120px);padding:6px;border-radius:20px}.pregame .answers button{max-height:44svh}.pregame .helper{width:62px}
+  .task:has(.chips),.task:has(.drumrow){grid-template-columns:auto minmax(0,1fr);align-items:center}.task:has(.chips) .main{grid-row:span 2}.task:has(.drumrow) .main{grid-column:1}.task:has(.drumrow) .drumrow{grid-column:1/-1}
+  .pregame .chips button,.pregame .slots button{min-height:0;min-width:44px}.pregame .chips .glyph,.pregame .slots .glyph{height:56px}.pregame .slots button{min-height:64px}.pregame .word{padding:0 16px}.pregame .word .glyph{height:74px}
+  .pregame .drum{width:104px;height:104px}.pregame .drumrow{min-height:0}.pregame .beats{min-height:60px;--b:34px}.pregame .beats .glyph{height:64px}
+}
 [hidden]{display:none!important}
 /* Tlačítko si drží místo předem, aby jeho zobrazení neposunulo papír */
 .sky .btns .big[hidden]{display:block!important;visibility:hidden}

@@ -115,12 +115,18 @@ function riddle(done) {
     <div class="answers">${three.map(k => `<button data-k="${k}" aria-label="${RIDDLES[k]}">${artSVG(RIDDLES[k])}</button>`).join('')}</div>
     <p class="hint" role="status"></p><div class="btns"><button class="big" data-x="next" hidden>${t.next}</button></div>`);
   const hint = v.querySelector('.hint');
+  let slips = 0;
   v.onclick = e => {
     const x = e.target.closest('[data-x]')?.dataset.x, b = e.target.closest('[data-k]');
     if (x === 'home') { hush(); home(); } else if (x === 'listen') speak(text); else if (x === 'next') { hush(); done(); }
     else if (b && !v.classList.contains('won')) {
       if (+b.dataset.k === i) { v.classList.add('won'); b.classList.add('right'); hint.textContent = t.d.yes; fanfare(); speak(t.d.yes); const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); v.querySelector('[data-x=next]').hidden = false; }
-      else { b.classList.add('wrong'); hint.textContent = t.d.tryAgain; tone(1); speak(t.d.tryAgain); }
+      else if (!v.classList.contains('pause')) {
+        // Po druhém omylu přijde jiná hádanka, aby se obrázky nedaly jen vyškrtávat.
+        const again = ++slips < 2, line = again ? t.d.tryAgain : t.p.riddle;
+        hint.textContent = line; tone(1); speak(line, ...(again && pre() ? [text] : [])); v.classList.add('pause');
+        setTimeout(() => { if (!v.isConnected) return; if (again) { v.classList.remove('pause'); const box = v.querySelector('.answers'); box.append(box.firstElementChild); } else riddle(done); }, again ? 1800 : 2600);
+      }
     }
   };
   show(v); speak(t.d.riddle, ...(pre() ? [text] : []));   // ve škole si zadání čte dítě samo

@@ -48,7 +48,7 @@ export default {
   d: {
     quest: 'La aventura de hoy', go: '¡Vamos!', cont: 'Seguir', doneToday: 'Por hoy está todo. El dragón duerme.', pick: 'Elige por dónde empezar.',
     parts: { math: 'Contar', write: 'Cuento', extra: 'Sorpresa' }, finished: '¡Aventura cumplida!', sleep: 'El dragón se va a dormir. Mañana te espera otra aventura.', plus: n => `Se han sumado ${n} cuentas al tesoro.`, weekend: '¡Bonus de fin de semana!',
-    mission: 'Misión sin tableta', did: '¡Lo he hecho!', riddle: '¿Qué es?', tryAgain: 'Prueba otro dibujo.', yes: '¡Sí, eso es!',
+    mission: 'Misión sin tableta', did: '¡Lo he hecho!', riddle: '¿Qué es?', tryAgain: 'Escucha otra vez la adivinanza. ¿Encaja cada frase con el dibujo?', yes: '¡Sí, eso es!',
     hoard: 'Tesoro del dragón', week: 'Cofre de la semana', month: 'Dibujo del mes', year: 'Mapa del año', chestOf: (n, g) => `${n} de ${g} cuentas`, open: 'Abrir el cofre', opened: 'El cofre está abierto. El lunes empieza otro.', before: n => `La semana pasada: ${n}`,
     monthHint: 'Cada diez cuentas descubren un trozo.', monthDone: '¡El dibujo está completo!', yearTotal: n => `Este año: ${n}`, stickers: 'Pegatinas de los cofres',
     yawn: 'El dragón bosteza. ¿Hacemos una pausa?', night: 'Buenas noches', bit: 'Un ratito más', pRest: 'Cuándo propone el dragón una pausa', never: 'Nunca', min: n => `${n} min`, pToday: n => `Hoy en el juego: ${n} min`,
@@ -59,6 +59,7 @@ export default {
     games: { sounds: 'Empieza igual', syll: 'Sílabas', build: 'Formo palabras', read: 'Leo y busco', trace: 'Letras', hand: 'Dibujo en el aire', tales: 'Cuentos', closet: 'Armario' },
     sounds: '¿Qué empieza igual?', clap: 'Toca el tambor una vez por cada sílaba.', order: 'Ordena las sílabas.', build: 'Forma la palabra con las letras.', read: 'Lee la palabra y busca el dibujo.', trace: 'Repasa la letra con el dedo.',
     again: 'Prueba otra vez.', listen: 'Escucha.', well: '¡Muy bien!', drum: 'Tambor', check: 'Listo',
+    same: '¿Empiezan igual? Di las dos palabras despacio.', peek: '¿Es lo que pone ahí? Mira el principio de la palabra.', made: 'Ha salido:', want: 'Queremos:', keep: 'El principio está bien. Escucha qué viene después.', slow: 'Di la palabra despacio y en voz alta.', later: 'Es una palabra difícil. Volveremos a ella enseguida.', other: 'Esta palabra puede esperar a otro día.', how: '¿Cómo lo sabes?', more: '¿Se te ocurre otra palabra que empiece así?', tried: 'Hoy eran palabras difíciles. La próxima vez saldrá mejor.', riddle: 'Probemos otra adivinanza.',
   },
   uni: {
     toDragon: 'Ver al unicornio',

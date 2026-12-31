@@ -25,6 +25,7 @@ const fresh = () => ({
   names: {},   // jména kamarádů: { dragon: { text, hand }, unicorn: … }
   trips: 0,    // kolik výprav je hotových
   pre: {},     // kola předškolních her: { sounds: 3 }
+  seen: {},    // naposledy hraná slova: { cs: ['sun', …] }
   purse: { fresh: 10, spend: 0, save: 0, give: 0, last: 0 },   // korálky do městečka, 10 na začátek
   town: [],    // věci v městečku: [{ id, at }], at = místo nebo null
   dream: '',   // na co se šetří

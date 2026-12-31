@@ -48,7 +48,7 @@ export default {
   d: {
     quest: 'Abenteuer heute', go: 'Los geht’s', cont: 'Weiter', doneToday: 'Für heute fertig. Der Drache schläft.', pick: 'Such dir aus, womit du anfängst.',
     parts: { math: 'Rechnen', write: 'Geschichte', extra: 'Überraschung' }, finished: 'Abenteuer geschafft!', sleep: 'Der Drache geht schlafen. Morgen wartet ein neues Abenteuer.', plus: n => `${n} Perlen sind in den Schatz gekommen.`, weekend: 'Wochenend-Bonus!',
-    mission: 'Mission ohne Tablet', did: 'Geschafft!', riddle: 'Was ist das?', tryAgain: 'Versuch ein anderes Bild.', yes: 'Ja, genau!',
+    mission: 'Mission ohne Tablet', did: 'Geschafft!', riddle: 'Was ist das?', tryAgain: 'Hör dir das Rätsel noch einmal an. Passt jeder Satz zum Bild?', yes: 'Ja, genau!',
     hoard: 'Drachenschatz', week: 'Truhe der Woche', month: 'Bild des Monats', year: 'Drachenkarte des Jahres', chestOf: (n, g) => `${n} von ${g} Perlen`, open: 'Truhe öffnen', opened: 'Die Truhe ist offen. Am Montag beginnt eine neue.', before: n => `Letzte Woche: ${n}`,
     monthHint: 'Je zehn Perlen decken ein Stück auf.', monthDone: 'Das Bild ist fertig!', yearTotal: n => `Dieses Jahr: ${n}`, stickers: 'Sticker aus den Truhen',
     yawn: 'Der Drache gähnt. Machen wir eine Pause?', night: 'Gute Nacht', bit: 'Noch ein bisschen', pRest: 'Wann der Drache eine Pause vorschlägt', never: 'Nie', min: n => `${n} Min.`, pToday: n => `Heute im Spiel: ${n} Min.`,
@@ -59,6 +59,7 @@ export default {
     games: { sounds: 'Gleicher Anfang', syll: 'Silben', build: 'Wort bauen', read: 'Lesen und finden', trace: 'Buchstaben', hand: 'In die Luft malen', tales: 'Geschichten', closet: 'Garderobe' },
     sounds: 'Was fängt gleich an?', clap: 'Tippe für jede Silbe einmal auf die Trommel.', order: 'Ordne die Silben.', build: 'Baue das Wort aus Buchstaben.', read: 'Lies das Wort und finde das Bild.', trace: 'Fahr den Buchstaben mit dem Finger nach.',
     again: 'Versuch es noch einmal.', listen: 'Hör zu.', well: 'Gut gemacht!', drum: 'Trommel', check: 'Fertig',
+    same: 'Fangen sie gleich an? Sprich beide Wörter langsam.', peek: 'Steht das da? Schau dir den Anfang vom Wort an.', made: 'Da steht jetzt:', want: 'Wir wollen:', keep: 'Der Anfang stimmt. Hör, wie es weitergeht.', slow: 'Sprich das Wort langsam und laut.', later: 'Das ist ein schweres Wort. Wir kommen gleich darauf zurück.', other: 'Dieses Wort wartet auf ein anderes Mal.', how: 'Woher weißt du das?', more: 'Fällt dir noch ein Wort ein, das so anfängt?', tried: 'Das waren heute schwere Wörter. Nächstes Mal geht es besser.', riddle: 'Wir versuchen ein anderes Rätsel.',
   },
   uni: {
     toDragon: 'Zum Einhorn',

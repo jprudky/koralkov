@@ -51,7 +51,7 @@ export default {
   d: {
     quest: 'Dnešní výprava', go: 'Jdeme na to', cont: 'Pokračovat', doneToday: 'Dnes je hotovo, drak spí.', pick: 'Vyber si, čím začneš.',
     parts: { math: 'Počítání', write: 'Příběh', extra: 'Překvapení' }, finished: 'Výprava je splněná!', sleep: 'Drak jde spát. Zítra tě čeká nová výprava.', plus: n => `Do pokladu přibylo ${n} korálků.`, weekend: 'Víkendový bonus!',
-    mission: 'Mise bez tabletu', did: 'Mám splněno!', riddle: 'Co je to?', tryAgain: 'Zkus jiný obrázek.', yes: 'Ano, je to ono!',
+    mission: 'Mise bez tabletu', did: 'Mám splněno!', riddle: 'Co je to?', tryAgain: 'Poslechni si hádanku znovu. Sedí na obrázek každá věta?', yes: 'Ano, je to ono!',
     hoard: 'Dračí poklad', week: 'Truhla týdne', month: 'Obrázek měsíce', year: 'Dračí mapa roku', chestOf: (n, g) => `${n} z ${g} korálků`, open: 'Otevřít truhlu', opened: 'Truhla je otevřená. V pondělí začne nová.', before: n => `Minulý týden: ${n}`,
     monthHint: 'Každých deset korálků odkryje kousek.', monthDone: 'Obrázek je celý!', yearTotal: n => `Letos: ${n}`, stickers: 'Samolepky z truhel',
     yawn: 'Drak zívá. Dáme si pauzu?', night: 'Dobrou noc', bit: 'Ještě chvilku', pRest: 'Kdy drak navrhne pauzu', never: 'Nikdy', min: n => `${n} min`, pToday: n => `Dnes ve hře: ${n} min`,
@@ -62,6 +62,7 @@ export default {
     games: { sounds: 'Začíná stejně', syll: 'Slabiky', build: 'Skládám slovo', read: 'Čtu a hledám', trace: 'Písmenka', hand: 'Kreslím ve vzduchu', tales: 'Pohádky', closet: 'Šatník' },
     sounds: 'Co začíná stejně?', clap: 'Ťukni na buben za každou slabiku.', order: 'Poskládej slabiky.', build: 'Poskládej slovo z písmenek.', read: 'Přečti slovo a najdi obrázek.', trace: 'Projeď písmenko prstem.',
     again: 'Zkus to ještě jednou.', listen: 'Poslouchej.', well: 'To se povedlo!', drum: 'Buben', check: 'Hotovo',
+    same: 'Začínají stejně? Řekni si obě slova pomalu.', peek: 'Je to tam napsané? Podívej se na začátek slova.', made: 'Složilo se:', want: 'My chceme:', keep: 'Začátek už sedí. Poslouchej, co je dál.', slow: 'Řekni si to slovo pomalu nahlas.', later: 'To je těžké slovo. Za chvíli se k němu vrátíme.', other: 'Tohle slovo počká na jindy.', how: 'Jak to víš?', more: 'Napadne tě ještě jiné slovo, které tak začíná?', tried: 'Dnes to byla těžká slova. Příště to půjde líp.', riddle: 'Zkusíme jinou hádanku.',
   },
   uni: {
     toDragon: 'Za jednorožcem',

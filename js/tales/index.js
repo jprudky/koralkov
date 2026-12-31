@@ -3,6 +3,7 @@ import en from './en.js';
 import es from './es.js';
 import de from './de.js';
 import uk from './uk.js';
+import { THINGS } from './things.js';
 export const tales = { cs, en, es, de, uk };
 /** Rozdělí větu na [před, slovo, za]. */
 export const split = s => { const [a, b] = s.split('{'), [word, c] = b.split('}'); return [a, word, c]; };
@@ -88,4 +89,5 @@ const ART = {
   sunset: '<circle cx="60" cy="74" r="38" fill="#ff7a2e"/>' + WAVES,
 };
 export const artSVG = id => `<svg class="art" viewBox="0 0 120 120" aria-hidden="true">${ART[id]}</svg>`;
+Object.assign(ART, THINGS);
 export { ART };

@@ -47,7 +47,7 @@ export default {
   d: {
     quest: 'Today’s quest', go: 'Let’s go', cont: 'Carry on', doneToday: 'All done today. The dragon is asleep.', pick: 'Choose where to start.',
     parts: { math: 'Counting', write: 'Story', extra: 'Surprise' }, finished: 'Quest complete!', sleep: 'The dragon is going to sleep. A new quest is waiting tomorrow.', plus: n => `${n} beads were added to the treasure.`, weekend: 'Weekend bonus!',
-    mission: 'A mission without the tablet', did: 'I did it!', riddle: 'What is it?', tryAgain: 'Try another picture.', yes: 'Yes, that is it!',
+    mission: 'A mission without the tablet', did: 'I did it!', riddle: 'What is it?', tryAgain: 'Listen to the riddle again. Does every sentence fit the picture?', yes: 'Yes, that is it!',
     hoard: 'Dragon treasure', week: 'This week’s chest', month: 'Picture of the month', year: 'Dragon map of the year', chestOf: (n, g) => `${n} of ${g} beads`, open: 'Open the chest', opened: 'The chest is open. A new one starts on Monday.', before: n => `Last week: ${n}`,
     monthHint: 'Every ten beads uncover a piece.', monthDone: 'The picture is complete!', yearTotal: n => `This year: ${n}`, stickers: 'Stickers from the chests',
     yawn: 'The dragon is yawning. Shall we take a break?', night: 'Good night', bit: 'A little longer', pRest: 'When the dragon suggests a break', never: 'Never', min: n => `${n} min`, pToday: n => `Time in the game today: ${n} min`,
@@ -58,6 +58,7 @@ export default {
     games: { sounds: 'Same start', syll: 'Syllables', build: 'Build a word', read: 'Read and find', trace: 'Letters', hand: 'Draw in the air', tales: 'Stories', closet: 'Wardrobe' },
     sounds: 'What starts the same?', clap: 'Tap the drum once for each syllable.', order: 'Put the syllables in order.', build: 'Build the word from letters.', read: 'Read the word and find the picture.', trace: 'Trace the letter with your finger.',
     again: 'Try once more.', listen: 'Listen.', well: 'Well done!', drum: 'Drum', check: 'Done',
+    same: 'Do they start the same? Say both words slowly.', peek: 'Is that what it says? Look at the start of the word.', made: 'You made:', want: 'We want:', keep: 'The start is right. Listen for what comes next.', slow: 'Say the word slowly out loud.', later: 'That is a tricky word. We will come back to it soon.', other: 'This word can wait for another day.', how: 'How do you know?', more: 'Can you think of another word that starts like that?', tried: 'Those were tricky words. Next time will be easier.', riddle: 'Let’s try another riddle.',
   },
   uni: {
     toDragon: 'See the unicorn',

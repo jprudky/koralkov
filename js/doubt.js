@@ -30,7 +30,7 @@ export function row(ok, rnd = Math.random) {
   return { kind: 'row', ok, parts: list, bad, right, options: ok ? [] : choices(right, [right + 1, right - 1, right + 2, right + 3, right + 10], list[bad], rnd) };
 }
 
-const SETS = [['sun', 'moon', 'star'], ['bee', 'flower', 'mushroom'], ['fish', 'shell', 'boat'], ['cat', 'dog', 'mouse'], ['car', 'house', 'tree']];
+const SETS = [['sun', 'moon', 'star'], ['bee', 'flower', 'mushroom'], ['fish', 'shell', 'boat'], ['cat', 'dog', 'mouse'], ['car', 'house', 'tree'], ['apple', 'banana', 'strawberry'], ['cow', 'pig', 'sheep'], ['bus', 'train', 'plane'], ['frog', 'snail', 'duck'], ['hat', 'shoe', 'sock'], ['lion', 'bear', 'elephant']];
 /** Kolika výměnami jednoho obrázku vznikne pravidelná řada (opakují se dva, nebo tři obrázky). */
 export function repairs(list) {
   let n = 0;
@@ -52,7 +52,7 @@ export function beads(ok, rnd = Math.random) {
 /** Kolik jich je? Chyba je vždy v čísle, takže se neukazuje, rovnou se opravuje. */
 export function count(ok, rnd = Math.random) {
   const n = 3 + Math.floor(rnd() * 6), said = ok ? n : n + pick(n > 4 ? [1, -1, 2] : [1, 2], rnd), other = [n + 1, n - 1, n + 2, n + 3].filter(x => x !== said);
-  return { kind: 'count', ok, art: pick(['fish', 'flower', 'star', 'bee', 'shell', 'ball'], rnd), n, said, parts: [], bad: -1, right: n, options: ok ? [] : mix([n, said, pick(other, rnd)], rnd) };
+  return { kind: 'count', ok, art: pick(['fish', 'flower', 'star', 'bee', 'shell', 'ball', 'apple', 'ladybird', 'duck', 'frog', 'snail', 'butterfly'], rnd), n, said, parts: [], bad: -1, right: n, options: ok ? [] : mix([n, said, pick(other, rnd)], rnd) };
 }
 /** V kole je vždy něco správně i špatně, ale pořadí ani počet se nedá uhodnout. */
 export function verdicts(n, rnd = Math.random) { const good = rnd() < .5 ? Math.floor(n / 2) : Math.ceil(n / 2) - 1; return mix(Array.from({ length: n }, (_, i) => i < Math.max(1, good)), rnd); }
